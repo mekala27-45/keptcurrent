@@ -1,0 +1,51 @@
+{
+ "id": "D06",
+ "branch": "fix/D06-export-ecdsa",
+ "items": [
+  "DEP-06"
+ ],
+ "test": {
+  "kind": "pytest",
+  "select": "tests/test_export.py::test_ecdsa_is_at_or_past_the_fix_for_the_der_length_advisory"
+ },
+ "test_commit": "e46a1bf47a782150866914b48a1bb5c4bd53ce66",
+ "fix_commit": "b2b3a4c2be863c71e26ebaed61089747f98d0aea",
+ "test_failed_before": true,
+ "test_passed_after": true,
+ "unit_suite_after": {
+  "passed": true,
+  "tests": 8,
+  "failures": 0,
+  "runtime": "Python 3.9.25"
+ },
+ "rescan": {
+  "ran": true,
+  "scanners": [
+   "bandit 1.9.4",
+   "gitleaks v8.30.1",
+   "grype v0.122.1",
+   "osv-scanner v2.7.1",
+   "semgrep 1.189.0"
+  ],
+  "items_still_reported": [],
+  "clean": true,
+  "found_by_any_scanner": [
+   "AE-01",
+   "AE-02",
+   "AE-03",
+   "AE-04",
+   "AE-05",
+   "AE-07",
+   "AE-08",
+   "AE-09",
+   "AE-10",
+   "DEP-05",
+   "DEP-11",
+   "DEP-12",
+   "DEP-13"
+  ]
+ },
+ "verified": true,
+ "verified_at": "2026-12-10T04:59:05Z",
+ "before_output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________ test_ecdsa_is_at_or_past_the_fix_for_the_der_length_advisory _________\n\n    def test_ecdsa_is_at_or_past_the_fix_for_the_der_length_advisory():\n        # OSV lists GHSA-9f5j-8jwj-x28g as fixed in 0.19.2. GHSA-wj6h-64fc-37mp has no fix: see MIT-002.\n>       assert installed(\"ecdsa\") >= (0, 19, 2)\nE       AssertionError: assert (0, 18, 0) >= (0, 19, 2)\nE        +  where (0, 18, 0) = installed('ecdsa')\n\ntests/test_export.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_export.py::test_ecdsa_is_at_or_past_the_fix_for_the_der_length_advisory\n"
+}

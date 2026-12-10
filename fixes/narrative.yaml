@@ -1,0 +1,165 @@
+# What a person wrote about each worked fix: the cause, the change, the review and the people
+# to tell. fixes/record.py joins this with evidence/fixes/<id>.json to write the change record
+# and the pull request body. Numbers come only from the evidence file.
+fixes:
+  F01:
+    title: Bind the member id in member search
+    finding: SQL built by joining strings in ClaimRepository.findByMember (CI-01, CWE-89)
+    cause: The member id from the query string was pasted into the SQL text, so a quote in the id changed the statement.
+    change: Pass the member id as a bound parameter. One method, one statement; the ORDER BY in listForProvider is a separate practice finding and is untouched.
+    risk: Low. Same query, same rows for every valid member id. SQL Server now caches one plan for the statement instead of one per member id.
+    rollback: Revert the fix commit. No data or schema change.
+    tell: [database administrators, third level development]
+    review:
+      summary: The smallest change that closes the injection. The test seeds two members and proves the quote trick returns nothing.
+      issues: []
+      suggestions: [The same file still builds ORDER BY from input (CI-02); that is left for practice on purpose.]
+      verdict: Approve
+  F02:
+    title: Keep attachment reads inside the attachment folder
+    finding: File path from a request in AttachmentStore.read (CI-04, CWE-22)
+    cause: The attachment name from the request was joined to the folder without checking where the result points, so ../ walked out of it.
+    change: Resolve the canonical path and refuse any name that does not stay under the canonical attachment folder. A symbolic link that points outside is refused too.
+    risk: Low. A name that leaves the folder now fails with IllegalArgumentException, which the error handler returns as a failed request.
+    rollback: Revert the fix commit.
+    tell: [first level support, third level development]
+    review:
+      summary: Correct check on canonical paths, so neither ../ nor a link escapes.
+      issues: []
+      suggestions:
+        - "The stream in the same method is still never closed (CI-05); that is a practice finding and stays open."
+        - "The base folder is canonicalised on every call; caching it is a later improvement."
+      verdict: Approve
+  F03:
+    title: Refuse a DTD in eligibility requests
+    finding: XML parser with external entities on in EligibilityXmlReader (EA-01, CWE-611)
+    cause: DocumentBuilderFactory kept its defaults, which read a document type declaration and fetch external entities.
+    change: Turn on disallow-doctype-decl, turn off XInclude and entity expansion on the factory.
+    risk: Medium for partners. Any partner that sends a DOCTYPE in an eligibility request now gets an error. The request format never needed one.
+    rollback: Revert the fix commit.
+    tell: [client operations, first level support]
+    review:
+      summary: The standard factory hardening; it also blocks entity expansion bombs.
+      issues: []
+      suggestions: [The coverage feed reader (EA-02) uses a SAX parser with the same defaults; it is a practice finding.]
+      verdict: Approve
+  F04:
+    title: Log skipped remittance lines as printable text
+    finding: Log line that takes raw input in RemitParser.parse (RB-01, CWE-117)
+    cause: A remittance line that was not a payment was logged as it was. readLine splits on CR and LF only, so a Unicode line separator or a terminal control sequence reached the log.
+    change: Replace control characters and Unicode line and paragraph separators with an underscore before logging.
+    risk: Low. Log text for odd lines changes; tabs become underscores.
+    rollback: Revert the fix commit.
+    tell: [Windows engineering, first level support]
+    review:
+      summary: Small helper, applied at the one place raw input is logged.
+      issues: []
+      suggestions:
+        - "Log4j lookups in logged text are closed by the Log4j upgrade (D01), not by this change."
+      verdict: Approve
+  F05:
+    title: Keep the checkpoint as plain text instead of Java serialization
+    finding: Unsafe deserialization of the checkpoint file in Checkpoint.load (RB-02, CWE-502)
+    cause: The batch read its checkpoint with ObjectInputStream, so any serializable type in the file was built.
+    change: Write the checkpoint as plain text, a version line and then one processed file name per line, and read it back the same way. Java serialization is gone from the batch.
+    risk: Low, once. A checkpoint written by the old code is binary; the new reader refuses it with a message that says to delete it, and the next run rebuilds it. Tell operations before the first night.
+    rollback: Revert the fix commit and restore the old checkpoint file from the backup taken before the change.
+    tell: [Windows engineering, first level support, third level development]
+    review:
+      summary: Removes the dangerous call instead of guarding it. A first attempt kept ObjectInputStream behind an ObjectInputFilter; the test passed, but SpotBugs and Semgrep still reported the readObject call, so the rescan was not clean and that attempt was dropped.
+      issues: []
+      suggestions:
+        - "A file name with a line break is refused by markDone, because the format is one name per line."
+      verdict: Approve
+  F06:
+    title: Run gzip with an argument list and check its exit code
+    finding: Command built from input in export.compress (AE-02, CWE-78)
+    cause: The export path was joined into a shell command line, so a space or a shell character in the path changed the command.
+    change: Call gzip with an argument list, end the options with --, and check the exit code.
+    risk: Medium for operations. A gzip failure now stops the export with an error instead of sending a file that does not exist.
+    rollback: Revert the fix commit.
+    tell: [client operations, Windows engineering]
+    review:
+      summary: Removes the shell entirely and makes a failure visible.
+      issues: []
+      suggestions: []
+      verdict: Approve
+  D01:
+    title: Upgrade Log4j in remit-batch to 2.26.1
+    finding: log4j-core 2.14.1, direct dependency of remit-batch (DEP-01), on the known exploited list
+    cause: The batch declares log4j-api and log4j-core 2.14.1 itself.
+    change: Raise both to 2.26.1 in build.gradle and regenerate the lockfile, which now locks the test configurations too.
+    risk: Low. The batch uses only LogManager and Logger. All unit tests pass on Java 11.
+    rollback: Revert the fix commit and restore the old lockfile.
+    tell: [Windows engineering, third level development]
+    review:
+      summary: Direct upgrade with a test that pins the behavior the advisory is about.
+      issues: []
+      suggestions: []
+      verdict: Approve
+  D02:
+    title: Pin Log4j 2.26.1 through the Spring Boot property in claims-intake
+    finding: log4j-core 2.14.1 in claims-intake, brought by spring-boot-starter-log4j2 (DEP-02)
+    cause: The Spring Boot 2.5.6 parent manages every Log4j artifact at 2.14.1.
+    change: Set the log4j2.version property, which Spring Boot reads for every Log4j artifact it manages.
+    risk: Medium. Log4j 2.26 is newer than Spring Boot 2.5 was tested with. All unit tests pass on Java 8. Spring Boot 2.5 is itself past support; the Phase 2 migration replaces it.
+    rollback: Remove the property.
+    tell: [third level development]
+    review:
+      summary: The documented way to override a version that a Spring Boot parent manages.
+      issues: []
+      suggestions: [Spring Boot 2.5.6 also manages Spring Framework 5.3.12 (DEP-08) and Tomcat 9.0.54; those stay open.]
+      verdict: Approve
+  D03:
+    title: Exclude snakeyaml from the claims-intake starters
+    finding: snakeyaml 1.28 in claims-intake, brought by spring-boot-starter (DEP-03)
+    cause: spring-boot-starter brings snakeyaml so that application.yml can be read. This service has only application.properties.
+    change: Exclude snakeyaml from spring-boot-starter-web and spring-boot-starter-jdbc, the two starters that bring it.
+    risk: Medium for developers. Adding an application.yml later would fail at start until snakeyaml comes back at a fixed version.
+    rollback: Remove the two exclusions.
+    tell: [third level development]
+    review:
+      summary: Removes the library instead of upgrading it, because nothing uses it.
+      issues: []
+      suggestions: [A comment in the pom says why the exclusion is there.]
+      verdict: Approve
+  D04:
+    title: Upgrade snakeyaml in eligibility-api to 2.7 and fix the caller it breaks
+    finding: snakeyaml 1.30 in eligibility-api (DEP-04)
+    cause: The Spring Boot 2.7.0 parent manages snakeyaml 1.30, whose default constructor builds any class a YAML tag names.
+    change: Set the snakeyaml.version property to 2.7. RuleLoader no longer compiled, because the one argument Constructor is gone in 2.x; it now passes LoaderOptions. The upgrade also closes EA-03, the uploaded YAML load, because the 2.x default loader refuses global tags.
+    risk: Medium. Spring Boot 2.7.0 reads application.yml with snakeyaml; this unit has only application.properties. A plain mvn compile reported success after the version bump because the classes were stale; a clean build showed the break.
+    rollback: Remove the property and revert RuleLoader.
+    tell: [third level development, client operations]
+    review:
+      summary: Shows the one upgrade in this set that breaks a caller, and how it was found.
+      issues: []
+      suggestions:
+        - "Build from clean in every pipeline, so a stale class file cannot hide a broken caller."
+      verdict: Approve
+  D05:
+    title: Upgrade requests in audit-export to 2.32.5
+    finding: requests 2.25.1 in audit-export (DEP-05)
+    cause: The export job pins an old requests.
+    change: Raise requests to 2.32.5 and replace chardet with charset-normalizer, which requests 2.32 needs.
+    risk: Low. 2.33 and later need Python 3.10, so 2.32.5 is the newest the unit can run. One advisory on 2.32.5, GHSA-gc5v-m9x4-r6x2, is fixed only in 2.33.0 and waits for the Python upgrade in the Phase 2 image migration.
+    rollback: Revert the fix commit.
+    tell: [client operations, third level development]
+    review:
+      summary: Takes the newest release the runtime allows and names what is left.
+      issues: []
+      suggestions: [Move audit-export to a supported Python so the last requests advisory can close.]
+      verdict: Approve
+  D06:
+    title: Upgrade ecdsa in audit-export to 0.19.2
+    finding: ecdsa 0.18.0 in audit-export (DEP-06)
+    cause: The export job pins ecdsa 0.18.0, which has a denial of service on crafted keys and the Minerva timing issue.
+    change: Raise ecdsa to 0.19.2, which fixes GHSA-9f5j-8jwj-x28g. GHSA-wj6h-64fc-37mp has no fixed version in any release; MIT-002 records why the risk is accepted, until 2027-03-10.
+    risk: Low. Signing and verification tests pass.
+    rollback: Revert the fix commit.
+    tell: [third level development]
+    review:
+      summary: Upgrade for what can be fixed, a written mitigation for what cannot.
+      issues: []
+      suggestions: []
+      verdict: Approve

@@ -1,0 +1,73 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "overlap": [
+        "audit",
+        "export"
+      ],
+      "path": "estate/audit-export/requirements.txt",
+      "reasons": [
+        "intent/path overlap: audit, export"
+      ],
+      "relatedness": 0.5,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 11,
+      "deletions": 0,
+      "overlap": [
+        "audit",
+        "export"
+      ],
+      "path": "estate/audit-export/tests/test_export.py",
+      "reasons": [
+        "intent/path overlap: audit, export"
+      ],
+      "relatedness": 0.5,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "upgrade ecdsa in audit-export to 0.19.2",
+  "likely_creep": [
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 14,
+    "deletions": 1,
+    "files_touched": 3,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 2,
+      "inventory": 1
+    }
+  }
+}
