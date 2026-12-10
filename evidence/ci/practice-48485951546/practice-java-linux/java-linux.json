@@ -1,0 +1,620 @@
+{
+  "proved_at": "2026-12-10T06:26:33Z",
+  "main_commit": "9fb7bd5fb08f34051c46de3e105783481ebc9402",
+  "answers_commit": "70014400c695d583781e9a14a3e276000b8b41d2",
+  "host": "GitHub Actions 1000006341",
+  "tools": {
+    "python": "3.12.3",
+    "os": "Linux 7.0.0-1020-azure",
+    "powershell": "7.6.10 Pester 5.9.0"
+  },
+  "groups": [
+    "java"
+  ],
+  "rescans": {
+    "claims-intake": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0",
+        "spotbugs 4.10.5 with findsecbugs 1.14.0"
+      ]
+    },
+    "eligibility-api": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0",
+        "spotbugs 4.10.5 with findsecbugs 1.14.0"
+      ]
+    },
+    "remit-batch": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0",
+        "spotbugs 4.10.5 with findsecbugs 1.14.0"
+      ]
+    }
+  },
+  "items": [
+    {
+      "item": "CI-02",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "sql-injection",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-02"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-02"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-03",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "log-injection",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-03"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-03"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-05",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "resource-leak",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-05"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-05"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-06",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": false,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-06"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-06"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-07",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "weak-random",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-07"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-07"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-08",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "weak-hash",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-08"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-08"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-09",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "error-leak",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-09"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-09"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-10",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "xss",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-10"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-10"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "CI-11",
+      "group": "java",
+      "unit": "claims-intake",
+      "class": "open-redirect",
+      "found_on_main_scan": false,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL CI-11"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS CI-11"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-02",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "xxe",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-02"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-02"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-03",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "unsafe-deserialization",
+      "found_on_main_scan": false,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-03"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-03"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-04",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "xss",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-04"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-04"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-05",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "open-redirect",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-05"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-05"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-06",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "log-injection",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-06"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-06"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-07",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "error-leak",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-07"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-07"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-08",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "path-traversal",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-08"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-08"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-09",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "weak-hash",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-09"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-09"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-10",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "weak-random",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-10"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-10"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-11",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-11"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-11"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "EA-12",
+      "group": "java",
+      "unit": "eligibility-api",
+      "class": "sql-injection",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL EA-12"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS EA-12"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-03",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "resource-leak",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-03"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-03"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-04",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "weak-hash",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-04"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-04"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-05",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "weak-random",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-05"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-05"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-06",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "path-traversal",
+      "found_on_main_scan": false,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-06"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-06"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-07",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "command-injection",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-07"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-07"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-08",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": false,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-08"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-08"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-09",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "swallowed-error",
+      "found_on_main_scan": false,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-09"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-09"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-10",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "expression-injection",
+      "found_on_main_scan": false,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-10"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-10"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-11",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "weak-cipher-mode",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-11"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-11"
+      },
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "RB-12",
+      "group": "java",
+      "unit": "remit-batch",
+      "class": "error-leak",
+      "found_on_main_scan": true,
+      "main": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL RB-12"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS RB-12"
+      },
+      "rescan_clean": true,
+      "ok": true
+    }
+  ],
+  "ok": 30,
+  "total": 30
+}
