@@ -374,15 +374,15 @@ def practice(part: Part) -> None:
         for item in data["items"]:
             groups.setdefault(item["group"], []).append(item)
         for group, items in groups.items():
-            found = [i for i in items if i.get("found_on_main_scan") and i.get("rescan_clean") is not None]
-            gone = [i for i in found if i["rescan_clean"]]
+            seen = [i for i in items if i.get("found_on_main_scan") and i.get("rescan_clean") is not None]
+            gone = [i for i in seen if i["rescan_clean"]]
             rows.append(
                 [
                     group,
                     label,
                     len(items),
                     sum(1 for i in items if i["ok"]),
-                    f"{len(gone)} of {len(found)} found on main, gone after" if found else "not part of this check",
+                    f"{len(gone)} of {len(seen)} found on main, gone after" if seen else "not part of this check",
                     data["answers_commit"][:7],
                 ]
             )
