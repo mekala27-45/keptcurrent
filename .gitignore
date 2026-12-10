@@ -19,3 +19,5 @@ scan/work/
 scan/tools/bin/
 scan/tools/.venv/
 scan/tools/spotbugs/lib/
+.hallmark/
+site/.hallmark/

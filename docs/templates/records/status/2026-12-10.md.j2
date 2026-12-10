@@ -1,0 +1,35 @@
+# Status note, {{ v('policy.as_of') }}
+
+{{ statement() }}
+
+Phase one session, steps one to nine. Rendered from `results/manifest.json` and `evidence/ledger.yaml`.
+
+## Done
+
+- Gates on every push; the estate of ten units builds and passes at its stated runtimes; every practice check fails on main.
+- Scanners pinned and verified. The scorecard found {{ v('scorecard.found_any') }} of {{ v('scorecard.in_scope') }} planted items; {{ v('scorecard.missed_all') }} were missed by every scanner.
+- Policy with grace periods, written mitigations and the known exploited list: {{ v('priority.known_exploited') }} dependency findings are on it.
+- {{ v('fixes.count') }} worked fixes, {{ v('fixes.verified') }} verified, each a pull request.
+- Task monitor on the Windows runner: {{ v('tasks.caught') }} of {{ v('tasks.planted') }} planted failures caught.
+- SQL lab on three servers; {{ v('sql.worked') }} worked tunings measured before and after.
+- Practice folder: drills, Java finding checks, scenario cards, a Windows setup page, and checkers proven against the answers branch.
+- Results page rendered to `site/index.html` from the manifest.
+
+## Next
+
+- Phase two starts at step ten, the transfers lab, from `BUILD_STATE.md`.
+
+## Blocked
+
+- The results page is not live. GitHub Pages has to be set to deploy from GitHub Actions in the repository settings, and the browser link to the repository settings was not available at the end of the session.
+
+## Need from you
+
+- Review and merge the worked fix pull requests, or close the ones you disagree with. Nothing merges itself.
+- Turn on GitHub Pages with the source set to GitHub Actions, then run the pages workflow.
+
+## Risks
+
+- Main keeps every planted weakness until the pull requests merge; that is the design, and the estate must never be deployed.
+- Reference answers exist for the drills, the SQL tuning pieces and the Java findings only. The practice findings in the other units have no reference fix yet.
+- CodeQL was cut first, as the cut order allows; two code scanners remain.

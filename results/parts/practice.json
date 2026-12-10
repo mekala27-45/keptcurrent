@@ -1,0 +1,99 @@
+{
+  "values": {
+    "practice.powershell.items": {
+      "value": 15,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.powershell.ok": {
+      "value": 15,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.python.items": {
+      "value": 10,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.python.ok": {
+      "value": 10,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.sql.items": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.sql.ok": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.java.items": {
+      "value": 30,
+      "format": "int",
+      "source": "evidence/practice/java-2026-12-10.json"
+    },
+    "practice.java.ok": {
+      "value": 30,
+      "format": "int",
+      "source": "evidence/practice/java-2026-12-10.json"
+    }
+  },
+  "tables": {
+    "practice.table": {
+      "columns": [
+        "Group",
+        "Where",
+        "Checkers",
+        "Proven",
+        "Rescan of the answers",
+        "Answers commit"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "int",
+        "int",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "powershell",
+          "session",
+          15,
+          15,
+          "not part of this check",
+          "9b35bc6"
+        ],
+        [
+          "python",
+          "session",
+          10,
+          10,
+          "not part of this check",
+          "9b35bc6"
+        ],
+        [
+          "sql",
+          "session",
+          12,
+          12,
+          "not part of this check",
+          "9b35bc6"
+        ],
+        [
+          "java",
+          "session",
+          30,
+          30,
+          "23 of 23 found on main, gone after",
+          "25fbdb8"
+        ]
+      ],
+      "source": "evidence/practice"
+    }
+  }
+}

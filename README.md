@@ -18,27 +18,28 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 10 capabilities ran, 5 ran here only, 10 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 10 capabilities ran, 7 ran here only, 9 are not built yet, out of 26.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
-| 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
-| 1 | Continuous integration on the Linux runner | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
-| 1 | Continuous integration on the Windows runner | ran | github actions | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
-| 2 | Ten estate units that build and pass their tests | ran | github actions | `evidence/ci/estate-48466029766/run.json` |
+| 1 | Commit gates on every push | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Tests on the Linux runner | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Tests on the Windows runner | ran | github actions | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
+| 2 | Ten estate units build and pass | ran | github actions | `evidence/ci/estate-48466029766/run.json` |
 | 2 | Planted inventory, the truth scans are scored against | local only | session linux machine | `evidence/advisories/osv-2026-12-10.json` |
-| 3 | Scanners pinned to versions and verified by checksum | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
-| 3 | A scan that did not run fails the job | ran | github actions | `tests/scan/test_scan.py` |
-| 3 | One findings store from SARIF, with stable fingerprints | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
-| 3 | Scanner scorecard against the inventory, as sets | ran | github actions | `evidence/ci/scan-48469363306/scorecard.json` |
+| 3 | Scanners pinned and checksum verified | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | A scan that did not run fails | ran | github actions | `tests/scan/test_scan.py` |
+| 3 | One findings store with stable fingerprints | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | Scorecard against the planted inventory | ran | github actions | `evidence/ci/scan-48469363306/scorecard.json` |
 | 4 | Policy, statuses per unit and grace periods | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Written mitigations with approver and expiry | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
 | 5 | Twelve worked fixes with tests, rescans and change records | local only | session linux machine, throwaway worktrees | `evidence/fixes/pull-requests.json` |
 | 6 | Scheduled task monitor catching planted failures | ran | github actions | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
 | 7 | SQL Server tuning measured before and after | ran | github actions | `evidence/ci/sql-48475935819/run.json` |
-| 8 | Practice folder with checkers and setup page | not built |  |  |
-| 9 | Public results page | not built |  |  |
+| 8 | Practice folder with checkers and setup page | local only | session machine, SQL Server 2022 Developer container | `evidence/practice/java-2026-12-10.json` |
+| 8 | Reference fixes for practice findings outside the Java units | not built |  |  |
+| 9 | Results page rendered from the manifest | local only | session machine; not published, GitHub Pages is not switched on | `site/index.html` |
 | 10 | SFTP failure drills and runbook | not built |  |  |
 | 11 | Three migrations with parity test and records | not built |  |  |
 | 12 | Assisted remediation with guardrails, measured | not built |  |  |
@@ -201,7 +202,16 @@ A schema of claims, members, providers and payments with 400,000 generated claim
 
 ## Using the practice folder
 
-Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+Start with `practice/SETUP.md` on a Windows computer, then `practice/README.md`. There are fifteen PowerShell drills, ten Python drills, twelve SQL drills, the Java practice findings in three units, and twenty scenario cards. Each drill states the time a prepared person needs. Run its checker with `uv run python practice/check.py <id>`; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+
+The reference answers are on the `answers` branch and never on main. Every checker was run three ways: on the starter, on a plausible wrong answer, and on the reference answer. A checker counts as proven when it fails the first two and passes the third; for a Java finding the wrong answer is main itself, and the answers tree is rescanned afterwards.
+
+| Group | Where | Checkers | Proven | Rescan of the answers | Answers commit |
+| --- | --- | ---: | ---: | --- | --- |
+| powershell | session | 15 | 15 | not part of this check | 9b35bc6 |
+| python | session | 10 | 10 | not part of this check | 9b35bc6 |
+| sql | session | 12 | 12 | not part of this check | 9b35bc6 |
+| java | session | 30 | 30 | 23 of 23 found on main, gone after | 25fbdb8 |
 
 ## How it was built
 
@@ -216,8 +226,7 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 ## What is not built
 
-- Practice folder with checkers and setup page
-- Public results page
+- Reference fixes for practice findings outside the Java units
 - SFTP failure drills and runbook
 - Three migrations with parity test and records
 - Assisted remediation with guardrails, measured

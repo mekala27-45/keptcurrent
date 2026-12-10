@@ -6,11 +6,23 @@ Updated at the end of every step.
 
 ## Where the build is
 
-Phase 1, steps 1 to 4 done: scaffold and gates; the estate with its planted inventory; pinned scanners, parsers, the findings store and the scorecard; policy, statuses, mitigations and priority feeds.
+Phase 1, steps 1 to 9 done or recorded as not done, on 2026-12-10:
+
+1. Scaffold, gates, CI on Linux and Windows.
+2. The estate of ten units and the planted inventory.
+3. Pinned scanners, the findings store and the scorecard.
+4. Policy, statuses, mitigations, the known exploited list and exploit scores.
+5. Twelve worked fixes on their own branches, pull requests 1 to 12, all verified and none merged.
+6. The Task Scheduler lab and monitor on the Windows runner.
+7. The SQL Server lab, three worked tunings measured on three servers, seven left as practice.
+8. The practice folder: 15 PowerShell, 10 Python and 12 SQL drills, checks for the 30 Java practice findings, 20 scenario cards, a Windows setup page. Reference answers on the `answers` branch.
+9. The results page rendered to `site/index.html`, the ledger, the status note `records/status/2026-12-10.md`, and the tag v0.1.0.
+
+Not built in Phase 1, by the cut order or by time: CodeQL; reference fixes for the practice findings outside the Java units. The results page is built but not live: GitHub Pages must be set to deploy from GitHub Actions in the repository settings, then the pages workflow run by hand.
 
 ## Next
 
-Step 5: twelve worked fixes, each on its own branch with a pull request, a test that fails before and passes after, a rescan, and a change record. The pull requests wait for Ajay to review and merge.
+Phase 2 starts at step 10, the transfers lab with ten failure drills and a runbook, in a separate session. Read this file, `DECISIONS.md` and `docs/SPEC.md` sections 10 onwards first. The answers branch must be kept current with main when Phase 2 changes a practice item.
 
 ## Skills and plugins
 
