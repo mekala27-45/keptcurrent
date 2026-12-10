@@ -788,6 +788,8 @@ items:
   severity: high
   kind: worked
   case: no fixed version, mitigation
+  state: fixed
+  fixed_by: D06
 - id: DEP-07
   unit: remit-batch
   type: dependency
