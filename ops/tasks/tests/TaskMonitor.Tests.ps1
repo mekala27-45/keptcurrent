@@ -59,7 +59,13 @@ Describe 'Resolve-TaskHealth' {
         $h.Cause | Should -BeLike '*relative path*System32*'
     }
 
-    It 'F04 finds an account without the batch logon right' {
+    It 'F04 finds an account that could not log on, as the Windows runner reports it' {
+        $h = Get-Health -Facts @{ LastRunTime = $null; LastTaskResult = 0x41303; EventIds = @(106, 110, 101, 104); Principal = 'kc_nopriv' } -Output @{ Exists = $false }
+        $h.Status | Should -Be 'failed'
+        $h.Cause | Should -BeLike '*kc_nopriv*log on*'
+    }
+
+    It 'F04 finds an account without the batch logon right from the result code' {
         $h = Get-Health -Facts @{ LastTaskResult = 0x80070569; Principal = 'kc_nopriv' }
         $h.Status | Should -Be 'failed'
         $h.Cause | Should -BeLike '*kc_nopriv*batch*'

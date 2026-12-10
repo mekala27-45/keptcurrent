@@ -76,6 +76,9 @@ function Resolve-TaskHealth {
     if ($Facts.State -eq 'Disabled') {
         return & $result 'missed' 'the task is disabled, so it does not run at its scheduled time'
     }
+    if ($events -contains 104 -or ($events -contains 101 -and $null -eq $Facts.LastRunTime)) {
+        return & $result 'failed' "the account $($Facts.Principal) could not log on to run the task (events 101 and 104); most likely it lacks the log on as a batch job right"
+    }
     if ($null -eq $Facts.LastRunTime -or $code -eq $script:Code.HasNotRun) {
         return & $result 'missed' 'the task has not run since it was registered; a run missed while the machine was off is not made up'
     }
