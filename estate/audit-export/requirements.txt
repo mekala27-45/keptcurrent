@@ -6,5 +6,5 @@ charset-normalizer==3.5.3
 certifi==2020.12.5
 Jinja2==2.11.2
 MarkupSafe==1.1.1
-ecdsa==0.18.0
+ecdsa==0.19.2
 six==1.16.0

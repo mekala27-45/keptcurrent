@@ -70,3 +70,14 @@ def installed(name):
 def test_requests_is_at_or_past_its_fixed_versions():
     # OSV lists GHSA-j8r2-6x86-q33q as fixed in 2.31.0 and GHSA-9wx4-h78v-vm56 as fixed in 2.32.0.
     assert installed("requests") >= (2, 32, 0)
+
+
+def installed(name):
+    from importlib.metadata import version
+
+    return tuple(int(part) for part in version(name).split(".")[:3])
+
+
+def test_ecdsa_is_at_or_past_the_fix_for_the_der_length_advisory():
+    # OSV lists GHSA-9f5j-8jwj-x28g as fixed in 0.19.2. GHSA-wj6h-64fc-37mp has no fix: see MIT-002.
+    assert installed("ecdsa") >= (0, 19, 2)
