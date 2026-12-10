@@ -54,6 +54,24 @@ def test_summary_lists_members():
     assert "Pat Example" in export.summary_html("PARTNER01", ROWS)
 
 
+def test_compress_passes_the_path_as_one_argument(tmp_path):
+    path = tmp_path / "claims export.csv"
+    path.write_text("claim_ref\n")
+    out = export.compress(str(path))
+    assert os.path.exists(out) and out.endswith("claims export.csv.gz")
+
+
+def installed(name):
+    from importlib.metadata import version
+
+    return tuple(int(part) for part in version(name).split(".")[:3])
+
+
+def test_requests_is_at_or_past_its_fixed_versions():
+    # OSV lists GHSA-j8r2-6x86-q33q as fixed in 2.31.0 and GHSA-9wx4-h78v-vm56 as fixed in 2.32.0.
+    assert installed("requests") >= (2, 32, 0)
+
+
 def installed(name):
     from importlib.metadata import version
 
