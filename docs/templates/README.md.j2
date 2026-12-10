@@ -46,6 +46,14 @@ Scored against `inventory/planted.yaml` as sets of item ids. {{ v('scorecard.fou
 A second scan of the same code kept every finding: {{ v('scan.first.new') }} new in the first scan, {{ v('scan.second.open') }} open and {{ v('scan.second.new') }} new in the second.
 
 {% endif %}
+{% if has('fixes.table') %}
+## Worked fixes
+
+{{ v('fixes.count') }} worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; {{ v('fixes.verified') }} of {{ v('fixes.count') }} passed all four. The pull requests wait for me to review and merge; nothing merges itself.
+
+{{ table('fixes.table') }}
+
+{% endif %}
 {% if has('policy.units') %}
 ## Policy and status
 
@@ -66,9 +74,31 @@ The feeds behind the priority, locked by digest:
 {{ table('priority.feeds') }}
 
 {% endif %}
+{% if has('tasks.table') %}
+## Scheduled task monitor
+
+`ops/tasks` registers {{ v('tasks.total') }} tasks on a Windows runner: six healthy jobs and {{ v('tasks.planted') }} with a planted failure (zero exit with no file, a missing start folder, a relative path, an account without the batch logon right, a disabled task, a missed run, an overlap, a time limit, late input, a full disk, an unsigned script under AllSigned, an empty file). The monitor reads each task's state, its last result, the operational log events and the output it promised, and names a status and a cause. It caught {{ v('tasks.caught') }} of {{ v('tasks.planted') }} planted failures and classified {{ v('tasks.matched') }} of {{ v('tasks.total') }} tasks as planned.
+
+{{ table('tasks.table') }}
+
+{% endif %}
+{% if has('sql.tunings') %}
+## SQL Server tuning
+
+A schema of claims, members, providers and payments with {{ v('sql.claims') }} generated claims and {{ v('sql.payments') }} payments, on {{ v('sql.server') }}. Ten slow or wrong pieces sit in `ops/sql/slow/`; {{ v('sql.worked') }} are tuned here and the rest are practice. Each tuning runs once to warm the cache and five times measured; reads are from the last run, times are medians, and the result must be the same before and after. Plans are kept as `.sqlplan` files beside the numbers.
+
+{{ table('sql.tunings') }}
+
+{% endif %}
 ## Using the practice folder
 
-Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+Start with `practice/SETUP.md` on a Windows computer, then `practice/README.md`. There are fifteen PowerShell drills, ten Python drills, twelve SQL drills, the Java practice findings in three units, and twenty scenario cards. Each drill states the time a prepared person needs. Run its checker with `uv run python practice/check.py <id>`; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+
+The reference answers are on the `answers` branch and never on main. Every checker was run three ways: on the starter, on a plausible wrong answer, and on the reference answer. A checker counts as proven when it fails the first two and passes the third; for a Java finding the wrong answer is main itself, and the answers tree is rescanned afterwards.
+{% if has('practice.table') %}
+
+{{ table('practice.table') }}
+{% endif %}
 
 ## How it was built
 

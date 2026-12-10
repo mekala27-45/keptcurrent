@@ -1,0 +1,171 @@
+{
+  "values": {
+    "tasks.total": {
+      "value": 18,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    },
+    "tasks.matched": {
+      "value": 18,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    },
+    "tasks.planted": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    },
+    "tasks.caught": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    }
+  },
+  "tables": {
+    "tasks.table": {
+      "columns": [
+        "Task",
+        "Planned",
+        "Monitor said",
+        "Cause it named",
+        "Match"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "KC-Export",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Load",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Transfer",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Cleanup",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Report",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Sync",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-F01-ZeroNoFile",
+          "silent failure",
+          "silent failure",
+          "the script returned zero and wrote no file",
+          "yes"
+        ],
+        [
+          "KC-F02-WrongStartFolder",
+          "failed",
+          "failed",
+          "the start folder C:\\kc-lab\\jobs-retired does not exist",
+          "yes"
+        ],
+        [
+          "KC-F03-RelativePath",
+          "silent failure",
+          "silent failure",
+          "a relative path sent the output to C:\\Windows\\System32\\kc-out\\relative-report-20261210.csv",
+          "yes"
+        ],
+        [
+          "KC-F04-NoBatchRight",
+          "failed",
+          "failed",
+          "the account kc_nopriv could not log on to run the task (events 101 and 104); most likely it lacks the log on as a batch job right",
+          "yes"
+        ],
+        [
+          "KC-F05-Disabled",
+          "missed",
+          "missed",
+          "the task is disabled, so it does not run at its scheduled time",
+          "yes"
+        ],
+        [
+          "KC-F06-MissedRun",
+          "missed",
+          "missed",
+          "the task has not run since it was registered; a run missed while the machine was off is not made up",
+          "yes"
+        ],
+        [
+          "KC-F07-Overlap",
+          "running too long",
+          "running too long",
+          "a new run was refused because the last one is still running (event 322)",
+          "yes"
+        ],
+        [
+          "KC-F08-TimeLimit",
+          "failed",
+          "failed",
+          "the run was stopped at its time limit",
+          "yes"
+        ],
+        [
+          "KC-F09-LateInput",
+          "silent failure",
+          "silent failure",
+          "the input file arrived after the run started, and the job exited zero without it",
+          "yes"
+        ],
+        [
+          "KC-F10-FullDisk",
+          "failed",
+          "failed",
+          "the volume that holds the output is full",
+          "yes"
+        ],
+        [
+          "KC-F11-ExecutionPolicy",
+          "failed",
+          "failed",
+          "the execution policy AllSigned refused the unsigned script",
+          "yes"
+        ],
+        [
+          "KC-F12-EmptyFile",
+          "silent failure",
+          "silent failure",
+          "the file has 0 rows, fewer than the 1 expected",
+          "yes"
+        ]
+      ],
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    }
+  }
+}

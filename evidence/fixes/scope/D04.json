@@ -1,0 +1,118 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 7,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [
+        "api",
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/pom.xml",
+      "reasons": [
+        "intent/path overlap: api, eligibility"
+      ],
+      "relatedness": 0.286,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 2,
+      "deletions": 1,
+      "overlap": [
+        "api",
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/RuleLoader.java",
+      "reasons": [
+        "intent/path overlap: api, eligibility"
+      ],
+      "relatedness": 0.286,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 11,
+      "deletions": 0,
+      "overlap": [
+        "api",
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/src/test/java/lab/keptcurrent/eligibility/EligibilityApiTest.java",
+      "reasons": [
+        "intent/path overlap: api, eligibility"
+      ],
+      "relatedness": 0.286,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 0,
+      "deletions": 11,
+      "overlap": [
+        "api",
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/src/test/java/lab/keptcurrent/eligibility/practice/EligibilityPracticeTest.java",
+      "reasons": [
+        "intent/path overlap: api, eligibility"
+      ],
+      "relatedness": 0.286,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "overlap": [
+        "api",
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/src/test/java/lab/keptcurrent/eligibility/practice/Marker.java",
+      "reasons": [
+        "intent/path overlap: api, eligibility"
+      ],
+      "relatedness": 0.286,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "upgrade snakeyaml in eligibility-api to 2.7 and fix the caller it breaks",
+  "likely_creep": [
+    {
+      "additions": 6,
+      "deletions": 1,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 22,
+    "deletions": 14,
+    "files_touched": 6,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 5,
+      "inventory": 1
+    }
+  }
+}

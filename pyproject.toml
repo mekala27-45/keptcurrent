@@ -11,6 +11,7 @@ dependencies = [
 ]
 
 [dependency-groups]
+sql = ["pyodbc>=5.2"]
 dev = [
   "mypy>=1.13",
   "pytest>=8.3",
@@ -24,7 +25,7 @@ package = false
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["estate", "dashboard", "node_modules", ".claude", "scan/tools", "scan/work"]
+extend-exclude = ["estate", "dashboard", "node_modules", ".claude", "scan/tools", "scan/work", "tests/fixtures/practice"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
@@ -33,16 +34,18 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-packages = ["core", "scripts", "scan", "policy"]
+packages = ["core", "scripts", "scan", "policy", "ops.sqltools"]
 mypy_path = "."
 explicit_package_bases = true
-exclude = ["estate/", "dashboard/", "scan/tools/", "scan/work/"]
+exclude = ["estate/", "dashboard/", "scan/tools/", "scan/work/", "practice/(powershell|python|sql)/", "tests/fixtures/"]
 
 [[tool.mypy.overrides]]
-module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*"]
+module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*", "pyodbc"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "estate/deploy/tests"]
 pythonpath = ["."]
 addopts = "-q"
+norecursedirs = [".*", "build", "dist", "node_modules", "venv", "fixtures"]
+markers = ["planted: asserts the planted state of main; deselected on the answers branch"]
