@@ -114,4 +114,15 @@ class EligibilityApiTest {
         }
         assertThat(name).doesNotContain("outside-file-content");
     }
+
+    @Test
+    void uploadedYamlCannotBuildArbitraryTypes() {
+        lab.keptcurrent.eligibility.practice.Marker.built = false;
+        try {
+            rules.loadUploaded("!!lab.keptcurrent.eligibility.practice.Marker {}\n");
+        } catch (Exception refused) {
+            // refusing the tag is a correct answer
+        }
+        assertThat(lab.keptcurrent.eligibility.practice.Marker.built).isFalse();
+    }
 }
