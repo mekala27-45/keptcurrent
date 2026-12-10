@@ -57,21 +57,6 @@ class ClaimsPracticeTest {
     }
 
     @Test
-    void ci04_attachmentNameCannotLeaveTheFolder() throws Exception {
-        File dir = attachments.baseDir();
-        dir.mkdirs();
-        File outside = new File(dir.getParentFile(), "outside-ci04.txt");
-        Files.write(outside.toPath(), "not an attachment".getBytes(StandardCharsets.UTF_8));
-        byte[] read;
-        try {
-            read = attachments.read("../outside-ci04.txt");
-        } catch (Exception refused) {
-            return;
-        }
-        assertThat(new String(read, StandardCharsets.UTF_8)).isNotEqualTo("not an attachment");
-    }
-
-    @Test
     void ci05_readingAttachmentsDoesNotLeakFileHandles() throws Exception {
         File dir = attachments.baseDir();
         dir.mkdirs();

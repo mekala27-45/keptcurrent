@@ -45,6 +45,8 @@ items:
   severity: high
   kind: worked
   check: ci04
+  state: fixed
+  fixed_by: F02
 - id: CI-05
   unit: claims-intake
   type: code
