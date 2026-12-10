@@ -91,4 +91,10 @@ class ClaimsIntakeTest {
     void referencesLookLikeClaimReferences() {
         assertThat(references.next()).matches("CLM-[A-Z2-9]{10}");
     }
+
+    @Test
+    void snakeyamlIsNotOnTheClasspath() {
+        org.junit.jupiter.api.Assertions.assertThrows(ClassNotFoundException.class,
+                () -> Class.forName("org.yaml.snakeyaml.Yaml"));
+    }
 }
