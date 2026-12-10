@@ -44,29 +44,40 @@ capabilities:
     evidence: evidence/advisories/osv-2026-12-10.json
   scanners_pinned:
     capability: Scanners pinned to versions and verified by checksum
-    status: local only
-    step: 3
+    status: ran
     date: "2026-12-10"
-    where: session linux machine
-    evidence: docs/pins.md
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48469363306
+    evidence: evidence/ci/scan-48469363306/scans.json
+    note: The runner installed every scanner through scan/tools/install.sh with its checksum checks, then scanned all ten units. Pins are listed in docs/pins.md.
+    step: 3
   failed_scan_fails:
     capability: A scan that did not run fails the job
-    status: not built
+    status: ran
+    date: "2026-12-10"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48469355109
+    evidence: tests/scan/test_scan.py
+    note: Seven tests pin it: missing SARIF, SARIF with no runs, a missing scanner, an unexpected exit code, an empty Grype database, a changed rule pack, and the scan command exiting non zero. They run in the ci workflow on every push.
     step: 3
   findings_store:
     capability: One findings store from SARIF, with stable fingerprints
-    status: local only
-    step: 3
+    status: ran
     date: "2026-12-10"
-    where: session linux machine
-    evidence: evidence/scans/20261210-b.json
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48469363306
+    evidence: evidence/ci/scan-48469363306/scans.json
+    note: Two local scans kept every finding id (evidence/scans/20261210-a.json and 20261210-b.json); the runner ingested its own scan into a fresh store.
+    step: 3
   scorecard:
     capability: Scanner scorecard against the inventory, as sets
-    status: local only
-    step: 3
+    status: ran
     date: "2026-12-10"
-    where: session linux machine
-    evidence: evidence/scorecard/20261210-b.json
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48469363306
+    evidence: evidence/ci/scan-48469363306/scorecard.json
+    note: The runner and the session machine found the same 73 of 93 planted items and missed the same 20.
+    step: 3
   policy_status:
     capability: Policy, statuses per unit and grace periods
     status: local only

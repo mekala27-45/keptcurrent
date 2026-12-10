@@ -1,0 +1,375 @@
+{
+  "scan_id": "ci-48469363306",
+  "records": [
+    {
+      "unit": "claims-intake",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: java 7d0e2b65102a",
+      "sarif": "scan/work/ci-48469363306/claims-intake/semgrep.sarif",
+      "results": 3,
+      "started": "2026-12-10T04:11:49Z"
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "spotbugs",
+      "scanner_version": "4.10.5 with findsecbugs 1.14.0",
+      "database_time": "rules in spotbugs 4.10.5, findsecbugs 1.14.0",
+      "sarif": "scan/work/ci-48469363306/claims-intake/spotbugs.sarif",
+      "results": 22,
+      "started": "2026-12-10T04:12:07Z"
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/claims-intake/gitleaks.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:12:07Z"
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:12:07Z",
+      "sarif": "scan/work/ci-48469363306/claims-intake/osv-scanner.sarif",
+      "results": 135,
+      "started": "2026-12-10T04:12:09Z"
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/claims-intake/grype.sarif",
+      "results": 203,
+      "started": "2026-12-10T04:12:54Z"
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: java 7d0e2b65102a",
+      "sarif": "scan/work/ci-48469363306/eligibility-api/semgrep.sarif",
+      "results": 6,
+      "started": "2026-12-10T04:13:04Z"
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "spotbugs",
+      "scanner_version": "4.10.5 with findsecbugs 1.14.0",
+      "database_time": "rules in spotbugs 4.10.5, findsecbugs 1.14.0",
+      "sarif": "scan/work/ci-48469363306/eligibility-api/spotbugs.sarif",
+      "results": 21,
+      "started": "2026-12-10T04:13:13Z"
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/eligibility-api/gitleaks.sarif",
+      "results": 1,
+      "started": "2026-12-10T04:13:13Z"
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:13:13Z",
+      "sarif": "scan/work/ci-48469363306/eligibility-api/osv-scanner.sarif",
+      "results": 119,
+      "started": "2026-12-10T04:13:21Z"
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/eligibility-api/grype.sarif",
+      "results": 187,
+      "started": "2026-12-10T04:13:23Z"
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: java 7d0e2b65102a",
+      "sarif": "scan/work/ci-48469363306/remit-batch/semgrep.sarif",
+      "results": 5,
+      "started": "2026-12-10T04:13:42Z"
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "spotbugs",
+      "scanner_version": "4.10.5 with findsecbugs 1.14.0",
+      "database_time": "rules in spotbugs 4.10.5, findsecbugs 1.14.0",
+      "sarif": "scan/work/ci-48469363306/remit-batch/spotbugs.sarif",
+      "results": 28,
+      "started": "2026-12-10T04:13:53Z"
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/remit-batch/gitleaks.sarif",
+      "results": 2,
+      "started": "2026-12-10T04:13:53Z"
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:13:53Z",
+      "sarif": "scan/work/ci-48469363306/remit-batch/osv-scanner.sarif",
+      "results": 11,
+      "started": "2026-12-10T04:13:54Z"
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/remit-batch/grype.sarif",
+      "results": 11,
+      "started": "2026-12-10T04:13:56Z"
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: python de5bc79d074c",
+      "sarif": "scan/work/ci-48469363306/audit-export/semgrep.sarif",
+      "results": 4,
+      "started": "2026-12-10T04:14:01Z"
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "bandit",
+      "scanner_version": "1.9.4",
+      "database_time": "rules in bandit 1.9.4",
+      "sarif": "scan/work/ci-48469363306/audit-export/bandit.sarif",
+      "results": 12,
+      "started": "2026-12-10T04:14:01Z"
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/audit-export/gitleaks.sarif",
+      "results": 1,
+      "started": "2026-12-10T04:14:01Z"
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:14:01Z",
+      "sarif": "scan/work/ci-48469363306/audit-export/osv-scanner.sarif",
+      "results": 71,
+      "started": "2026-12-10T04:14:04Z"
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/audit-export/grype.sarif",
+      "results": 29,
+      "started": "2026-12-10T04:14:06Z"
+    },
+    {
+      "unit": "recon-etl",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: python de5bc79d074c",
+      "sarif": "scan/work/ci-48469363306/recon-etl/semgrep.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:11Z"
+    },
+    {
+      "unit": "recon-etl",
+      "scanner": "bandit",
+      "scanner_version": "1.9.4",
+      "database_time": "rules in bandit 1.9.4",
+      "sarif": "scan/work/ci-48469363306/recon-etl/bandit.sarif",
+      "results": 5,
+      "started": "2026-12-10T04:14:11Z"
+    },
+    {
+      "unit": "recon-etl",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/recon-etl/gitleaks.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:12Z"
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: python de5bc79d074c",
+      "sarif": "scan/work/ci-48469363306/edge-jobs/semgrep.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:17Z"
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "bandit",
+      "scanner_version": "1.9.4",
+      "database_time": "rules in bandit 1.9.4",
+      "sarif": "scan/work/ci-48469363306/edge-jobs/bandit.sarif",
+      "results": 2,
+      "started": "2026-12-10T04:14:17Z"
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/edge-jobs/gitleaks.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:17Z"
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:14:17Z",
+      "sarif": "scan/work/ci-48469363306/edge-jobs/osv-scanner.sarif",
+      "results": 20,
+      "started": "2026-12-10T04:14:18Z"
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/edge-jobs/grype.sarif",
+      "results": 10,
+      "started": "2026-12-10T04:14:21Z"
+    },
+    {
+      "unit": "provider-sync",
+      "scanner": "psscriptanalyzer",
+      "scanner_version": "1.25.0",
+      "database_time": "rules in PSScriptAnalyzer 1.25.0",
+      "sarif": "scan/work/ci-48469363306/provider-sync/psscriptanalyzer.sarif",
+      "results": 24,
+      "started": "2026-12-10T04:14:26Z"
+    },
+    {
+      "unit": "provider-sync",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/provider-sync/gitleaks.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:26Z"
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: javascript 745b13761f38",
+      "sarif": "scan/work/ci-48469363306/member-portal/semgrep.sarif",
+      "results": 1,
+      "started": "2026-12-10T04:14:31Z"
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/member-portal/gitleaks.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:31Z"
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:14:31Z",
+      "sarif": "scan/work/ci-48469363306/member-portal/osv-scanner.sarif",
+      "results": 32,
+      "started": "2026-12-10T04:14:36Z"
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/member-portal/grype.sarif",
+      "results": 31,
+      "started": "2026-12-10T04:14:39Z"
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: csharp 112d3c3fd64f",
+      "sarif": "scan/work/ci-48469363306/rules-service/semgrep.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:42Z"
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/rules-service/gitleaks.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:42Z"
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:14:42Z",
+      "sarif": "scan/work/ci-48469363306/rules-service/osv-scanner.sarif",
+      "results": 2,
+      "started": "2026-12-10T04:14:42Z"
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/rules-service/grype.sarif",
+      "results": 1,
+      "started": "2026-12-10T04:14:45Z"
+    },
+    {
+      "unit": "deploy",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: dockerfile e0a371f2d781, kubernetes df2a9fd500c7",
+      "sarif": "scan/work/ci-48469363306/deploy/semgrep.sarif",
+      "results": 8,
+      "started": "2026-12-10T04:14:48Z"
+    },
+    {
+      "unit": "deploy",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "sarif": "scan/work/ci-48469363306/deploy/gitleaks.sarif",
+      "results": 0,
+      "started": "2026-12-10T04:14:48Z"
+    },
+    {
+      "unit": "deploy",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "sarif": "scan/work/ci-48469363306/deploy/grype.sarif",
+      "results": 1815,
+      "started": "2026-12-10T04:15:09Z"
+    }
+  ],
+  "failed": []
+}
