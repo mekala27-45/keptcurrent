@@ -131,4 +131,19 @@ class RemitBatchTest {
             }
         }
     }
+
+    @Test
+    void checkpointRefusesATypeItNeverWrites() throws Exception {
+        Path file = dir.resolve("cp.bin");
+        try (java.io.ObjectOutputStream out = new java.io.ObjectOutputStream(Files.newOutputStream(file))) {
+            out.writeObject(new SerialMarker());
+        }
+        SerialMarker.built = false;
+        try {
+            Checkpoint.load(file);
+        } catch (Exception refused) {
+            // refusing the file is the expected outcome
+        }
+        assertTrue(!SerialMarker.built, "the checkpoint reader built an object of a type it never writes");
+    }
 }
