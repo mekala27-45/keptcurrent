@@ -117,6 +117,22 @@ class RemitBatchTest {
     }
 
     @Test
+    void skippedLinesAreLoggedWithoutLineBreaksOrControlCharacters() throws Exception {
+        String odd = "NOTE|reprocessed\u2028INFO forged line\u001b[2K\u0085end\n";
+        try (CapturedLog log = CapturedLog.on(RemitParser.class)) {
+            new RemitParser().parse(remit("odd.rmt", odd + FILE));
+            assertTrue(!log.messages.isEmpty());
+            for (String m : log.messages) {
+                for (char c : m.toCharArray()) {
+                    int type = Character.getType(c);
+                    assertTrue(!Character.isISOControl(c) && type != Character.LINE_SEPARATOR
+                            && type != Character.PARAGRAPH_SEPARATOR, "log line carries a break or control character: " + m);
+                }
+            }
+        }
+    }
+
+    @Test
     void checkpointRefusesATypeItNeverWrites() throws Exception {
         Path file = dir.resolve("cp.bin");
         try (java.io.ObjectOutputStream out = new java.io.ObjectOutputStream(Files.newOutputStream(file))) {
