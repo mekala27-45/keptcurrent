@@ -91,4 +91,13 @@ class ClaimsIntakeTest {
     void referencesLookLikeClaimReferences() {
         assertThat(references.next()).matches("CLM-[A-Z2-9]{10}");
     }
+
+    @Test
+    void loggedTextIsNotExpandedByLookups() {
+        org.apache.logging.log4j.core.layout.PatternLayout layout =
+                org.apache.logging.log4j.core.layout.PatternLayout.newBuilder().withPattern("%m").build();
+        org.apache.logging.log4j.core.LogEvent event = org.apache.logging.log4j.core.impl.Log4jLogEvent.newBuilder()
+                .setMessage(new org.apache.logging.log4j.message.SimpleMessage("ref ${java:version}")).build();
+        assertThat(layout.toSerializable(event)).isEqualTo("ref ${java:version}");
+    }
 }
