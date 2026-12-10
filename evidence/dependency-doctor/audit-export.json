@@ -1,0 +1,10 @@
+{
+  "file": "estate/audit-export/requirements.txt",
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "by_severity": {},
+    "by_kind": {},
+    "online": true
+  }
+}

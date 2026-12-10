@@ -1,0 +1,41 @@
+# Evals of the borrowed agent skills, run from the clone at commit 152095ab55af8fcbba36ca560961aedec744ab54 on 2026-12-10T04:22:11Z
+# Typographic dashes in the tools' output were replaced with hyphens, to pass the repository dash gate.
+## commit-archaeologist: python3 -I test_archaeologist.py
+  PASS control-characters: historical aliases include the original name
+  PASS control-characters: only the companion is a repeated co-change
+
+PASS - 30/30 checks
+exit 0
+## commit-archaeologist: skill_lint --strict
+Linting /home/claude/ref/awesome-llm-apps/agent_skills/commit-archaeologist (strict=on)
+  PASS - 0 error(s), 0 warning(s)
+## commit-archaeologist: skill_scanner
+
+Summary: 0 CRITICAL, 0 WARN, 0 INFO
+Verdict guidance: no pattern hits. Still read SKILL.md end-to-end - natural-language attacks evade pattern scanners (OWASP AST08).
+## scope-creep-detector: python3 -I test_scope_creep.py
+  PASS oversized hunk is detected
+  PASS plain unified diff without git headers is parsed
+
+PASS: 15/15 checks
+exit 0
+## scope-creep-detector: skill_lint --strict
+Linting /home/claude/ref/awesome-llm-apps/agent_skills/scope-creep-detector (strict=on)
+  PASS - 0 error(s), 0 warning(s)
+## scope-creep-detector: skill_scanner
+
+Summary: 0 CRITICAL, 0 WARN, 0 INFO
+Verdict guidance: no pattern hits. Still read SKILL.md end-to-end - natural-language attacks evade pattern scanners (OWASP AST08).
+## dependency-doctor: python3 -I test_dep_doctor.py
+  PASS normalized-requirements.txt exits successfully
+  PASS Python package aliases still share a normalized name
+
+PASS: 92/92 checks
+exit 0
+## dependency-doctor: skill_lint --strict
+Linting /home/claude/ref/awesome-llm-apps/agent_skills/dependency-doctor (strict=on)
+  PASS - 0 error(s), 0 warning(s)
+## dependency-doctor: skill_scanner
+
+Summary: 0 CRITICAL, 0 WARN, 5 INFO
+Verdict guidance: no pattern hits. Still read SKILL.md end-to-end - natural-language attacks evade pattern scanners (OWASP AST08).
