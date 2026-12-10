@@ -79,7 +79,9 @@ def rescan(tree: Path, unit: str) -> dict[str, Any]:
     tools = ROOT / "scan" / "tools"
     for sub in ("bin", ".venv", "spotbugs/lib"):
         target = tree / "scan" / "tools" / sub
-        if not target.exists():
+        if target.is_symlink() and not target.exists():
+            target.unlink()
+        if not target.exists() and not target.is_symlink():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.symlink_to(tools / sub)
     scan_id = f"answers-{unit}"

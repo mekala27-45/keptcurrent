@@ -16,8 +16,8 @@ obj/
 scan/work/
 /out/
 .env
-scan/tools/bin/
-scan/tools/.venv/
-scan/tools/spotbugs/lib/
+scan/tools/bin
+scan/tools/.venv
+scan/tools/spotbugs/lib
 .hallmark/
 site/.hallmark/
