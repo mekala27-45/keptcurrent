@@ -21,7 +21,7 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 5 | Twelve worked fixes with tests, rescans and change records | local only | 2026-12-10 | `evidence/fixes/pull-requests.json` |
 | 6 | Scheduled task monitor catching planted failures | done | 2026-12-10 | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
 | 7 | SQL Server tuning measured before and after | done | 2026-12-10 | `evidence/ci/sql-48475935819/run.json` |
-| 8 | Practice folder with checkers and setup page | local only | 2026-12-10 | `evidence/practice/java-2026-12-10.json` |
+| 8 | Practice folder with checkers and setup page | done | 2026-12-10 | `evidence/ci/practice-48485951546/run.json` |
 | 8 | Reference fixes for practice findings outside the Java units | not done |  |  |
 | 9 | Results page rendered from the manifest | local only | 2026-12-10 | `site/index.html` |
 | 10 | SFTP failure drills and runbook | not done |  |  |
@@ -43,4 +43,4 @@ Notes:
 - Twelve worked fixes with tests, rescans and change records: Verified by fixes/verify.py; one JSON per fix in evidence/fixes. The pull requests are open and wait for Ajay to merge.
 - Scheduled task monitor catching planted failures: Six healthy tasks and twelve planted failures registered on the Windows runner; all eighteen classified as planned. The first run (48475877558) classified the logon failure wrongly until an event rule was added.
 - SQL Server tuning measured before and after: Three worked tunings measured with plans in a SQL Server 2022 container on the Linux runner and on LocalDB on the Windows runner, and in the session container (evidence/sql/tunings.json). The seven practice pieces were checked against reference answers that live only on the answers branch.
-- Practice folder with checkers and setup page: Every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch (evidence/practice/drills-2026-12-10.json). Every Java finding check failed on main, passed on the answers tree, and the rescan of the answers tree no longer reported the finding where a scanner had found it.
+- Practice folder with checkers and setup page: On the Windows runner every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch. On the Linux runner every Java finding check failed on main and passed on the answers tree, and the rescan of the answers tree no longer reported the findings a scanner had found. The session ran the same proof first (evidence/practice).

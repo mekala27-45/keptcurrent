@@ -127,11 +127,12 @@ capabilities:
     step: 7
   practice:
     capability: Practice folder with checkers and setup page
-    status: local only
+    status: ran
     date: "2026-12-10"
-    where: session machine, SQL Server 2022 Developer container
-    evidence: evidence/practice/java-2026-12-10.json
-    note: "Every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch (evidence/practice/drills-2026-12-10.json). Every Java finding check failed on main, passed on the answers tree, and the rescan of the answers tree no longer reported the finding where a scanner had found it."
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48485951546
+    evidence: evidence/ci/practice-48485951546/run.json
+    note: "On the Windows runner every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch. On the Linux runner every Java finding check failed on main and passed on the answers tree, and the rescan of the answers tree no longer reported the findings a scanner had found. The session ran the same proof first (evidence/practice)."
     step: 8
   practice_answers_other_units:
     capability: Reference fixes for practice findings outside the Java units
