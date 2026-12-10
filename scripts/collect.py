@@ -8,6 +8,7 @@ results/parts/<area>.json. scripts/build_manifest.py then merges the parts.
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import sys
 from collections import Counter
@@ -322,7 +323,38 @@ def fixes(part: Part) -> None:
     )
 
 
-AREAS = {"estate": estate, "scan": scan, "policy": policy, "sql": sql, "fixes": fixes}
+def tasks(part: Part) -> None:
+    found = sorted((ROOT / "evidence" / "ci").glob("tasks-*/task-lab/task-report.json"))
+    if not found:
+        return
+    path = found[-1]
+    report = json.loads(path.read_text(encoding="utf-8"))
+    rows: list[list[Any]] = []
+    matched = planted = caught = 0
+    for r in report:
+        expected = r["Expected"]
+        like = expected["CauseLike"].lower()
+        ok = r["Status"] == expected["Status"] and (not like or fnmatch.fnmatch(r["Cause"].lower(), like))
+        matched += ok
+        if expected["Status"] != "healthy":
+            planted += 1
+            caught += ok
+        rows.append([r["Name"], expected["Status"], r["Status"], r["Cause"] or "none", "yes" if ok else "no"])
+    src = rel(path)
+    part.value("tasks.total", len(report), "int", src)
+    part.value("tasks.matched", matched, "int", src)
+    part.value("tasks.planted", planted, "int", src)
+    part.value("tasks.caught", caught, "int", src)
+    part.table(
+        "tasks.table",
+        ["Task", "Planned", "Monitor said", "Cause it named", "Match"],
+        ["text", "text", "text", "text", "text"],
+        rows,
+        src,
+    )
+
+
+AREAS = {"estate": estate, "scan": scan, "policy": policy, "sql": sql, "fixes": fixes, "tasks": tasks}
 
 
 def main(argv: list[str]) -> int:

@@ -74,6 +74,14 @@ The feeds behind the priority, locked by digest:
 {{ table('priority.feeds') }}
 
 {% endif %}
+{% if has('tasks.table') %}
+## Scheduled task monitor
+
+`ops/tasks` registers {{ v('tasks.total') }} tasks on a Windows runner: six healthy jobs and {{ v('tasks.planted') }} with a planted failure (zero exit with no file, a missing start folder, a relative path, an account without the batch logon right, a disabled task, a missed run, an overlap, a time limit, late input, a full disk, an unsigned script under AllSigned, an empty file). The monitor reads each task's state, its last result, the operational log events and the output it promised, and names a status and a cause. It caught {{ v('tasks.caught') }} of {{ v('tasks.planted') }} planted failures and classified {{ v('tasks.matched') }} of {{ v('tasks.total') }} tasks as planned.
+
+{{ table('tasks.table') }}
+
+{% endif %}
 {% if has('sql.tunings') %}
 ## SQL Server tuning
 

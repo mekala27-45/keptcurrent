@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 8 capabilities ran, 6 ran here only, 11 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 10 capabilities ran, 5 ran here only, 10 are not built yet, out of 25.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -35,8 +35,8 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 4 | Written mitigations with approver and expiry | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
 | 5 | Twelve worked fixes with tests, rescans and change records | local only | session linux machine, throwaway worktrees | `evidence/fixes/pull-requests.json` |
-| 6 | Scheduled task monitor catching planted failures | not built |  |  |
-| 7 | SQL Server tuning measured before and after | local only | session machine, SQL Server 2022 Developer container | `evidence/sql/tunings.json` |
+| 6 | Scheduled task monitor catching planted failures | ran | github actions | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
+| 7 | SQL Server tuning measured before and after | ran | github actions | `evidence/ci/sql-48475935819/run.json` |
 | 8 | Practice folder with checkers and setup page | not built |  |  |
 | 9 | Public results page | not built |  |  |
 | 10 | SFTP failure drills and runbook | not built |  |  |
@@ -158,6 +158,31 @@ The feeds behind the priority, locked by digest:
 | kev.json.gz | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json | 1,821 | 2026-12-10T04:27:44Z | 7228122a57127d8b |
 | osv-records.json.gz | https://api.osv.dev/v1/vulns/<id> | 1,270 | 2026-12-10T04:27:44Z | 011f5c5e5f169e1a |
 
+## Scheduled task monitor
+
+`ops/tasks` registers 18 tasks on a Windows runner: six healthy jobs and 12 with a planted failure (zero exit with no file, a missing start folder, a relative path, an account without the batch logon right, a disabled task, a missed run, an overlap, a time limit, late input, a full disk, an unsigned script under AllSigned, an empty file). The monitor reads each task's state, its last result, the operational log events and the output it promised, and names a status and a cause. It caught 12 of 12 planted failures and classified 18 of 18 tasks as planned.
+
+| Task | Planned | Monitor said | Cause it named | Match |
+| --- | --- | --- | --- | --- |
+| KC-Export | healthy | healthy | none | yes |
+| KC-Load | healthy | healthy | none | yes |
+| KC-Transfer | healthy | healthy | none | yes |
+| KC-Cleanup | healthy | healthy | none | yes |
+| KC-Report | healthy | healthy | none | yes |
+| KC-Sync | healthy | healthy | none | yes |
+| KC-F01-ZeroNoFile | silent failure | silent failure | the script returned zero and wrote no file | yes |
+| KC-F02-WrongStartFolder | failed | failed | the start folder C:\kc-lab\jobs-retired does not exist | yes |
+| KC-F03-RelativePath | silent failure | silent failure | a relative path sent the output to C:\Windows\System32\kc-out\relative-report-20261210.csv | yes |
+| KC-F04-NoBatchRight | failed | failed | the account kc_nopriv could not log on to run the task (events 101 and 104); most likely it lacks the log on as a batch job right | yes |
+| KC-F05-Disabled | missed | missed | the task is disabled, so it does not run at its scheduled time | yes |
+| KC-F06-MissedRun | missed | missed | the task has not run since it was registered; a run missed while the machine was off is not made up | yes |
+| KC-F07-Overlap | running too long | running too long | a new run was refused because the last one is still running (event 322) | yes |
+| KC-F08-TimeLimit | failed | failed | the run was stopped at its time limit | yes |
+| KC-F09-LateInput | silent failure | silent failure | the input file arrived after the run started, and the job exited zero without it | yes |
+| KC-F10-FullDisk | failed | failed | the volume that holds the output is full | yes |
+| KC-F11-ExecutionPolicy | failed | failed | the execution policy AllSigned refused the unsigned script | yes |
+| KC-F12-EmptyFile | silent failure | silent failure | the file has 0 rows, fewer than the 1 expected | yes |
+
 ## SQL Server tuning
 
 A schema of claims, members, providers and payments with 400,000 generated claims and 350,000 payments, on Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) . Ten slow or wrong pieces sit in `ops/sql/slow/`; 3 are tuned here and the rest are practice. Each tuning runs once to warm the cache and five times measured; reads are from the last run, times are medians, and the result must be the same before and after. Plans are kept as `.sqlplan` files beside the numbers.
@@ -167,6 +192,12 @@ A schema of claims, members, providers and payments with 400,000 generated claim
 | S01 | a predicate that cannot use an index | session container | 648 | 21 | 96.8% | 54.0 | 1.0 | yes | Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
 | S02 | a hidden type conversion | session container | 1,071 | 27 | 97.5% | 100.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
 | S03 | a missing index | session container | 1,261 | 3 | 99.8% | 19.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S01 | a predicate that cannot use an index | Linux runner container | 648 | 21 | 96.8% | 39.0 | 1.0 | yes | Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S02 | a hidden type conversion | Linux runner container | 1,071 | 27 | 97.5% | 68.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
+| S03 | a missing index | Linux runner container | 1,261 | 3 | 99.8% | 14.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S01 | a predicate that cannot use an index | Windows runner LocalDB | 648 | 21 | 96.8% | 45.0 | 1.0 | yes | Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S02 | a hidden type conversion | Windows runner LocalDB | 1,071 | 27 | 97.5% | 90.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
+| S03 | a missing index | Windows runner LocalDB | 1,261 | 3 | 99.8% | 15.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
 
 ## Using the practice folder
 
@@ -185,7 +216,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 ## What is not built
 
-- Scheduled task monitor catching planted failures
 - Practice folder with checkers and setup page
 - Public results page
 - SFTP failure drills and runbook

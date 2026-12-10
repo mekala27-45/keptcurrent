@@ -19,8 +19,8 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 4 | Written mitigations with approver and expiry | local only | 2026-12-10 | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | 2026-12-10 | `evidence/feeds/feeds.lock.json` |
 | 5 | Twelve worked fixes with tests, rescans and change records | local only | 2026-12-10 | `evidence/fixes/pull-requests.json` |
-| 6 | Scheduled task monitor catching planted failures | not done |  |  |
-| 7 | SQL Server tuning measured before and after | local only | 2026-12-10 | `evidence/sql/tunings.json` |
+| 6 | Scheduled task monitor catching planted failures | done | 2026-12-10 | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
+| 7 | SQL Server tuning measured before and after | done | 2026-12-10 | `evidence/ci/sql-48475935819/run.json` |
 | 8 | Practice folder with checkers and setup page | not done |  |  |
 | 9 | Public results page | not done |  |  |
 | 10 | SFTP failure drills and runbook | not done |  |  |
@@ -40,4 +40,5 @@ Notes:
 - One findings store from SARIF, with stable fingerprints: Two local scans kept every finding id (evidence/scans/20261210-a.json and 20261210-b.json); the runner ingested its own scan into a fresh store.
 - Scanner scorecard against the inventory, as sets: The runner and the session machine found the same 73 of 93 planted items and missed the same 20.
 - Twelve worked fixes with tests, rescans and change records: Verified by fixes/verify.py; one JSON per fix in evidence/fixes. The pull requests are open and wait for Ajay to merge.
-- SQL Server tuning measured before and after: Three worked tunings measured with plans; the seven practice pieces were checked against reference answers that live only on the answers branch.
+- Scheduled task monitor catching planted failures: Six healthy tasks and twelve planted failures registered on the Windows runner; all eighteen classified as planned. The first run (48475877558) classified the logon failure wrongly until an event rule was added.
+- SQL Server tuning measured before and after: Three worked tunings measured with plans in a SQL Server 2022 container on the Linux runner and on LocalDB on the Windows runner, and in the session container (evidence/sql/tunings.json). The seven practice pieces were checked against reference answers that live only on the answers branch.
