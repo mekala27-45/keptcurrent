@@ -52,6 +52,7 @@ def run_check(*args: str) -> subprocess.CompletedProcess[str]:
 PYTHON_DRILLS = [d for d in DRILLS if d.parent.name == "python"]
 
 
+@pytest.mark.planted
 @pytest.mark.parametrize("folder", PYTHON_DRILLS, ids=lambda p: p.name)
 def test_python_checkers_fail_the_starter_and_the_wrong_answer(folder: Path) -> None:
     item = folder.name.split("-")[0]

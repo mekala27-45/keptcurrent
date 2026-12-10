@@ -6,7 +6,11 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import pytest
 import yaml
+
+# The inventory describes main, where every planted item is still in place. The answers branch fixes them.
+pytestmark = pytest.mark.planted
 
 ROOT = Path(__file__).resolve().parents[2]
 ITEMS = yaml.safe_load((ROOT / "inventory" / "planted.yaml").read_text(encoding="utf-8"))["items"]
