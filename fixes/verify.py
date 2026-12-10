@@ -74,10 +74,9 @@ def run_test(tree: Path, fix: dict[str, Any]) -> tuple[bool, str]:
 
 def unit_suite(tree: Path, unit: str) -> dict[str, Any]:
     code, out = sh(["uv", "run", "python", "scripts/estate.py", unit, "--out", "scan/work/fix-estate"], tree)
-    last = out.strip().splitlines()[-2:] if out.strip() else []
-    result = {}
-    for line in last:
-        if line.startswith("{"):
+    result: dict[str, Any] = {}
+    for line in out.splitlines():
+        if line.startswith('{"unit"'):
             result = json.loads(line)
     return {
         "passed": code == 0,

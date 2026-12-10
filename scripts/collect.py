@@ -279,7 +279,50 @@ def sql(part: Part) -> None:
     )
 
 
-AREAS = {"estate": estate, "scan": scan, "policy": policy, "sql": sql}
+def fixes(part: Part) -> None:
+    prs = json.loads((ROOT / "evidence" / "fixes" / "pull-requests.json").read_text(encoding="utf-8"))
+    spec = yaml.safe_load((ROOT / "fixes" / "fixes.yaml").read_text(encoding="utf-8"))["fixes"]
+    rows: list[list[Any]] = []
+    verified = 0
+    for f in spec:
+        ev_path = ROOT / "evidence" / "fixes" / f"{f['id']}.json"
+        ev = json.loads(ev_path.read_text(encoding="utf-8"))
+        verified += 1 if ev["verified"] else 0
+        case = f["case"] if f["type"] == "dependency" else "code"
+        rows.append(
+            [
+                f["id"],
+                ", ".join(f["items"]),
+                case,
+                "yes" if ev["test_failed_before"] else "no",
+                "yes" if ev["test_passed_after"] else "no",
+                ev["unit_suite_after"]["tests"],
+                "yes" if ev["rescan"]["clean"] else "no",
+                f"#{prs[f['id']]['number']}",
+            ]
+        )
+    src = "evidence/fixes"
+    part.value("fixes.count", len(spec), "int", src)
+    part.value("fixes.verified", verified, "int", src)
+    part.table(
+        "fixes.table",
+        [
+            "Fix",
+            "Items",
+            "Case",
+            "Test fails before",
+            "Passes after",
+            "Unit tests after",
+            "Rescan clean",
+            "Pull request",
+        ],
+        ["text", "text", "text", "text", "text", "int", "text", "text"],
+        rows,
+        src,
+    )
+
+
+AREAS = {"estate": estate, "scan": scan, "policy": policy, "sql": sql, "fixes": fixes}
 
 
 def main(argv: list[str]) -> int:

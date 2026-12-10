@@ -46,6 +46,14 @@ Scored against `inventory/planted.yaml` as sets of item ids. {{ v('scorecard.fou
 A second scan of the same code kept every finding: {{ v('scan.first.new') }} new in the first scan, {{ v('scan.second.open') }} open and {{ v('scan.second.new') }} new in the second.
 
 {% endif %}
+{% if has('fixes.table') %}
+## Worked fixes
+
+{{ v('fixes.count') }} worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; {{ v('fixes.verified') }} of {{ v('fixes.count') }} passed all four. The pull requests wait for me to review and merge; nothing merges itself.
+
+{{ table('fixes.table') }}
+
+{% endif %}
 {% if has('policy.units') %}
 ## Policy and status
 

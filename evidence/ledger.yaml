@@ -101,7 +101,11 @@ capabilities:
     evidence: evidence/feeds/feeds.lock.json
   worked_fixes:
     capability: Twelve worked fixes with tests, rescans and change records
-    status: not built
+    status: local only
+    date: "2026-12-10"
+    where: session linux machine, throwaway worktrees
+    evidence: evidence/fixes/pull-requests.json
+    note: "Verified by fixes/verify.py; one JSON per fix in evidence/fixes. The pull requests are open and wait for Ajay to merge."
     step: 5
   tasks_monitor:
     capability: Scheduled task monitor catching planted failures

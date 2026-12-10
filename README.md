@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 8 capabilities ran, 5 ran here only, 12 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 8 capabilities ran, 6 ran here only, 11 are not built yet, out of 25.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 4 | Policy, statuses per unit and grace periods | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Written mitigations with approver and expiry | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
-| 5 | Twelve worked fixes with tests, rescans and change records | not built |  |  |
+| 5 | Twelve worked fixes with tests, rescans and change records | local only | session linux machine, throwaway worktrees | `evidence/fixes/pull-requests.json` |
 | 6 | Scheduled task monitor catching planted failures | not built |  |  |
 | 7 | SQL Server tuning measured before and after | local only | session machine, SQL Server 2022 Developer container | `evidence/sql/tunings.json` |
 | 8 | Practice folder with checkers and setup page | not built |  |  |
@@ -90,6 +90,25 @@ Scored against `inventory/planted.yaml` as sets of item ids. 73 of 93 planted it
 | spotbugs | 35 | 26 | 9 | 43 |
 
 A second scan of the same code kept every finding: 441 new in the first scan, 441 open and 0 new in the second.
+
+## Worked fixes
+
+12 worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; 12 of 12 passed all four. The pull requests wait for me to review and merge; nothing merges itself.
+
+| Fix | Items | Case | Test fails before | Passes after | Unit tests after | Rescan clean | Pull request |
+| --- | --- | --- | --- | --- | ---: | --- | --- |
+| F01 | CI-01 | code | yes | yes | 9 | yes | #1 |
+| F02 | CI-04 | code | yes | yes | 9 | yes | #2 |
+| F03 | EA-01 | code | yes | yes | 11 | yes | #3 |
+| F04 | RB-01 | code | yes | yes | 14 | yes | #4 |
+| F05 | RB-02 | code | yes | yes | 14 | yes | #5 |
+| F06 | AE-02 | code | yes | yes | 8 | yes | #6 |
+| D01 | DEP-01 | direct upgrade | yes | yes | 14 | yes | #7 |
+| D02 | DEP-02 | transitive pinned through dependency management | yes | yes | 9 | yes | #8 |
+| D03 | DEP-03 | exclusion | yes | yes | 9 | yes | #9 |
+| D04 | DEP-04, EA-03 | upgrade that breaks a caller | yes | yes | 11 | yes | #10 |
+| D05 | DEP-05 | direct upgrade, newest release the runtime allows | yes | yes | 8 | yes | #11 |
+| D06 | DEP-06 | no fixed version for one advisory, handled by a mitigation | yes | yes | 8 | yes | #12 |
 
 ## Policy and status
 
@@ -166,7 +185,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 ## What is not built
 
-- Twelve worked fixes with tests, rescans and change records
 - Scheduled task monitor catching planted failures
 - Practice folder with checkers and setup page
 - Public results page

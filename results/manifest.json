@@ -11,6 +11,16 @@
       "format": "int",
       "source": "evidence/estate"
     },
+    "fixes.count": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/fixes"
+    },
+    "fixes.verified": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/fixes"
+    },
     "inventory.advisories_read": {
       "value": 40,
       "format": "int",
@@ -47,12 +57,12 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.local_only": {
-      "value": 5,
+      "value": 6,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.not_built": {
-      "value": 12,
+      "value": 11,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
@@ -248,6 +258,151 @@
         ]
       ],
       "source": "evidence/estate"
+    },
+    "fixes.table": {
+      "columns": [
+        "Fix",
+        "Items",
+        "Case",
+        "Test fails before",
+        "Passes after",
+        "Unit tests after",
+        "Rescan clean",
+        "Pull request"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "int",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "F01",
+          "CI-01",
+          "code",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#1"
+        ],
+        [
+          "F02",
+          "CI-04",
+          "code",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#2"
+        ],
+        [
+          "F03",
+          "EA-01",
+          "code",
+          "yes",
+          "yes",
+          11,
+          "yes",
+          "#3"
+        ],
+        [
+          "F04",
+          "RB-01",
+          "code",
+          "yes",
+          "yes",
+          14,
+          "yes",
+          "#4"
+        ],
+        [
+          "F05",
+          "RB-02",
+          "code",
+          "yes",
+          "yes",
+          14,
+          "yes",
+          "#5"
+        ],
+        [
+          "F06",
+          "AE-02",
+          "code",
+          "yes",
+          "yes",
+          8,
+          "yes",
+          "#6"
+        ],
+        [
+          "D01",
+          "DEP-01",
+          "direct upgrade",
+          "yes",
+          "yes",
+          14,
+          "yes",
+          "#7"
+        ],
+        [
+          "D02",
+          "DEP-02",
+          "transitive pinned through dependency management",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#8"
+        ],
+        [
+          "D03",
+          "DEP-03",
+          "exclusion",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#9"
+        ],
+        [
+          "D04",
+          "DEP-04, EA-03",
+          "upgrade that breaks a caller",
+          "yes",
+          "yes",
+          11,
+          "yes",
+          "#10"
+        ],
+        [
+          "D05",
+          "DEP-05",
+          "direct upgrade, newest release the runtime allows",
+          "yes",
+          "yes",
+          8,
+          "yes",
+          "#11"
+        ],
+        [
+          "D06",
+          "DEP-06",
+          "no fixed version for one advisory, handled by a mitigation",
+          "yes",
+          "yes",
+          8,
+          "yes",
+          "#12"
+        ]
+      ],
+      "source": "evidence/fixes"
     },
     "policy.mitigations": {
       "columns": [

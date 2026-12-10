@@ -1,0 +1,62 @@
+{
+ "F01": {
+  "number": 1,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/1",
+  "branch": "fix/F01-member-search-sql"
+ },
+ "F02": {
+  "number": 2,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/2",
+  "branch": "fix/F02-attachment-path"
+ },
+ "F03": {
+  "number": 3,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/3",
+  "branch": "fix/F03-eligibility-xxe"
+ },
+ "F04": {
+  "number": 4,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/4",
+  "branch": "fix/F04-remit-log-line"
+ },
+ "F05": {
+  "number": 5,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/5",
+  "branch": "fix/F05-checkpoint-filter"
+ },
+ "F06": {
+  "number": 6,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/6",
+  "branch": "fix/F06-export-compress"
+ },
+ "D01": {
+  "number": 7,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/7",
+  "branch": "fix/D01-remit-log4j"
+ },
+ "D02": {
+  "number": 8,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/8",
+  "branch": "fix/D02-claims-log4j-managed"
+ },
+ "D03": {
+  "number": 9,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/9",
+  "branch": "fix/D03-claims-drop-snakeyaml"
+ },
+ "D04": {
+  "number": 10,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/10",
+  "branch": "fix/D04-eligibility-snakeyaml"
+ },
+ "D05": {
+  "number": 11,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/11",
+  "branch": "fix/D05-export-requests"
+ },
+ "D06": {
+  "number": 12,
+  "url": "https://github.com/mekala27-45/keptcurrent/pull/12",
+  "branch": "fix/D06-export-ecdsa"
+ }
+}

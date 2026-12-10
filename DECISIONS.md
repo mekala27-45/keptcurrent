@@ -34,3 +34,9 @@ Dated decisions and reversals. Newest last.
 - MIT-002 covers only the Minerva advisory on ecdsa. Until the ecdsa upgrade (worked fix D06) removes the other advisory, the finding stays open, by design of the covers rule.
 - The identifier scan skips its NPI and phone checks in `evidence/ci/`, where GitHub writes runner names that end in ten digit counters.
 - The README lists only the CVEs that are on the known exploited list for each finding, with a count of the rest, because a full CVE list of an old Tomcat is unreadable.
+- Worked fixes are pull requests that I, the session, open and never merge. Ajay reviews and merges them. Until then main keeps the planted state, and the ledger marks the fixes as verified in the session.
+- Each fix is proved by `fixes/verify.py` in throwaway git worktrees, so the checkout the build works in never changes branch while a job writes to it. Two evidence files were lost earlier when I switched branches under a running job.
+- F05 first used an ObjectInputFilter. The test and the unit tests passed, but SpotBugs and Semgrep still reported the readObject call, so the rescan was not clean. I replaced Java serialization with a plain text checkpoint, which the scanners no longer report.
+- D04 shows the upgrade that breaks a caller. A plain `mvn compile` after the version bump reported success from stale classes; `mvn clean compile` showed the break. The harness and CI build from clean trees.
+- D05 stops at requests 2.32.5 because 2.33 needs Python 3.10. The one advisory left on 2.32.5 waits for the Phase 2 image migration that moves audit-export to a supported Python.
+- The snakeyaml 2.7 upgrade (D04) also closes EA-03, the uploaded YAML load, because the 2.x default loader refuses global tags. EA-03 is marked worked and fixed by D04 in the inventory on that branch.
