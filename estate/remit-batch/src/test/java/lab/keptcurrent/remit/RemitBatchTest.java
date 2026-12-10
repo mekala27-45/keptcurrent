@@ -146,4 +146,13 @@ class RemitBatchTest {
         }
         assertTrue(!SerialMarker.built, "the checkpoint reader built an object of a type it never writes");
     }
+
+    @Test
+    void loggedTextIsNotExpandedByLookups() {
+        org.apache.logging.log4j.core.layout.PatternLayout layout =
+                org.apache.logging.log4j.core.layout.PatternLayout.newBuilder().withPattern("%m").build();
+        org.apache.logging.log4j.core.LogEvent event = org.apache.logging.log4j.core.impl.Log4jLogEvent.newBuilder()
+                .setMessage(new org.apache.logging.log4j.message.SimpleMessage("ref ${java:version}")).build();
+        assertEquals("ref ${java:version}", layout.toSerializable(event));
+    }
 }

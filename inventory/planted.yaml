@@ -717,6 +717,8 @@ items:
   severity: very high
   kind: worked
   case: direct upgrade
+  state: fixed
+  fixed_by: D01
 - id: DEP-02
   unit: claims-intake
   type: dependency
