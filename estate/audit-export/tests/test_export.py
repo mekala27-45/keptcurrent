@@ -52,3 +52,14 @@ def test_missing_cache_is_empty(tmp_path):
 
 def test_summary_lists_members():
     assert "Pat Example" in export.summary_html("PARTNER01", ROWS)
+
+
+def installed(name):
+    from importlib.metadata import version
+
+    return tuple(int(part) for part in version(name).split(".")[:3])
+
+
+def test_requests_is_at_or_past_its_fixed_versions():
+    # OSV lists GHSA-j8r2-6x86-q33q as fixed in 2.31.0 and GHSA-9wx4-h78v-vm56 as fixed in 2.32.0.
+    assert installed("requests") >= (2, 32, 0)
