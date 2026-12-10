@@ -1,0 +1,128 @@
+[
+  {
+    "TaskName": "KC-F01-ZeroNoFile",
+    "LastRunTime": "2026-12-10T05:03:13+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F02-WrongStartFolder",
+    "LastRunTime": "2026-12-10T05:03:15+00:00",
+    "LastTaskResult": 2147942667,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F05-Disabled",
+    "LastRunTime": "1999-11-30T00:00:00+00:00",
+    "LastTaskResult": 267011,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-Cleanup",
+    "LastRunTime": "2026-12-10T05:03:11+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F06-MissedRun",
+    "LastRunTime": "1999-11-30T00:00:00+00:00",
+    "LastTaskResult": 267011,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-Export",
+    "LastRunTime": "2026-12-10T05:03:01+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F03-RelativePath",
+    "LastRunTime": "2026-12-10T05:03:18+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F04-NoBatchRight",
+    "LastRunTime": "1999-11-30T00:00:00+00:00",
+    "LastTaskResult": 267011,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F07-Overlap",
+    "LastRunTime": "2026-12-10T05:03:51+00:00",
+    "LastTaskResult": 2147946720,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F08-TimeLimit",
+    "LastRunTime": "2026-12-10T05:03:31+00:00",
+    "LastTaskResult": 267014,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F09-LateInput",
+    "LastRunTime": "2026-12-10T05:03:22+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F11-ExecutionPolicy",
+    "LastRunTime": "2026-12-10T05:03:27+00:00",
+    "LastTaskResult": 1,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F10-FullDisk",
+    "LastRunTime": "2026-12-10T05:03:25+00:00",
+    "LastTaskResult": 112,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-F12-EmptyFile",
+    "LastRunTime": "2026-12-10T05:03:29+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-Load",
+    "LastRunTime": "2026-12-10T05:03:04+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-Report",
+    "LastRunTime": "2026-12-10T05:03:08+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-Sync",
+    "LastRunTime": "2026-12-10T05:02:59+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  },
+  {
+    "TaskName": "KC-Transfer",
+    "LastRunTime": "2026-12-10T05:03:06+00:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-11T02:00:00+00:00",
+    "NumberOfMissedRuns": 0
+  }
+]

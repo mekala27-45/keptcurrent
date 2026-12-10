@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  MAVEN_OPTS: -Daether.transport.http.retryHandler.count=6 -Daether.transport.http.retryHandler.interval=5000
 jobs:
   unit:
     name: ${{ matrix.unit }}
@@ -21,6 +23,14 @@ jobs:
             8
             11
             17
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: deps-${{ runner.os }}-${{ hashFiles('estate/**/pom.xml', 'estate/**/build.gradle', 'estate/**/gradle.lockfile', 'scan/tools/spotbugs/pom.xml') }}
+          restore-keys: deps-${{ runner.os }}-
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"

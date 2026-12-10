@@ -1,0 +1,82 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "overlap": [
+        "audit",
+        "export"
+      ],
+      "path": "estate/audit-export/requirements.txt",
+      "reasons": [
+        "intent/path overlap: audit, export",
+        "new dependency"
+      ],
+      "relatedness": 0.5,
+      "signals": [
+        "new_dependency"
+      ],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 11,
+      "deletions": 0,
+      "overlap": [
+        "audit",
+        "export"
+      ],
+      "path": "estate/audit-export/tests/test_export.py",
+      "reasons": [
+        "intent/path overlap: audit, export"
+      ],
+      "relatedness": 0.5,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "upgrade requests in audit-export to 2.32.5",
+  "likely_creep": [
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [
+    {
+      "line": "charset-normalizer==3.5.3",
+      "name": "charset-normalizer",
+      "path": "estate/audit-export/requirements.txt"
+    }
+  ],
+  "stats": {
+    "additions": 15,
+    "deletions": 2,
+    "files_touched": 3,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 2,
+      "inventory": 1
+    }
+  }
+}

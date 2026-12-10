@@ -1,0 +1,125 @@
+{
+ "server": {
+  "version": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) ",
+  "edition": "Developer Edition (64-bit)",
+  "collation": "SQL_Latin1_General_CP1_CI_AS",
+  "claims": 400000,
+  "payments": 350000
+ },
+ "runs_per_side": 5,
+ "tunings": [
+  {
+   "id": "S01",
+   "title": "claims in a month",
+   "pattern": "a predicate that cannot use an index",
+   "kind": "worked",
+   "before": {
+    "reads": 648,
+    "cpu_ms": 53.0,
+    "elapsed_ms": 54.0,
+    "rows": 1,
+    "result_sha256": "fdc418c4c7ffbf84c0ab3d9ac9724a0d16f4908f84abdfc72f8f1550fd914bb9",
+    "operators": [
+     "Compute Scalar",
+     "Index Scan",
+     "Stream Aggregate"
+    ],
+    "plan_file": "evidence/sql/S01/before.sqlplan"
+   },
+   "after": {
+    "reads": 21,
+    "cpu_ms": 2.0,
+    "elapsed_ms": 1.0,
+    "rows": 1,
+    "result_sha256": "fdc418c4c7ffbf84c0ab3d9ac9724a0d16f4908f84abdfc72f8f1550fd914bb9",
+    "operators": [
+     "Compute Scalar",
+     "Index Seek",
+     "Stream Aggregate"
+    ],
+    "plan_file": "evidence/sql/S01/after.sqlplan"
+   },
+   "metric": "reads",
+   "cut": 0.9676,
+   "kept_result": true,
+   "improved": true,
+   "measured_at": "2026-12-10T04:54:11Z"
+  },
+  {
+   "id": "S02",
+   "title": "claims for one member",
+   "pattern": "a hidden type conversion",
+   "kind": "worked",
+   "before": {
+    "reads": 1071,
+    "cpu_ms": 98.0,
+    "elapsed_ms": 100.0,
+    "rows": 8,
+    "result_sha256": "9c0c860f7d98e81b54ddc67b2523a3e6b5953e04ecde0798bfb04c3801c9ab74",
+    "operators": [
+     "Clustered Index Seek",
+     "Index Scan",
+     "Nested Loops",
+     "Sort"
+    ],
+    "plan_file": "evidence/sql/S02/before.sqlplan"
+   },
+   "after": {
+    "reads": 27,
+    "cpu_ms": 0.0,
+    "elapsed_ms": 0.0,
+    "rows": 8,
+    "result_sha256": "9c0c860f7d98e81b54ddc67b2523a3e6b5953e04ecde0798bfb04c3801c9ab74",
+    "operators": [
+     "Clustered Index Seek",
+     "Index Seek",
+     "Nested Loops",
+     "Sort"
+    ],
+    "plan_file": "evidence/sql/S02/after.sqlplan"
+   },
+   "metric": "reads",
+   "cut": 0.9748,
+   "kept_result": true,
+   "improved": true,
+   "measured_at": "2026-12-10T04:54:11Z"
+  },
+  {
+   "id": "S03",
+   "title": "payments for one claim",
+   "pattern": "a missing index",
+   "kind": "worked",
+   "before": {
+    "reads": 1261,
+    "cpu_ms": 19.0,
+    "elapsed_ms": 19.0,
+    "rows": 1,
+    "result_sha256": "1f26c3704c5f11aea34cacfd7823a19e6fde0451f982a84de46e9afae3150079",
+    "operators": [
+     "Clustered Index Scan",
+     "Compute Scalar",
+     "Stream Aggregate"
+    ],
+    "plan_file": "evidence/sql/S03/before.sqlplan"
+   },
+   "after": {
+    "reads": 3,
+    "cpu_ms": 0.0,
+    "elapsed_ms": 0.0,
+    "rows": 1,
+    "result_sha256": "1f26c3704c5f11aea34cacfd7823a19e6fde0451f982a84de46e9afae3150079",
+    "operators": [
+     "Compute Scalar",
+     "Index Seek",
+     "Stream Aggregate"
+    ],
+    "plan_file": "evidence/sql/S03/after.sqlplan"
+   },
+   "metric": "reads",
+   "cut": 0.9976,
+   "kept_result": true,
+   "improved": true,
+   "measured_at": "2026-12-10T04:54:12Z"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# What the checker compares your result with. A hash, never the answer.
+id: SQL06
+ordered: false
+forbid:
+- CURSOR
+- WHILE
+expected_rows: 200
+expected_sha256: 520bccd660da0ca48633afb1d6b7af8fe57fef33acf4706268793e6ebb691792
