@@ -1,0 +1,81 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 4,
+      "deletions": 1,
+      "overlap": [
+        "attachment"
+      ],
+      "path": "estate/claims-intake/src/main/java/lab/keptcurrent/claims/AttachmentStore.java",
+      "reasons": [
+        "intent/path overlap: attachment"
+      ],
+      "relatedness": 0.2,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "keep attachment reads inside the attachment folder",
+  "likely_creep": [
+    {
+      "additions": 15,
+      "deletions": 0,
+      "overlap": [],
+      "path": "estate/claims-intake/src/test/java/lab/keptcurrent/claims/ClaimsIntakeTest.java",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 0,
+      "deletions": 15,
+      "overlap": [],
+      "path": "estate/claims-intake/src/test/java/lab/keptcurrent/claims/practice/ClaimsPracticeTest.java",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 21,
+    "deletions": 16,
+    "files_touched": 4,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 3,
+      "inventory": 1
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# What the checker compares your result with. A hash, never the answer.
+id: SQL09
+ordered: false
+expected_rows: 4
+expected_sha256: 9d61b8e2b9e223619be098e9931112b6a65f681e2e512cc252ef5cab7cc0ffb7

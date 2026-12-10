@@ -1,0 +1,81 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 39,
+      "deletions": 0,
+      "overlap": [
+        "log"
+      ],
+      "path": "estate/remit-batch/src/test/java/lab/keptcurrent/remit/CapturedLog.java",
+      "reasons": [
+        "intent/path overlap: log"
+      ],
+      "relatedness": 0.167,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "log skipped remittance lines as printable text",
+  "likely_creep": [
+    {
+      "additions": 13,
+      "deletions": 1,
+      "overlap": [],
+      "path": "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitParser.java",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 16,
+      "deletions": 0,
+      "overlap": [],
+      "path": "estate/remit-batch/src/test/java/lab/keptcurrent/remit/RemitBatchTest.java",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 70,
+    "deletions": 1,
+    "files_touched": 4,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 3,
+      "inventory": 1
+    }
+  }
+}

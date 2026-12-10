@@ -1,0 +1,51 @@
+{
+ "id": "D05",
+ "branch": "fix/D05-export-requests",
+ "items": [
+  "DEP-05"
+ ],
+ "test": {
+  "kind": "pytest",
+  "select": "tests/test_export.py::test_requests_is_at_or_past_its_fixed_versions"
+ },
+ "test_commit": "3616a86b17674d2655536127715b642cedbd6341",
+ "fix_commit": "e921ea35becbaf2bb283361d0f984f0235f436d6",
+ "test_failed_before": true,
+ "test_passed_after": true,
+ "unit_suite_after": {
+  "passed": true,
+  "tests": 8,
+  "failures": 0,
+  "runtime": "Python 3.9.25"
+ },
+ "rescan": {
+  "ran": true,
+  "scanners": [
+   "bandit 1.9.4",
+   "gitleaks v8.30.1",
+   "grype v0.122.1",
+   "osv-scanner v2.7.1",
+   "semgrep 1.189.0"
+  ],
+  "items_still_reported": [],
+  "clean": true,
+  "found_by_any_scanner": [
+   "AE-01",
+   "AE-02",
+   "AE-03",
+   "AE-04",
+   "AE-05",
+   "AE-07",
+   "AE-08",
+   "AE-09",
+   "AE-10",
+   "DEP-06",
+   "DEP-11",
+   "DEP-12",
+   "DEP-13"
+  ]
+ },
+ "verified": true,
+ "verified_at": "2026-12-10T04:58:49Z",
+ "before_output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_requests_is_at_or_past_its_fixed_versions ________________\n\n    def test_requests_is_at_or_past_its_fixed_versions():\n        # OSV lists GHSA-j8r2-6x86-q33q as fixed in 2.31.0 and GHSA-9wx4-h78v-vm56 as fixed in 2.32.0.\n>       assert installed(\"requests\") >= (2, 32, 0)\nE       AssertionError: assert (2, 25, 1) >= (2, 32, 0)\nE        +  where (2, 25, 1) = installed('requests')\n\ntests/test_export.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_export.py::test_requests_is_at_or_past_its_fixed_versions\n"
+}
