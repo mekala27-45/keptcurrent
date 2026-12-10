@@ -115,4 +115,13 @@ class RemitBatchTest {
         assertEquals(0, RemitBatch.run(dir.resolve("inbox"), dir.resolve("reports"), cp));
         assertTrue(Files.exists(dir.resolve("reports/b.rmt.report")));
     }
+
+    @Test
+    void loggedTextIsNotExpandedByLookups() {
+        org.apache.logging.log4j.core.layout.PatternLayout layout =
+                org.apache.logging.log4j.core.layout.PatternLayout.newBuilder().withPattern("%m").build();
+        org.apache.logging.log4j.core.LogEvent event = org.apache.logging.log4j.core.impl.Log4jLogEvent.newBuilder()
+                .setMessage(new org.apache.logging.log4j.message.SimpleMessage("ref ${java:version}")).build();
+        assertEquals("ref ${java:version}", layout.toSerializable(event));
+    }
 }
