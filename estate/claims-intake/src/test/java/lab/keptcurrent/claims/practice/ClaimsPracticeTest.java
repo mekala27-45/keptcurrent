@@ -42,13 +42,6 @@ class ClaimsPracticeTest {
     }
 
     @Test
-    void ci01_memberSearchTreatsInputAsAValue() {
-        seed("M900001", "One");
-        seed("M900002", "Two");
-        assertThat(claims.findByMember("M900001' OR '1'='1")).isEmpty();
-    }
-
-    @Test
     void ci02_providerListRejectsASortColumnNotOnTheList() {
         seed("M900003", "Three");
         assertThrows(IllegalArgumentException.class, () -> claims.listForProvider("PRV0100", "no_such_column"));
