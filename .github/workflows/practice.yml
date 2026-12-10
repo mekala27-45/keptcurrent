@@ -71,8 +71,8 @@ jobs:
             ~/.m2/repository
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: deps-${{ runner.os }}-${{ hashFiles('estate/**/pom.xml', 'estate/**/build.gradle', 'estate/**/gradle.lockfile', 'scan/tools/spotbugs/pom.xml') }}
-          restore-keys: deps-${{ runner.os }}-
+          key: deps-${{ runner.os }}-practice-java-${{ hashFiles('estate/**/pom.xml', 'estate/**/build.gradle', 'estate/**/gradle.lockfile', 'scan/tools/spotbugs/pom.xml') }}
+          restore-keys: deps-${{ runner.os }}-practice-java-
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
         with:
           python-version: "3.12"
