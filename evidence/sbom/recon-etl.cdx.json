@@ -1,0 +1,114 @@
+{
+ "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+ "bomFormat": "CycloneDX",
+ "components": [
+  {
+   "bom-ref": "pkg:pypi/pytest@7.4.4?package-id=6b0f77bf5c993ac3",
+   "cpe": "cpe:2.3:a:python-pytest:python-pytest:7.4.4:*:*:*:*:*:*:*",
+   "name": "pytest",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "python-package-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "python-pip-requirements-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python-pytest:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pytest:python-pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pytest:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pytest:python-pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pytest:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python-pytest:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:python-pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pytest:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pytest:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/requirements-dev.txt"
+    }
+   ],
+   "purl": "pkg:pypi/pytest@7.4.4",
+   "type": "library",
+   "version": "7.4.4"
+  },
+  {
+   "bom-ref": "4ba17b6e41ad51a8",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "305c6068dc17e9eab33f28df2f52a83a35eeee17"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "5cc1de5afc71da7c2ca07b083030e038f6543d29d06f9b1c57b1e87a07020f5b"
+    }
+   ],
+   "name": "/requirements-dev.txt",
+   "type": "file"
+  }
+ ],
+ "metadata": {
+  "component": {
+   "bom-ref": "388fabc6db28b5c1",
+   "name": "/home/claude/keptcurrent/estate/recon-etl",
+   "type": "file"
+  },
+  "tools": {
+   "components": [
+    {
+     "author": "anchore",
+     "name": "syft",
+     "type": "application",
+     "version": "[not provided]"
+    }
+   ]
+  }
+ },
+ "specVersion": "1.7",
+ "version": 1
+}

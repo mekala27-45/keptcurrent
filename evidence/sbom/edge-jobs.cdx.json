@@ -1,0 +1,233 @@
+{
+ "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+ "bomFormat": "CycloneDX",
+ "components": [
+  {
+   "bom-ref": "pkg:pypi/kafka-python@2.0.2?package-id=308568f57a06fe52",
+   "cpe": "cpe:2.3:a:dpkp:kafka-python:2.0.2:*:*:*:*:python:*:*",
+   "name": "kafka-python",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "python-package-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "python-pip-requirements-entry"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/requirements.txt"
+    }
+   ],
+   "purl": "pkg:pypi/kafka-python@2.0.2",
+   "type": "library",
+   "version": "2.0.2"
+  },
+  {
+   "bom-ref": "pkg:pypi/pyspark@3.1.1?package-id=55f83173c923a218",
+   "cpe": "cpe:2.3:a:python-pyspark:python-pyspark:3.1.1:*:*:*:*:*:*:*",
+   "name": "pyspark",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "python-package-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "python-pip-requirements-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python-pyspark:python_pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pyspark:python-pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pyspark:python_pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pyspark:python-pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pyspark:python_pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python-pyspark:pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pyspark:pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:python-pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:python_pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pyspark:pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:pyspark:3.1.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/requirements.txt"
+    }
+   ],
+   "purl": "pkg:pypi/pyspark@3.1.1",
+   "type": "library",
+   "version": "3.1.1"
+  },
+  {
+   "bom-ref": "pkg:pypi/pytest@7.4.4?package-id=6b0f77bf5c993ac3",
+   "cpe": "cpe:2.3:a:python-pytest:python-pytest:7.4.4:*:*:*:*:*:*:*",
+   "name": "pytest",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "python-package-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "python"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "python-pip-requirements-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python-pytest:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pytest:python-pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pytest:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pytest:python-pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pytest:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python-pytest:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:python-pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:python_pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python_pytest:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:pytest:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:python:pytest:7.4.4:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/requirements-dev.txt"
+    }
+   ],
+   "purl": "pkg:pypi/pytest@7.4.4",
+   "type": "library",
+   "version": "7.4.4"
+  },
+  {
+   "bom-ref": "4ba17b6e41ad51a8",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "305c6068dc17e9eab33f28df2f52a83a35eeee17"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "5cc1de5afc71da7c2ca07b083030e038f6543d29d06f9b1c57b1e87a07020f5b"
+    }
+   ],
+   "name": "/requirements-dev.txt",
+   "type": "file"
+  },
+  {
+   "bom-ref": "26ca2b7dc025d550",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "da8c05a4a18160164f2cf082fff32ab5491f349e"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "3c8aabb786153c7b25b54a4bd9d89365150102617948fb06caa5c83eecde7fdd"
+    }
+   ],
+   "name": "/requirements.txt",
+   "type": "file"
+  }
+ ],
+ "metadata": {
+  "component": {
+   "bom-ref": "88b01674cf9f8ec2",
+   "name": "/home/claude/keptcurrent/estate/edge-jobs",
+   "type": "file"
+  },
+  "tools": {
+   "components": [
+    {
+     "author": "anchore",
+     "name": "syft",
+     "type": "application",
+     "version": "[not provided]"
+    }
+   ]
+  }
+ },
+ "specVersion": "1.7",
+ "version": 1
+}

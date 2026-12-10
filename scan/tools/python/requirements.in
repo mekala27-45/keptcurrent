@@ -1,0 +1,2 @@
+semgrep==1.189.0
+bandit[sarif]==1.9.4

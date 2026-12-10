@@ -168,6 +168,9 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ALLOWED_EMAIL_DOMAINS = ("example.com", "example.org", "example.net", "keptcurrent.example", "users.noreply.github.com")
 ALLOWED_EMAILS = {"mekalaajayk@gmail.com", "noreply@anthropic.com", "noreply@github.com"}
 IDENTIFIER_EXEMPT = {"docs/SPEC.md"}
+# SBOMs carry the public mailing list addresses that open source projects publish in their
+# package metadata. They identify projects, not people, so only the email check skips them.
+EMAIL_EXEMPT_PREFIXES = ("evidence/sbom/",)
 
 
 def luhn_valid(digits: str) -> bool:
@@ -187,7 +190,7 @@ def npi_valid(digits: str) -> bool:
     return len(digits) == 10 and luhn_valid("80840" + digits)
 
 
-def find_identifiers(text: str) -> list[tuple[int, str]]:
+def find_identifiers(text: str, *, emails: bool = True) -> list[tuple[int, str]]:
     hits: list[tuple[int, str]] = []
     for number, line in enumerate(text.splitlines(), start=1):
         if SSN.search(line):
@@ -203,10 +206,12 @@ def find_identifiers(text: str) -> list[tuple[int, str]]:
             hits.append((number, "Medicare beneficiary identifier pattern"))
         if PHONE.search(line):
             hits.append((number, "phone number pattern"))
-        for m in EMAIL.finditer(line):
+        for m in EMAIL.finditer(line) if emails else []:
             address = m.group(0).lower()
             if address in ALLOWED_EMAILS or address.endswith(ALLOWED_EMAIL_DOMAINS):
                 continue
+            if address.split("@", 1)[1].split(".", 1)[0].isdigit():
+                continue  # a package and version, such as name@1.2.3.jre, not an address
             hits.append((number, f"email address {address}"))
     return hits
 
@@ -223,7 +228,8 @@ def check_identifiers(root: Path, files: list[Path] | None = None) -> int:
         text = _read(path)
         if text is None:
             continue
-        problems += [str(Hit(rel, n, what)) for n, what in find_identifiers(text)]
+        emails = not rel.startswith(EMAIL_EXEMPT_PREFIXES)
+        problems += [str(Hit(rel, n, what)) for n, what in find_identifiers(text, emails=emails)]
     if problems:
         raise GateError("identifier scan failed:\n" + "\n".join(problems[:50]))
     return len(targets)

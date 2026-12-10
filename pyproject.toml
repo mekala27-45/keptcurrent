@@ -33,10 +33,10 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-packages = ["core", "scripts"]
+packages = ["core", "scripts", "scan"]
 mypy_path = "."
 explicit_package_bases = true
-exclude = ["estate/", "dashboard/"]
+exclude = ["estate/", "dashboard/", "scan/tools/", "scan/work/"]
 
 [[tool.mypy.overrides]]
 module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*"]

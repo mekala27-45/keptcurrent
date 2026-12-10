@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 0 capabilities ran, 3 ran here only, 22 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 0 capabilities ran, 6 ran here only, 19 are not built yet, out of 25.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -27,10 +27,10 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 1 | Continuous integration on the Windows runner | not built |  |  |
 | 2 | Ten estate units that build and pass their tests | local only | session linux machine | `evidence/estate` |
 | 2 | Planted inventory, the truth scans are scored against | local only | session linux machine | `evidence/advisories/osv-2026-12-10.json` |
-| 3 | Scanners pinned to versions and verified by checksum | not built |  |  |
+| 3 | Scanners pinned to versions and verified by checksum | local only | session linux machine | `docs/pins.md` |
 | 3 | A scan that did not run fails the job | not built |  |  |
-| 3 | One findings store from SARIF, with stable fingerprints | not built |  |  |
-| 3 | Scanner scorecard against the inventory, as sets | not built |  |  |
+| 3 | One findings store from SARIF, with stable fingerprints | local only | session linux machine | `evidence/scans/20261210-b.json` |
+| 3 | Scanner scorecard against the inventory, as sets | local only | session linux machine | `evidence/scorecard/20261210-b.json` |
 | 4 | Policy, statuses per unit and grace periods | not built |  |  |
 | 4 | Written mitigations with approver and expiry | not built |  |  |
 | 4 | Known exploited list and exploit prediction scores | not built |  |  |
@@ -63,6 +63,34 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | rules-service | .NET 8 | dotnet 8.0.134 | 3 | 3 | 4 |
 | deploy | Dockerfiles and manifests | Python 3.13.18 | 3 | 0 | 7 |
 
+## Scans
+
+Every unit is scanned by pinned tools; each scan records the scanner version and the time of its database or rules.
+
+| Scanner | Version | Database or rules |
+| --- | --- | --- |
+| bandit | 1.9.4 | rules in bandit 1.9.4 |
+| gitleaks | v8.30.1 | rules in gitleaks v8.30.1 |
+| grype | v0.122.1 | grype database built 2026-12-09T06:24:53Z |
+| osv-scanner | v2.7.1 | osv.dev live database queried at 2026-12-10T04:01:40Z |
+| psscriptanalyzer | 1.25.0 | rules in PSScriptAnalyzer 1.25.0 |
+| semgrep | 1.189.0 | rule packs read 2026-12-10: java 7d0e2b65102a |
+| spotbugs | 4.10.5 with findsecbugs 1.14.0 | rules in spotbugs 4.10.5, findsecbugs 1.14.0 |
+
+Scored against `inventory/planted.yaml` as sets of item ids. 73 of 93 planted items were found by at least one scanner. 20 were missed by every scanner: AE-06, CI-06, CI-11, DP-03, EA-03, MP-02, MP-03, PS-03, PS-05, RB-06, RB-08, RB-09, RB-10, RE-03, RE-04, RE-05, RE-06, RS-01, RS-02, RS-03.
+
+| Scanner | Planted in scope | Found | Missed | Reported but not planted |
+| --- | ---: | ---: | ---: | ---: |
+| bandit | 18 | 12 | 6 | 7 |
+| gitleaks | 8 | 2 | 6 | 2 |
+| grype | 25 | 25 | 0 | 85 |
+| osv-scanner | 21 | 21 | 0 | 40 |
+| psscriptanalyzer | 6 | 4 | 2 | 21 |
+| semgrep | 62 | 18 | 44 | 8 |
+| spotbugs | 35 | 26 | 9 | 43 |
+
+A second scan of the same code kept every finding: 441 new in the first scan, 441 open and 0 new in the second.
+
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
@@ -82,10 +110,7 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 - Continuous integration on the Linux runner
 - Continuous integration on the Windows runner
-- Scanners pinned to versions and verified by checksum
 - A scan that did not run fails the job
-- One findings store from SARIF, with stable fingerprints
-- Scanner scorecard against the inventory, as sets
 - Policy, statuses per unit and grace periods
 - Written mitigations with approver and expiry
 - Known exploited list and exploit prediction scores

@@ -1,0 +1,12 @@
+# Semgrep community rule packs, pinned by the sha256 of the pack as served on the day.
+# The runner fetches each pack into scan/work/rules and refuses to scan when the hash
+# differs: a changed pack is re-pinned on purpose, with a dated entry in DECISIONS.md.
+# The packs are not committed here; they are served by semgrep.dev under their own licence.
+read: "2026-12-10"
+packs:
+  java: {url: "https://semgrep.dev/c/p/java", sha256: 7d0e2b65102ae62df716d06ed5cc66d095773416b880aec6771d1b6af70dab0e}
+  python: {url: "https://semgrep.dev/c/p/python", sha256: de5bc79d074c3b4146338a0bf95830406f169bd91ac590a2f1ef111f162e23f5}
+  javascript: {url: "https://semgrep.dev/c/p/javascript", sha256: 745b13761f38588a36695be1da76b251369d4f6f61c22122a21e4386eae46b90}
+  csharp: {url: "https://semgrep.dev/c/p/csharp", sha256: 112d3c3fd64f58b3cff14e4863e900dca6cfa43784f92411d1c93a25f7b62c93}
+  dockerfile: {url: "https://semgrep.dev/c/p/dockerfile", sha256: e0a371f2d78121435704b63abb59609621ed77ea796f6747c82549e642dc85ae}
+  kubernetes: {url: "https://semgrep.dev/c/p/kubernetes", sha256: df2a9fd500c78a73d1ebd4e7744852b805459cd6fc6decc2adc4b4ebd31e935e}

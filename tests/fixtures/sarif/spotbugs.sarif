@@ -1,0 +1,366 @@
+{
+ "version": "2.1.0",
+ "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+ "runs": [
+  {
+   "tool": {
+    "extensions": [
+     {
+      "version": "4.10.5",
+      "name": "edu.umd.cs.findbugs.plugins.core",
+      "shortDescription": {
+       "text": "Core SpotBugs plugin"
+      },
+      "informationUri": "https://github.com/spotbugs",
+      "organization": "SpotBugs project"
+     },
+     {
+      "version": "",
+      "name": "com.h3xstream.findsecbugs",
+      "shortDescription": {
+       "text": "Find Security Bugs"
+      },
+      "informationUri": "https://find-sec-bugs.github.io",
+      "organization": "Find Security Bugs"
+     }
+    ],
+    "driver": {
+     "name": "SpotBugs",
+     "version": "4.10.5",
+     "language": "en",
+     "informationUri": "https://spotbugs.github.io/",
+     "rules": [
+      {
+       "id": "SPRING_ENDPOINT",
+       "shortDescription": {
+        "text": "Found Spring endpoint."
+       },
+       "fullDescription": {
+        "text": "This class is a Spring Controller. All methods annotated with RequestMapping \n(as well as its shortcut annotations GetMapping, PostMapping, PutMapping, DeleteMapping, \nand PatchMapping) are reachable remotely. This class should be analyzed to \nmake sure that remotely exposed methods are safe to expose to potential \nattackers."
+       },
+       "messageStrings": {
+        "default": {
+         "text": "{0} is a Spring endpoint (Controller)."
+        }
+       },
+       "helpUri": "https://find-sec-bugs.github.io/bugs.htm#SPRING_ENDPOINT",
+       "properties": {
+        "tags": [
+         "SECURITY"
+        ]
+       }
+      },
+      {
+       "id": "PREDICTABLE_RANDOM",
+       "shortDescription": {
+        "text": "Predictable pseudorandom number generator."
+       },
+       "fullDescription": {
+        "text": "The use of a predictable random value can lead to vulnerabilities when used in \ncertain security critical contexts. For example, when the value is used as: \n  * a CSRF token: a predictable token can lead to a CSRF attack as an attacker \n    will know the value of the token \n  * a password reset token (sent by email): a predictable password token can \n    lead to an account takeover, since an attacker will guess the URL of the \n    \"change password\" form \n  * any other secret value \n  \nA quick fix could be to replace the use of java.util.Random with something \nstronger, such as java.security.SecureRandom. \nVulnerable Code: \nString generateSecretToken() {\n    Random r = new Random();\n    return Long.toHexString(r.nextLong());\n}\nSolution: \nimport org.apache.commons.codec.binary.Hex;\n\nString generateSecretToken() {\n    SecureRandom secRandom = new SecureRandom();\n\n    byte[] result = new byte[32];\n    secRandom.nextBytes(result);\n    return Hex.encodeHexString(result);\n}\nReferencesCracking Random Number Generators - Part 1 (https://jazzy.id.au)CERT: \nMSC02-J. Generate strong random numbersCWE-330: Use of Insufficiently Random \nValuesPredicting Struts CSRF Token (Example of real-life vulnerability and \nexploitation)"
+       },
+       "messageStrings": {
+        "default": {
+         "text": "This random generator ({0}) is predictable."
+        }
+       },
+       "helpUri": "https://find-sec-bugs.github.io/bugs.htm#PREDICTABLE_RANDOM",
+       "properties": {
+        "tags": [
+         "SECURITY"
+        ]
+       },
+       "relationships": [
+        {
+         "target": {
+          "id": "330",
+          "guid": "80cf7ee1-5a29-5fb4-a2f1-701272abf9b7",
+          "toolComponent": {
+           "name": "CWE",
+           "guid": "b8c54a32-de19-51d2-9a08-f0abfbaa7310"
+          }
+         },
+         "kinds": [
+          "superset"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "SQL_INJECTION_SPRING_JDBC",
+       "shortDescription": {
+        "text": "Potential JDBC Injection (Spring JDBC)."
+       },
+       "fullDescription": {
+        "text": "The input values included in SQL queries need to be passed in safely. Bind \nvariables in prepared statements can be used to easily mitigate the risk of \nSQL injection. \nVulnerable Code: \nJdbcTemplate jdbc = new JdbcTemplate();\nint count = jdbc.queryForObject(\"select count(*) from Users where name = '\"+paramName+\"'\", Integer.class);\n@Value(\"properties\")\nprivate String sql;\n\npublic function count() {\n    JdcbOperation jdbc = new JdcbOperation();\n    int count = jdbc.query(sql);\n}\nSolution: \nJdbcTemplate jdbc = new JdbcTemplate();\nint count = jdbc.queryForObject(\"select count(*) from Users where name = ?\", Integer.class, paramName);\nprivate final static String sql = \"select count(*) from Users\";\n\npublic function count() {\n    JdcbOperation jdbc = new JdcbOperation();\n    int count = jdbc.query(sql);\n}\nReferences (Spring JDBC)Spring Official Documentation: Data access with JDBCReferences \n(SQL injection)WASC-19: SQL InjectionCAPEC-66: SQL InjectionCWE-89: Improper \nNeutralization of Special Elements used in an SQL Command ('SQL Injection')OWASP: \nTop 10 2013-A1-InjectionOWASP: SQL Injection Prevention Cheat SheetOWASP: \nQuery Parameterization Cheat Sheet"
+       },
+       "messageStrings": {
+        "default": {
+         "text": "This use of {0} can be vulnerable to SQL injection (with Spring JDBC)."
+        }
+       },
+       "helpUri": "https://find-sec-bugs.github.io/bugs.htm#SQL_INJECTION_SPRING_JDBC",
+       "properties": {
+        "tags": [
+         "SECURITY"
+        ]
+       },
+       "relationships": [
+        {
+         "target": {
+          "id": "89",
+          "guid": "ef952f10-a202-504c-8649-9ffcb2291d69",
+          "toolComponent": {
+           "name": "CWE",
+           "guid": "b8c54a32-de19-51d2-9a08-f0abfbaa7310"
+          }
+         },
+         "kinds": [
+          "superset"
+         ]
+        }
+       ]
+      }
+     ],
+     "supportedTaxonomies": [
+      {
+       "name": "CWE",
+       "guid": "b8c54a32-de19-51d2-9a08-f0abfbaa7310"
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "SQL_INJECTION_SPRING_JDBC",
+     "ruleIndex": 9,
+     "message": {
+      "id": "default",
+      "text": "Potential JDBC Injection (Spring JDBC)",
+      "arguments": [
+       "org/springframework/jdbc/core/JdbcTemplate.query(Ljava/lang/String;Lorg/springframework/jdbc/core/RowMapper;)Ljava/util/List;"
+      ]
+     },
+     "level": "warning",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimRepository.java"
+        },
+        "region": {
+         "startLine": 37
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "findByMember(String)",
+         "kind": "function",
+         "fullyQualifiedName": "lab.keptcurrent.claims.ClaimRepository.findByMember(String)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ruleId": "PREDICTABLE_RANDOM",
+     "ruleIndex": 8,
+     "message": {
+      "id": "default",
+      "text": "Predictable pseudorandom number generator",
+      "arguments": [
+       "java.util.Random"
+      ]
+     },
+     "level": "warning",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimReference.java"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "new ClaimReference()",
+         "kind": "function",
+         "fullyQualifiedName": "new lab.keptcurrent.claims.ClaimReference()"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ruleId": "SPRING_ENDPOINT",
+     "ruleIndex": 6,
+     "message": {
+      "id": "default",
+      "text": "Found Spring endpoint",
+      "arguments": [
+       "lab.keptcurrent.claims.ClaimController"
+      ]
+     },
+     "level": "note",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java"
+        },
+        "region": {
+         "startLine": 61
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "attachment(long, String)",
+         "kind": "function",
+         "fullyQualifiedName": "lab.keptcurrent.claims.ClaimController.attachment(long, String)"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "originalUriBaseIds": {},
+   "taxonomies": [
+    {
+     "name": "CWE",
+     "version": "4.10",
+     "minimumRequiredLocalizedDataSemanticVersion": "4.10",
+     "releaseDateUtc": "2023-01-31",
+     "guid": "b8c54a32-de19-51d2-9a08-f0abfbaa7310",
+     "informationUri": "https://cwe.mitre.org/data/published/cwe_v4.10.pdf/",
+     "downloadUri": "https://cwe.mitre.org/data/xml/cwec_v4.10.xml.zip",
+     "isComprehensive": true,
+     "organization": "MITRE",
+     "language": "en",
+     "shortDescription": {
+      "text": "The MITRE Common Weakness Enumeration"
+     },
+     "taxa": [
+      {
+       "id": "117",
+       "guid": "e4360770-eb15-55cf-8880-7051868a1961",
+       "shortDescription": {
+        "text": "Improper Output Neutralization for Logs"
+       },
+       "fullDescription": {
+        "text": "The product does not neutralize or incorrectly neutralizes output that is written to logs."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "209",
+       "guid": "f4809885-c9d6-5931-8bb1-50534e74f6cc",
+       "shortDescription": {
+        "text": "Generation of Error Message Containing Sensitive Information"
+       },
+       "fullDescription": {
+        "text": "The product generates an error message that includes sensitive information about its environment, users, or associated data."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "22",
+       "guid": "19cf96fc-1234-5a3d-8e5d-21b225b7d3e8",
+       "shortDescription": {
+        "text": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+       },
+       "fullDescription": {
+        "text": "The product uses external input to construct a pathname that is intended to identify a file or directory that is located underneath a restricted parent directory, but the product does not properly neutralize special elements within the pathname that can cause the pathname to resolve to a location that is outside of the restricted directory."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "328",
+       "guid": "dc1e99c1-c57b-5af0-85a4-9ad3bfac9c82",
+       "shortDescription": {
+        "text": "Use of Weak Hash"
+       },
+       "fullDescription": {
+        "text": "The product uses an algorithm that produces a digest (output value) that does not meet security expectations for a hash function that allows an adversary to reasonably determine the original input (preimage attack), find another input that can produce the same hash (2nd preimage attack), or find multiple inputs that evaluate to the same hash (birthday attack)."
+       },
+       "defaultConfiguration": {
+        "level": "none"
+       }
+      },
+      {
+       "id": "330",
+       "guid": "80cf7ee1-5a29-5fb4-a2f1-701272abf9b7",
+       "shortDescription": {
+        "text": "Use of Insufficiently Random Values"
+       },
+       "fullDescription": {
+        "text": "The product uses insufficiently random numbers or values in a security context that depends on unpredictable numbers."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "374",
+       "guid": "2275aa67-8872-5cf8-b261-4835437b1a69",
+       "shortDescription": {
+        "text": "Passing Mutable Objects to an Untrusted Method"
+       },
+       "fullDescription": {
+        "text": "The product sends non-cloned mutable data as an argument to a method or function."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "459",
+       "guid": "70756756-c2d2-581b-8ba0-98e162a8976e",
+       "shortDescription": {
+        "text": "Incomplete Cleanup"
+       },
+       "fullDescription": {
+        "text": "The product does not properly \"clean up\" and remove temporary or supporting resources after they have been used."
+       },
+       "defaultConfiguration": {
+        "level": "none"
+       }
+      },
+      {
+       "id": "79",
+       "guid": "1f9356da-1df4-5c99-9c56-110ae7cab98e",
+       "shortDescription": {
+        "text": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+       },
+       "fullDescription": {
+        "text": "The product does not neutralize or incorrectly neutralizes user-controllable input before it is placed in output that is used as a web page that is served to other users."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "89",
+       "guid": "ef952f10-a202-504c-8649-9ffcb2291d69",
+       "shortDescription": {
+        "text": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+       },
+       "fullDescription": {
+        "text": "The product constructs all or part of an SQL command using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the intended SQL command when it is sent to a downstream component."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

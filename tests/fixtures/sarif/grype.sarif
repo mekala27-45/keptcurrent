@@ -1,0 +1,157 @@
+{
+ "version": "2.1.0",
+ "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "grype",
+     "version": "0.0.0-dev",
+     "informationUri": "https://github.com/anchore/grype",
+     "rules": [
+      {
+       "id": "GHSA-jfh8-c2jp-5v3q-log4j-core",
+       "name": "JavaMatcherExactDirectMatch",
+       "shortDescription": {
+        "text": "GHSA-jfh8-c2jp-5v3q critical vulnerability for log4j-core package"
+       },
+       "fullDescription": {
+        "text": "Remote code injection in Log4j"
+       },
+       "helpUri": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+       "help": {
+        "text": "Vulnerability GHSA-jfh8-c2jp-5v3q\nSeverity: critical\nPackage: log4j-core\nVersion: 2.14.1\nFix Version: 2.15.0\nType: java-archive\nLocation: \nData Namespace: github:language:java\nLink: [GHSA-jfh8-c2jp-5v",
+        "markdown": "**Vulnerability GHSA-jfh8-c2jp-5v3q**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| critical  | log4j-cor"
+       },
+       "properties": {
+        "purls": [
+         "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar"
+        ],
+        "security-severity": "10.0"
+       }
+      },
+      {
+       "id": "CVE-2025-24813-tomcat-embed-core",
+       "name": "JavaMatcherExactDirectMatch",
+       "shortDescription": {
+        "text": "CVE-2025-24813 critical vulnerability for tomcat-embed-core package"
+       },
+       "fullDescription": {
+        "text": "Path Equivalence: 'file.Name' (Internal Dot) leading to\u00a0Remote Code Execution and/or Information disclosure\u00a0and/or malicious content added to uploaded files via write enabled\u00a0Default Servlet\u00a0in Apache"
+       },
+       "helpUri": "https://nvd.nist.gov/vuln/detail/CVE-2025-24813",
+       "help": {
+        "text": "Vulnerability CVE-2025-24813\nSeverity: critical\nPackage: tomcat-embed-core\nVersion: 9.0.54\nFix Version: 9.0.99,10.1.35,11.0.3\nType: java-archive\nLocation: \nData Namespace: nvd:language:java\nLink: [CVE",
+        "markdown": "**Vulnerability CVE-2025-24813**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| critical  | tomcat-embed-c"
+       },
+       "properties": {
+        "purls": [
+         "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@9.0.54?type=jar"
+        ],
+        "security-severity": "10.0"
+       }
+      },
+      {
+       "id": "GHSA-7rjr-3q55-vv33-log4j-core",
+       "name": "JavaMatcherExactDirectMatch",
+       "shortDescription": {
+        "text": "GHSA-7rjr-3q55-vv33 critical vulnerability for log4j-core package"
+       },
+       "fullDescription": {
+        "text": "Incomplete fix for Apache Log4j vulnerability"
+       },
+       "helpUri": "https://github.com/advisories/GHSA-7rjr-3q55-vv33",
+       "help": {
+        "text": "Vulnerability GHSA-7rjr-3q55-vv33\nSeverity: critical\nPackage: log4j-core\nVersion: 2.14.1\nFix Version: 2.16.0\nType: java-archive\nLocation: \nData Namespace: github:language:java\nLink: [GHSA-7rjr-3q55-vv",
+        "markdown": "**Vulnerability GHSA-7rjr-3q55-vv33**\n| Severity | Package | Version | Fix Version | Type | Location | Data Namespace | Link |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| critical  | log4j-cor"
+       },
+       "properties": {
+        "purls": [
+         "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar"
+        ],
+        "security-severity": "9.0"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "GHSA-jfh8-c2jp-5v3q-log4j-core",
+     "level": "error",
+     "message": {
+      "text": "A critical vulnerability in java-archive package: log4j-core, version 2.14.1 was found "
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": ""
+        },
+        "region": {
+         "startLine": 1,
+         "startColumn": 1,
+         "endLine": 1,
+         "endColumn": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "ad5b40cc7e5541385920b7c77d5f34b34d45708f255c99bd23e6062172baba80:1"
+     }
+    },
+    {
+     "ruleId": "CVE-2025-24813-tomcat-embed-core",
+     "level": "error",
+     "message": {
+      "text": "A critical vulnerability in java-archive package: tomcat-embed-core, version 9.0.54 was found "
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": ""
+        },
+        "region": {
+         "startLine": 1,
+         "startColumn": 1,
+         "endLine": 1,
+         "endColumn": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "adbfb4df29fa215d520e00095862e42ccebd4da9ebe41ca77b439cee8b954647:1"
+     }
+    },
+    {
+     "ruleId": "GHSA-7rjr-3q55-vv33-log4j-core",
+     "level": "error",
+     "message": {
+      "text": "A critical vulnerability in java-archive package: log4j-core, version 2.14.1 was found "
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": ""
+        },
+        "region": {
+         "startLine": 1,
+         "startColumn": 1,
+         "endLine": 1,
+         "endColumn": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "ad5b40cc7e5541385920b7c77d5f34b34d45708f255c99bd23e6062172baba80:1"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+ "bomFormat": "CycloneDX",
+ "components": [
+  {
+   "bom-ref": "pkg:maven/org.apache.commons/commons-lang3@3.11?package-id=5189e67c28567889",
+   "cpe": "cpe:2.3:a:apache:commons-lang3:3.11:*:*:*:*:*:*:*",
+   "name": "commons-lang3",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "java-gradle-lockfile-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "java"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:commons_lang3:3.11:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:commons:3.11:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/gradle.lockfile"
+    }
+   ],
+   "purl": "pkg:maven/org.apache.commons/commons-lang3@3.11",
+   "type": "library",
+   "version": "3.11"
+  },
+  {
+   "bom-ref": "pkg:maven/org.apache.commons/commons-text@1.9?package-id=ded842ac328f1c10",
+   "cpe": "cpe:2.3:a:apache:commons-text:1.9:*:*:*:*:*:*:*",
+   "name": "commons-text",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "java-gradle-lockfile-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "java"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:commons_text:1.9:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:commons:1.9:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/gradle.lockfile"
+    }
+   ],
+   "purl": "pkg:maven/org.apache.commons/commons-text@1.9",
+   "type": "library",
+   "version": "1.9"
+  },
+  {
+   "bom-ref": "pkg:maven/org.gradle.wrapper.GradleWrapperMain/gradle-wrapper?package-id=2e90de5a290134b7",
+   "cpe": "cpe:2.3:a:org.gradle.wrapper.GradleWrapperMain:GradleWrapperMain:*:*:*:*:*:*:*:*",
+   "externalReferences": [
+    {
+     "hashes": [
+      {
+       "alg": "SHA-1",
+       "content": "544d80232399265b2e8e152220cf016c5ce33c7d"
+      }
+     ],
+     "type": "build-meta",
+     "url": ""
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "name": "gradle-wrapper",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "java-archive-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "java"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:org.gradle.wrapper.GradleWrapperMain:gradle-wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:org.gradle.wrapper.GradleWrapperMain:gradle_wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:org.gradle.wrapper.GradleWrapperMain:wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:GradleWrapperMain:GradleWrapperMain:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:GradleWrapperMain:gradle-wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:GradleWrapperMain:gradle_wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle-wrapper:GradleWrapperMain:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle_wrapper:GradleWrapperMain:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle-wrapper:gradle-wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle-wrapper:gradle_wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle_wrapper:gradle-wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle_wrapper:gradle_wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:GradleWrapperMain:wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:wrapper:GradleWrapperMain:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle:GradleWrapperMain:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle-wrapper:wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle_wrapper:wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:wrapper:gradle-wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:wrapper:gradle_wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle:gradle-wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle:gradle_wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:wrapper:wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:gradle:wrapper:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/gradle/wrapper/gradle-wrapper.jar"
+    },
+    {
+     "name": "syft:metadata:virtualPath",
+     "value": "/gradle/wrapper/gradle-wrapper.jar"
+    }
+   ],
+   "purl": "pkg:maven/org.gradle.wrapper.GradleWrapperMain/gradle-wrapper",
+   "type": "library",
+   "version": "UNKNOWN"
+  },
+  {
+   "bom-ref": "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1?package-id=570670ff2c42e663",
+   "cpe": "cpe:2.3:a:apache:log4j-api:2.14.1:*:*:*:*:*:*:*",
+   "name": "log4j-api",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "java-gradle-lockfile-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "java"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:log4j_api:2.14.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:logging:2.14.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/gradle.lockfile"
+    }
+   ],
+   "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1",
+   "type": "library",
+   "version": "2.14.1"
+  },
+  {
+   "bom-ref": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?package-id=3fca343ec4604c72",
+   "cpe": "cpe:2.3:a:apache:log4j-core:2.14.1:*:*:*:*:*:*:*",
+   "name": "log4j-core",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "java-gradle-lockfile-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "java"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "java-archive"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:log4j_core:2.14.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:logging:2.14.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/gradle.lockfile"
+    }
+   ],
+   "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+   "type": "library",
+   "version": "2.14.1"
+  },
+  {
+   "bom-ref": "ae17f439015eeabb",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "90b51b4509800647c862ebae2cdb897540f93df8"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "17785768d25379e93b62c54dd725fcdaecd9e38c0c217f01dae0085bd9a6b92e"
+    }
+   ],
+   "name": "/gradle.lockfile",
+   "type": "file"
+  },
+  {
+   "bom-ref": "803860b7b0aaa5b6",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "544d80232399265b2e8e152220cf016c5ce33c7d"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+    }
+   ],
+   "name": "/gradle/wrapper/gradle-wrapper.jar",
+   "type": "file"
+  }
+ ],
+ "metadata": {
+  "component": {
+   "bom-ref": "1b6ae458d9e5c71e",
+   "name": "/home/claude/keptcurrent/estate/remit-batch",
+   "type": "file"
+  },
+  "tools": {
+   "components": [
+    {
+     "author": "anchore",
+     "name": "syft",
+     "type": "application",
+     "version": "[not provided]"
+    }
+   ]
+  }
+ },
+ "specVersion": "1.7",
+ "version": 1
+}

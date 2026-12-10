@@ -32,6 +32,20 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on {{ generated
 {{ table('estate.units') }}
 
 {% endif %}
+{% if has('scorecard.by_scanner') %}
+## Scans
+
+Every unit is scanned by pinned tools; each scan records the scanner version and the time of its database or rules.
+
+{{ table('scan.scanners') }}
+
+Scored against `inventory/planted.yaml` as sets of item ids. {{ v('scorecard.found_any') }} of {{ v('scorecard.in_scope') }} planted items were found by at least one scanner. {{ v('scorecard.missed_all') }} were missed by every scanner: {{ v('scorecard.missed_ids') }}.
+
+{{ table('scorecard.by_scanner') }}
+
+A second scan of the same code kept every finding: {{ v('scan.first.new') }} new in the first scan, {{ v('scan.second.open') }} open and {{ v('scan.second.new') }} new in the second.
+
+{% endif %}
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.

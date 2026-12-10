@@ -1,0 +1,1917 @@
+{
+ "scan_id": "20261210-b",
+ "units": [
+  "audit-export",
+  "claims-intake",
+  "deploy",
+  "edge-jobs",
+  "eligibility-api",
+  "member-portal",
+  "provider-sync",
+  "recon-etl",
+  "remit-batch",
+  "rules-service"
+ ],
+ "rows": [
+  {
+   "scanner": "bandit",
+   "class": "assert-validation",
+   "planted": [
+    "RE-05"
+   ],
+   "found": [],
+   "missed": [
+    "RE-05"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "bandit",
+   "class": "command-injection",
+   "planted": [
+    "AE-02"
+   ],
+   "found": [
+    "AE-02"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/audit-export/audit_export/export.py:7:B404",
+    "estate/recon-etl/recon_etl/recon.py:7:B404"
+   ]
+  },
+  {
+   "scanner": "bandit",
+   "class": "eval-injection",
+   "planted": [
+    "EJ-01"
+   ],
+   "found": [
+    "EJ-01"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/audit-export/audit_export/export.py:16:B701"
+   ]
+  },
+  {
+   "scanner": "bandit",
+   "class": "hardcoded-credential",
+   "planted": [
+    "AE-03",
+    "EJ-02"
+   ],
+   "found": [
+    "AE-03",
+    "EJ-02"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "bandit",
+   "class": "insecure-temp-file",
+   "planted": [
+    "AE-07"
+   ],
+   "found": [
+    "AE-07"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "bandit",
+   "class": "missing-timeout",
+   "planted": [],
+   "found": [],
+   "missed": [],
+   "extra": [
+    "estate/audit-export/audit_export/export.py:74:B113"
+   ]
+  },
+  {
+   "scanner": "bandit",
+   "class": "relative-path",
+   "planted": [
+    "AE-06",
+    "RE-04"
+   ],
+   "found": [],
+   "missed": [
+    "AE-06",
+    "RE-04"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "bandit",
+   "class": "sql-injection",
+   "planted": [
+    "RE-01"
+   ],
+   "found": [
+    "RE-01"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/recon-etl/recon_etl/recon.py:27:B608"
+   ]
+  },
+  {
+   "scanner": "bandit",
+   "class": "swallowed-error",
+   "planted": [
+    "AE-05",
+    "RE-03"
+   ],
+   "found": [
+    "AE-05"
+   ],
+   "missed": [
+    "RE-03"
+   ],
+   "extra": [
+    "estate/recon-etl/recon_etl/recon.py:22:B101"
+   ]
+  },
+  {
+   "scanner": "bandit",
+   "class": "tls-verification-off",
+   "planted": [
+    "AE-10"
+   ],
+   "found": [
+    "AE-10"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "bandit",
+   "class": "unchecked-exit-code",
+   "planted": [
+    "RE-02",
+    "RE-06"
+   ],
+   "found": [
+    "RE-02"
+   ],
+   "missed": [
+    "RE-06"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "bandit",
+   "class": "unsafe-deserialization",
+   "planted": [
+    "AE-01",
+    "AE-08"
+   ],
+   "found": [
+    "AE-01",
+    "AE-08"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/audit-export/audit_export/export.py:6:B403"
+   ]
+  },
+  {
+   "scanner": "bandit",
+   "class": "weak-hash",
+   "planted": [
+    "AE-04"
+   ],
+   "found": [
+    "AE-04"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "bandit",
+   "class": "xss",
+   "planted": [
+    "AE-09"
+   ],
+   "found": [],
+   "missed": [
+    "AE-09"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "gitleaks",
+   "class": "hardcoded-credential",
+   "planted": [
+    "AE-03",
+    "CI-06",
+    "DP-03",
+    "EA-11",
+    "EJ-02",
+    "PS-04",
+    "RB-08",
+    "RS-03"
+   ],
+   "found": [
+    "AE-03",
+    "EA-11"
+   ],
+   "missed": [
+    "CI-06",
+    "DP-03",
+    "EJ-02",
+    "PS-04",
+    "RB-08",
+    "RS-03"
+   ],
+   "extra": [
+    "estate/remit-batch/src/test/java/lab/keptcurrent/remit/RemitBatchTest.java:87:generic-api-key",
+    "estate/remit-batch/src/test/java/lab/keptcurrent/remit/practice/RemitPracticeTest.java:119:generic-api-key"
+   ]
+  },
+  {
+   "scanner": "grype",
+   "class": "end-of-life-base-image",
+   "planted": [
+    "IMG-01",
+    "IMG-02",
+    "IMG-03",
+    "IMG-04"
+   ],
+   "found": [
+    "IMG-01",
+    "IMG-02",
+    "IMG-03",
+    "IMG-04"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "grype",
+   "class": "vulnerable-dependency",
+   "planted": [
+    "DEP-01",
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05",
+    "DEP-06",
+    "DEP-07",
+    "DEP-08",
+    "DEP-09",
+    "DEP-10",
+    "DEP-11",
+    "DEP-12",
+    "DEP-13",
+    "DEP-14",
+    "DEP-15",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "DEP-19",
+    "DEP-20",
+    "DEP-21"
+   ],
+   "found": [
+    "DEP-01",
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05",
+    "DEP-06",
+    "DEP-07",
+    "DEP-08",
+    "DEP-09",
+    "DEP-10",
+    "DEP-11",
+    "DEP-12",
+    "DEP-13",
+    "DEP-14",
+    "DEP-15",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "DEP-19",
+    "DEP-20",
+    "DEP-21"
+   ],
+   "missed": [],
+   "extra": [
+    "assertj-core@3.19.0",
+    "assertj-core@3.22.0",
+    "bsdutils@1:2.41.3-3ubuntu2.2",
+    "certifi@2020.12.5",
+    "commons-lang3@3.11",
+    "coreutils@9.5-1ubuntu2+0.0.0~ubuntu25",
+    "dash@0.5.12-12ubuntu3",
+    "dirmngr@2.4.8-4ubuntu3.1",
+    "dpkg@1.23.7ubuntu1",
+    "gcc-16-base@16-20260322-1ubuntu1",
+    "gnupg@2.4.8-4ubuntu3.1",
+    "gpg-agent@2.4.8-4ubuntu3.1",
+    "gpg@2.4.8-4ubuntu3.1",
+    "gpgconf@2.4.8-4ubuntu3.1",
+    "gpgsm@2.4.8-4ubuntu3.1",
+    "gpgv@2.4.8-4ubuntu3.1",
+    "h2@2.1.212",
+    "idna@2.10",
+    "jackson-core@2.12.5",
+    "jackson-core@2.13.3",
+    "json-path@2.5.0",
+    "json-path@2.7.0",
+    "json-smart@2.4.7",
+    "json-smart@2.4.8",
+    "libacl1@2.3.2-2",
+    "libblkid1@2.41.3-3ubuntu2.2",
+    "libc-bin@2.43-2ubuntu2.7",
+    "libc-gconv-modules-extra@2.43-2ubuntu2.7",
+    "libc6@2.43-2ubuntu2.7",
+    "libexpat1@2.7.4-1ubuntu0.4",
+    "libgcc-s1@16-20260322-1ubuntu1",
+    "libgnutls30t64@3.8.12-2ubuntu1.1",
+    "libmount1@2.41.3-3ubuntu2.2",
+    "libp11-kit0@0.26.2-2",
+    "librtmp1@2.4+20151223.gitfa8646d.1-3",
+    "libsmartcols1@2.41.3-3ubuntu2.2",
+    "libssl3t64@3.5.5-1ubuntu3.7",
+    "libstdc++6@16-20260322-1ubuntu1",
+    "libsystemd0@259.9-0ubuntu0.1",
+    "libudev1@259.9-0ubuntu0.1",
+    "libuuid1@2.41.3-3ubuntu2.2",
+    "libzstd1@1.5.7+dfsg-3",
+    "locales@2.43-2ubuntu2.7",
+    "log4j-api@2.14.1",
+    "log4j-api@2.17.2",
+    "log4j-core@2.17.2",
+    "login.defs@1:4.17.4-2ubuntu3",
+    "login@1:4.16.0-2+really2.41.3-3ubuntu2.2",
+    "mount@2.41.3-3ubuntu2.2",
+    "mssql-jdbc@10.2.1.jre8",
+    "mssql-jdbc@9.2.1.jre8",
+    "node-fetch@1.7.3",
+    "openssl-provider-legacy@3.5.5-1ubuntu3.7",
+    "openssl@3.5.5-1ubuntu3.7",
+    "p11-kit-modules@0.26.2-2",
+    "p11-kit@0.26.2-2",
+    "passwd@1:4.17.4-2ubuntu3",
+    "perl-base@5.40.1-7ubuntu0.4",
+    "pytest@7.4.4",
+    "rust-coreutils@0.10.0-1ubuntu2~26.04.1",
+    "spring-boot-autoconfigure@2.5.6",
+    "spring-boot-autoconfigure@2.7.0",
+    "spring-boot-starter-web@2.5.6",
+    "spring-boot@2.5.6",
+    "spring-boot@2.7.0",
+    "spring-context@5.3.12",
+    "spring-context@5.3.20",
+    "spring-core@5.3.12",
+    "spring-core@5.3.20",
+    "spring-expression@5.3.12",
+    "spring-expression@5.3.20",
+    "spring-web@5.3.20",
+    "spring-webmvc@5.3.12",
+    "spring-webmvc@5.3.20",
+    "stdlib@go1.23.1",
+    "stdlib@go1.27.3",
+    "tar@1.35+dfsg-4ubuntu0.4",
+    "tomcat-embed-core@9.0.54",
+    "tomcat-embed-core@9.0.63",
+    "tomcat-embed-websocket@9.0.54",
+    "tomcat-embed-websocket@9.0.63",
+    "util-linux@2.41.3-3ubuntu2.2",
+    "wget@1.25.0-2ubuntu4.4",
+    "xmlunit-core@2.8.3",
+    "xmlunit-core@2.9.0"
+   ]
+  },
+  {
+   "scanner": "osv-scanner",
+   "class": "vulnerable-dependency",
+   "planted": [
+    "DEP-01",
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05",
+    "DEP-06",
+    "DEP-07",
+    "DEP-08",
+    "DEP-09",
+    "DEP-10",
+    "DEP-11",
+    "DEP-12",
+    "DEP-13",
+    "DEP-14",
+    "DEP-15",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "DEP-19",
+    "DEP-20",
+    "DEP-21"
+   ],
+   "found": [
+    "DEP-01",
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05",
+    "DEP-06",
+    "DEP-07",
+    "DEP-08",
+    "DEP-09",
+    "DEP-10",
+    "DEP-11",
+    "DEP-12",
+    "DEP-13",
+    "DEP-14",
+    "DEP-15",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "DEP-19",
+    "DEP-20",
+    "DEP-21"
+   ],
+   "missed": [],
+   "extra": [
+    "certifi@2020.12.5",
+    "com.fasterxml.jackson.core:jackson-core@2.12.5",
+    "com.fasterxml.jackson.core:jackson-core@2.13.3",
+    "com.h2database:h2@2.1.212",
+    "com.jayway.jsonpath:json-path@2.5.0",
+    "com.jayway.jsonpath:json-path@2.7.0",
+    "com.microsoft.sqlserver:mssql-jdbc@10.2.1.jre8",
+    "com.microsoft.sqlserver:mssql-jdbc@9.2.1.jre8",
+    "esbuild@0.24.2",
+    "idna@2.10.0",
+    "net.minidev:json-smart@2.4.7",
+    "net.minidev:json-smart@2.4.8",
+    "node-fetch@1.7.3",
+    "org.apache.commons:commons-lang3@3.11",
+    "org.apache.logging.log4j:log4j-api@2.14.1",
+    "org.apache.logging.log4j:log4j-api@2.17.2",
+    "org.apache.logging.log4j:log4j-core@2.17.2",
+    "org.apache.tomcat.embed:tomcat-embed-core@9.0.54",
+    "org.apache.tomcat.embed:tomcat-embed-core@9.0.63",
+    "org.apache.tomcat.embed:tomcat-embed-websocket@9.0.54",
+    "org.apache.tomcat.embed:tomcat-embed-websocket@9.0.63",
+    "org.assertj:assertj-core@3.19.0",
+    "org.assertj:assertj-core@3.22.0",
+    "org.springframework.boot:spring-boot-autoconfigure@2.5.6",
+    "org.springframework.boot:spring-boot-autoconfigure@2.7.0",
+    "org.springframework.boot:spring-boot-starter-web@2.5.6",
+    "org.springframework.boot:spring-boot@2.5.6",
+    "org.springframework.boot:spring-boot@2.7.0",
+    "org.springframework:spring-context@5.3.12",
+    "org.springframework:spring-context@5.3.20",
+    "org.springframework:spring-core@5.3.12",
+    "org.springframework:spring-core@5.3.20",
+    "org.springframework:spring-expression@5.3.12",
+    "org.springframework:spring-expression@5.3.20",
+    "org.springframework:spring-web@5.3.20",
+    "org.springframework:spring-webmvc@5.3.12",
+    "org.springframework:spring-webmvc@5.3.20",
+    "org.xmlunit:xmlunit-core@2.8.3",
+    "org.xmlunit:xmlunit-core@2.9.0",
+    "pytest@7.4.4"
+   ]
+  },
+  {
+   "scanner": "psscriptanalyzer",
+   "class": "command-injection",
+   "planted": [
+    "PS-06"
+   ],
+   "found": [
+    "PS-06"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "psscriptanalyzer",
+   "class": "hardcoded-credential",
+   "planted": [
+    "PS-04"
+   ],
+   "found": [
+    "PS-04"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "psscriptanalyzer",
+   "class": "other",
+   "planted": [],
+   "found": [],
+   "missed": [],
+   "extra": [
+    "estate/provider-sync/ProviderSync.psm1:16:PSProvideCommentHelp",
+    "estate/provider-sync/ProviderSync.psm1:26:PSProvideCommentHelp",
+    "estate/provider-sync/ProviderSync.psm1:26:PSUseShouldProcessForStateChangingFunctions",
+    "estate/provider-sync/ProviderSync.psm1:38:PSProvideCommentHelp",
+    "estate/provider-sync/ProviderSync.psm1:3:PSProvideCommentHelp",
+    "estate/provider-sync/ProviderSync.psm1:47:PSUseOutputTypeCorrectly",
+    "estate/provider-sync/ProviderSync.psm1:50:PSProvideCommentHelp",
+    "estate/provider-sync/ProviderSync.psm1:65:PSUseOutputTypeCorrectly",
+    "estate/provider-sync/ProviderSync.psm1:68:PSProvideCommentHelp",
+    "estate/provider-sync/ProviderSync.psm1:79:PSUseOutputTypeCorrectly",
+    "estate/provider-sync/tests/ProviderSync.Tests.ps1:12:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/ProviderSync.Tests.ps1:13:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/ProviderSync.Tests.ps1:2:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/ProviderSync.Tests.ps1:3:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1:15:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1:21:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1:22:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1:31:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1:4:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1:5:PSAvoidUsingPositionalParameters",
+    "estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1:7:PSAvoidUsingPositionalParameters"
+   ]
+  },
+  {
+   "scanner": "psscriptanalyzer",
+   "class": "relative-path",
+   "planted": [
+    "PS-03"
+   ],
+   "found": [],
+   "missed": [
+    "PS-03"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "psscriptanalyzer",
+   "class": "swallowed-error",
+   "planted": [
+    "PS-01"
+   ],
+   "found": [
+    "PS-01"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "psscriptanalyzer",
+   "class": "unchecked-exit-code",
+   "planted": [
+    "PS-02"
+   ],
+   "found": [
+    "PS-02"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "psscriptanalyzer",
+   "class": "unvalidated-argument",
+   "planted": [
+    "PS-05"
+   ],
+   "found": [],
+   "missed": [
+    "PS-05"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "assert-validation",
+   "planted": [
+    "RE-05"
+   ],
+   "found": [],
+   "missed": [
+    "RE-05"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "command-injection",
+   "planted": [
+    "AE-02",
+    "RB-07"
+   ],
+   "found": [
+    "AE-02"
+   ],
+   "missed": [
+    "RB-07"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "container-runs-as-root",
+   "planted": [
+    "DP-01"
+   ],
+   "found": [
+    "DP-01"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/deploy/k8s/claims-intake.yaml:13:yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+    "estate/deploy/k8s/sqlserver.yaml:13:yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+   ]
+  },
+  {
+   "scanner": "semgrep",
+   "class": "error-leak",
+   "planted": [
+    "CI-09",
+    "EA-07",
+    "RB-12"
+   ],
+   "found": [],
+   "missed": [
+    "CI-09",
+    "EA-07",
+    "RB-12"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "eval-injection",
+   "planted": [
+    "EJ-01"
+   ],
+   "found": [],
+   "missed": [
+    "EJ-01"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "expression-injection",
+   "planted": [
+    "RB-10"
+   ],
+   "found": [],
+   "missed": [
+    "RB-10"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "hardcoded-credential",
+   "planted": [
+    "AE-03",
+    "CI-06",
+    "DP-03",
+    "EA-11",
+    "EJ-02",
+    "RB-08",
+    "RS-03"
+   ],
+   "found": [],
+   "missed": [
+    "AE-03",
+    "CI-06",
+    "DP-03",
+    "EA-11",
+    "EJ-02",
+    "RB-08",
+    "RS-03"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "insecure-temp-file",
+   "planted": [
+    "AE-07"
+   ],
+   "found": [],
+   "missed": [
+    "AE-07"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "log-injection",
+   "planted": [
+    "CI-03",
+    "EA-06",
+    "RB-01"
+   ],
+   "found": [],
+   "missed": [
+    "CI-03",
+    "EA-06",
+    "RB-01"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "open-redirect",
+   "planted": [
+    "CI-11",
+    "EA-05",
+    "MP-02"
+   ],
+   "found": [
+    "EA-05"
+   ],
+   "missed": [
+    "CI-11",
+    "MP-02"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "other",
+   "planted": [],
+   "found": [],
+   "missed": [],
+   "extra": [
+    "estate/deploy/k8s/claims-intake.yaml:15:yaml.kubernetes.security.writable-filesystem-container.writable-filesystem-container",
+    "estate/deploy/k8s/claims-intake.yaml:21:yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation",
+    "estate/deploy/k8s/eligibility-api.yaml:15:yaml.kubernetes.security.writable-filesystem-container.writable-filesystem-container",
+    "estate/deploy/k8s/sqlserver.yaml:15:yaml.kubernetes.security.writable-filesystem-container.writable-filesystem-container"
+   ]
+  },
+  {
+   "scanner": "semgrep",
+   "class": "path-traversal",
+   "planted": [
+    "CI-04",
+    "EA-08",
+    "RB-06"
+   ],
+   "found": [
+    "EA-08"
+   ],
+   "missed": [
+    "CI-04",
+    "RB-06"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "privileged-container",
+   "planted": [
+    "DP-02"
+   ],
+   "found": [
+    "DP-02"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "relative-path",
+   "planted": [
+    "AE-06",
+    "RE-04"
+   ],
+   "found": [],
+   "missed": [
+    "AE-06",
+    "RE-04"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "resource-leak",
+   "planted": [
+    "CI-05",
+    "RB-03"
+   ],
+   "found": [],
+   "missed": [
+    "CI-05",
+    "RB-03"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "sql-injection",
+   "planted": [
+    "CI-01",
+    "CI-02",
+    "EA-12",
+    "RE-01"
+   ],
+   "found": [
+    "CI-01",
+    "CI-02",
+    "EA-12"
+   ],
+   "missed": [
+    "RE-01"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "swallowed-error",
+   "planted": [
+    "AE-05",
+    "RB-09",
+    "RE-03"
+   ],
+   "found": [],
+   "missed": [
+    "AE-05",
+    "RB-09",
+    "RE-03"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "tls-verification-off",
+   "planted": [
+    "AE-10"
+   ],
+   "found": [],
+   "missed": [
+    "AE-10"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "unchecked-exit-code",
+   "planted": [
+    "RE-02",
+    "RE-06"
+   ],
+   "found": [],
+   "missed": [
+    "RE-02",
+    "RE-06"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "unsafe-deserialization",
+   "planted": [
+    "AE-01",
+    "AE-08",
+    "EA-03",
+    "RB-02",
+    "RS-01"
+   ],
+   "found": [
+    "AE-01"
+   ],
+   "missed": [
+    "AE-08",
+    "EA-03",
+    "RB-02",
+    "RS-01"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "weak-cipher-mode",
+   "planted": [
+    "RB-11"
+   ],
+   "found": [
+    "RB-11"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java:21:java.lang.security.audit.crypto.ecb-cipher.ecb-cipher",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java:21:java.lang.security.audit.crypto.use-of-aes-ecb.use-of-aes-ecb"
+   ]
+  },
+  {
+   "scanner": "semgrep",
+   "class": "weak-hash",
+   "planted": [
+    "AE-04",
+    "CI-08",
+    "EA-09",
+    "RB-04",
+    "RS-02"
+   ],
+   "found": [
+    "AE-04",
+    "CI-08",
+    "EA-09",
+    "RB-04"
+   ],
+   "missed": [
+    "RS-02"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "weak-random",
+   "planted": [
+    "CI-07",
+    "EA-10",
+    "MP-03",
+    "RB-05"
+   ],
+   "found": [],
+   "missed": [
+    "CI-07",
+    "EA-10",
+    "MP-03",
+    "RB-05"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "xss",
+   "planted": [
+    "AE-09",
+    "CI-10",
+    "EA-04",
+    "MP-01"
+   ],
+   "found": [
+    "AE-09",
+    "MP-01"
+   ],
+   "missed": [
+    "CI-10",
+    "EA-04"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "semgrep",
+   "class": "xxe",
+   "planted": [
+    "EA-01",
+    "EA-02"
+   ],
+   "found": [
+    "EA-01",
+    "EA-02"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "command-injection",
+   "planted": [
+    "RB-07"
+   ],
+   "found": [
+    "RB-07"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "error-leak",
+   "planted": [
+    "CI-09",
+    "EA-07",
+    "RB-12"
+   ],
+   "found": [
+    "CI-09",
+    "EA-07",
+    "RB-12"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "expression-injection",
+   "planted": [
+    "RB-10"
+   ],
+   "found": [],
+   "missed": [
+    "RB-10"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "hardcoded-credential",
+   "planted": [
+    "CI-06",
+    "EA-11",
+    "RB-08"
+   ],
+   "found": [],
+   "missed": [
+    "CI-06",
+    "EA-11",
+    "RB-08"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "log-injection",
+   "planted": [
+    "CI-03",
+    "EA-06",
+    "RB-01"
+   ],
+   "found": [
+    "CI-03",
+    "EA-06",
+    "RB-01"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitBatch.java:38:CRLF_INJECTION_LOGS"
+   ]
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "open-redirect",
+   "planted": [
+    "CI-11",
+    "EA-05"
+   ],
+   "found": [
+    "EA-05"
+   ],
+   "missed": [
+    "CI-11"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "other",
+   "planted": [],
+   "found": [],
+   "missed": [],
+   "extra": [
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:28:EI_EXPOSE_REP2",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:35:SPRING_ENDPOINT",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:43:SPRING_ENDPOINT",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:49:SPRING_ENDPOINT",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:56:SPRING_ENDPOINT",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:61:SPRING_ENDPOINT",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:66:SPRING_ENDPOINT",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:68:POTENTIAL_XML_INJECTION",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:69:POTENTIAL_XML_INJECTION",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java:74:SPRING_ENDPOINT",
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimRepository.java:19:EI_EXPOSE_REP2",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/CoverageFeedReader.java:19:THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/CoverageFeedReader.java:23:SIC_INNER_SHOULD_BE_STATIC_ANON",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java:37:SPRING_ENDPOINT",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java:44:SPRING_ENDPOINT",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java:50:SPRING_ENDPOINT",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java:56:SPRING_ENDPOINT",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java:61:SPRING_ENDPOINT",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityXmlReader.java:15:THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/MemberLookup.java:13:EI_EXPOSE_REP2",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/TokenService.java:12:THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java:15:THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java:21:THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/BatchIds.java:12:DM_CONVERT_CASE",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Checkpoint.java:27:EI_EXPOSE_REP",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Cleanup.java:14:NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/FileChecksum.java:18:FORMAT_STRING_MANIPULATION",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitBatch.java:21:THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitBatch.java:31:NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitLine.java:13:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitLine.java:14:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitLine.java:15:URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitParser.java:18:DM_DEFAULT_ENCODING",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitParser.java:33:DM_DEFAULT_ENCODING",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/ReportWriter.java:25:NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"
+   ]
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "path-traversal",
+   "planted": [
+    "CI-04",
+    "EA-08",
+    "RB-06"
+   ],
+   "found": [
+    "CI-04",
+    "EA-08"
+   ],
+   "missed": [
+    "RB-06"
+   ],
+   "extra": [
+    "estate/claims-intake/src/main/java/lab/keptcurrent/claims/AttachmentStore.java:17:PATH_TRAVERSAL_IN",
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java:32:PATH_TRAVERSAL_IN",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitBatch.java:47:PATH_TRAVERSAL_IN"
+   ]
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "resource-leak",
+   "planted": [
+    "CI-05",
+    "RB-03"
+   ],
+   "found": [
+    "CI-05",
+    "RB-03"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitParser.java:18:OS_OPEN_STREAM"
+   ]
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "sql-injection",
+   "planted": [
+    "CI-01",
+    "CI-02",
+    "EA-12"
+   ],
+   "found": [
+    "CI-01",
+    "CI-02",
+    "EA-12"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "swallowed-error",
+   "planted": [
+    "RB-09"
+   ],
+   "found": [],
+   "missed": [
+    "RB-09"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "unsafe-deserialization",
+   "planted": [
+    "EA-03",
+    "RB-02"
+   ],
+   "found": [
+    "RB-02"
+   ],
+   "missed": [
+    "EA-03"
+   ],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "weak-cipher-mode",
+   "planted": [
+    "RB-11"
+   ],
+   "found": [
+    "RB-11"
+   ],
+   "missed": [],
+   "extra": [
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java:21:CIPHER_INTEGRITY",
+    "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java:21:ECB_MODE"
+   ]
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "weak-hash",
+   "planted": [
+    "CI-08",
+    "EA-09",
+    "RB-04"
+   ],
+   "found": [
+    "CI-08",
+    "EA-09",
+    "RB-04"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "weak-random",
+   "planted": [
+    "CI-07",
+    "EA-10",
+    "RB-05"
+   ],
+   "found": [
+    "CI-07",
+    "EA-10",
+    "RB-05"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "xss",
+   "planted": [
+    "CI-10",
+    "EA-04"
+   ],
+   "found": [
+    "CI-10",
+    "EA-04"
+   ],
+   "missed": [],
+   "extra": []
+  },
+  {
+   "scanner": "spotbugs",
+   "class": "xxe",
+   "planted": [
+    "EA-01",
+    "EA-02"
+   ],
+   "found": [
+    "EA-01"
+   ],
+   "missed": [
+    "EA-02"
+   ],
+   "extra": [
+    "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/CoverageFeedReader.java:23:XXE_SAXPARSER"
+   ]
+  }
+ ],
+ "items_in_scope": [
+  "AE-01",
+  "AE-02",
+  "AE-03",
+  "AE-04",
+  "AE-05",
+  "AE-06",
+  "AE-07",
+  "AE-08",
+  "AE-09",
+  "AE-10",
+  "CI-01",
+  "CI-02",
+  "CI-03",
+  "CI-04",
+  "CI-05",
+  "CI-06",
+  "CI-07",
+  "CI-08",
+  "CI-09",
+  "CI-10",
+  "CI-11",
+  "DEP-01",
+  "DEP-02",
+  "DEP-03",
+  "DEP-04",
+  "DEP-05",
+  "DEP-06",
+  "DEP-07",
+  "DEP-08",
+  "DEP-09",
+  "DEP-10",
+  "DEP-11",
+  "DEP-12",
+  "DEP-13",
+  "DEP-14",
+  "DEP-15",
+  "DEP-16",
+  "DEP-17",
+  "DEP-18",
+  "DEP-19",
+  "DEP-20",
+  "DEP-21",
+  "DP-01",
+  "DP-02",
+  "DP-03",
+  "EA-01",
+  "EA-02",
+  "EA-03",
+  "EA-04",
+  "EA-05",
+  "EA-06",
+  "EA-07",
+  "EA-08",
+  "EA-09",
+  "EA-10",
+  "EA-11",
+  "EA-12",
+  "EJ-01",
+  "EJ-02",
+  "IMG-01",
+  "IMG-02",
+  "IMG-03",
+  "IMG-04",
+  "MP-01",
+  "MP-02",
+  "MP-03",
+  "PS-01",
+  "PS-02",
+  "PS-03",
+  "PS-04",
+  "PS-05",
+  "PS-06",
+  "RB-01",
+  "RB-02",
+  "RB-03",
+  "RB-04",
+  "RB-05",
+  "RB-06",
+  "RB-07",
+  "RB-08",
+  "RB-09",
+  "RB-10",
+  "RB-11",
+  "RB-12",
+  "RE-01",
+  "RE-02",
+  "RE-03",
+  "RE-04",
+  "RE-05",
+  "RE-06",
+  "RS-01",
+  "RS-02",
+  "RS-03"
+ ],
+ "found_by_any_scanner": [
+  "AE-01",
+  "AE-02",
+  "AE-03",
+  "AE-04",
+  "AE-05",
+  "AE-07",
+  "AE-08",
+  "AE-09",
+  "AE-10",
+  "CI-01",
+  "CI-02",
+  "CI-03",
+  "CI-04",
+  "CI-05",
+  "CI-07",
+  "CI-08",
+  "CI-09",
+  "CI-10",
+  "DEP-01",
+  "DEP-02",
+  "DEP-03",
+  "DEP-04",
+  "DEP-05",
+  "DEP-06",
+  "DEP-07",
+  "DEP-08",
+  "DEP-09",
+  "DEP-10",
+  "DEP-11",
+  "DEP-12",
+  "DEP-13",
+  "DEP-14",
+  "DEP-15",
+  "DEP-16",
+  "DEP-17",
+  "DEP-18",
+  "DEP-19",
+  "DEP-20",
+  "DEP-21",
+  "DP-01",
+  "DP-02",
+  "EA-01",
+  "EA-02",
+  "EA-04",
+  "EA-05",
+  "EA-06",
+  "EA-07",
+  "EA-08",
+  "EA-09",
+  "EA-10",
+  "EA-11",
+  "EA-12",
+  "EJ-01",
+  "EJ-02",
+  "IMG-01",
+  "IMG-02",
+  "IMG-03",
+  "IMG-04",
+  "MP-01",
+  "PS-01",
+  "PS-02",
+  "PS-04",
+  "PS-06",
+  "RB-01",
+  "RB-02",
+  "RB-03",
+  "RB-04",
+  "RB-05",
+  "RB-07",
+  "RB-11",
+  "RB-12",
+  "RE-01",
+  "RE-02"
+ ],
+ "missed_by_every_scanner": [
+  "AE-06",
+  "CI-06",
+  "CI-11",
+  "DP-03",
+  "EA-03",
+  "MP-02",
+  "MP-03",
+  "PS-03",
+  "PS-05",
+  "RB-06",
+  "RB-08",
+  "RB-09",
+  "RB-10",
+  "RE-03",
+  "RE-04",
+  "RE-05",
+  "RE-06",
+  "RS-01",
+  "RS-02",
+  "RS-03"
+ ],
+ "advisory_sets": {
+  "audit-export": {
+   "only_osv": [
+    "GHSA-248v-346w-9cwc"
+   ],
+   "only_grype": [],
+   "both": [
+    "GHSA-2xpw-w6gg-jr37",
+    "GHSA-34jh-p97f-mpxf",
+    "GHSA-38jv-5279-wg99",
+    "GHSA-43fp-rhv2-5gv8",
+    "GHSA-65pc-fj4g-8rjx",
+    "GHSA-6q48-6c7w-9gw2",
+    "GHSA-6w46-j5rx-g56g",
+    "GHSA-8988-9cw3-xx77",
+    "GHSA-8q59-q68h-6hv4",
+    "GHSA-9f5j-8jwj-x28g",
+    "GHSA-9hjg-9r4m-mvj7",
+    "GHSA-9wx4-h78v-vm56",
+    "GHSA-cpwx-vrp4-4pq7",
+    "GHSA-g3rq-g295-4j3m",
+    "GHSA-g4mx-q9vg-27p4",
+    "GHSA-gc5v-m9x4-r6x2",
+    "GHSA-gm62-xv2j-4w53",
+    "GHSA-h5c8-rqwp-cp95",
+    "GHSA-h75v-3vvj-5mfj",
+    "GHSA-j8r2-6x86-q33q",
+    "GHSA-jjg7-2v4v-x38h",
+    "GHSA-pq67-6m6q-mj2v",
+    "GHSA-q2q7-5pp4-w6pg",
+    "GHSA-q2x7-8rv6-6q7h",
+    "GHSA-qccp-gfcp-xxvc",
+    "GHSA-v845-jxx5-vc9f",
+    "GHSA-vxq7-64xx-v4gw",
+    "GHSA-wj6h-64fc-37mp",
+    "GHSA-xqr8-7jwr-rhp7"
+   ]
+  },
+  "claims-intake": {
+   "only_osv": [],
+   "only_grype": [],
+   "both": [
+    "GHSA-22wj-vf5f-wrvj",
+    "GHSA-23hv-mwm6-g8jf",
+    "GHSA-25xr-qj8w-c4vf",
+    "GHSA-27hp-xhwr-wr2m",
+    "GHSA-2rmj-mq67-h97g",
+    "GHSA-2wrp-6fg6-hmc5",
+    "GHSA-36p3-wjmg-h94x",
+    "GHSA-3chg-m5w7-qfv5",
+    "GHSA-3mc7-4q67-w48m",
+    "GHSA-3pxv-7cmr-fjr4",
+    "GHSA-3wrr-7qpf-2prh",
+    "GHSA-3x8x-79m2-3w2w",
+    "GHSA-42wg-hm62-jcwg",
+    "GHSA-45hx-wfhj-473x",
+    "GHSA-4773-3jfm-qmx3",
+    "GHSA-493p-pfq6-5258",
+    "GHSA-4gc7-5j7h-4qph",
+    "GHSA-4j3c-42xv-3f84",
+    "GHSA-4wp7-92pw-q264",
+    "GHSA-4wrc-f8pq-fpqp",
+    "GHSA-549f-4rpc-3rw9",
+    "GHSA-558x-2xjg-6232",
+    "GHSA-563x-q5rq-57qp",
+    "GHSA-564r-hj7v-mcr5",
+    "GHSA-57j2-w4cx-62h2",
+    "GHSA-5gvw-p9qm-jgwh",
+    "GHSA-5j33-cvvr-w245",
+    "GHSA-5jmj-h7xm-6q6v",
+    "GHSA-5m62-pw8w-7w9f",
+    "GHSA-5mp6-jrq3-r938",
+    "GHSA-5v3h-fjv2-54fg",
+    "GHSA-659m-px2c-25wj",
+    "GHSA-6gf2-pvqw-37ph",
+    "GHSA-6hcq-hmm3-jj3c",
+    "GHSA-6hg6-v5c8-fphq",
+    "GHSA-6p4f-wcwh-5vvm",
+    "GHSA-72pg-x5f8-j25j",
+    "GHSA-775g-4xr8-78h8",
+    "GHSA-7895-gffq-w6jq",
+    "GHSA-7hhh-6rmp-j9qf",
+    "GHSA-7jqf-v358-p8g7",
+    "GHSA-7phw-cxx7-q9vq",
+    "GHSA-7rjr-3q55-vv33",
+    "GHSA-7rpj-hg47-cx62",
+    "GHSA-7w75-32cg-r6g2",
+    "GHSA-83qj-6fr2-vhqg",
+    "GHSA-8489-44mv-ggj8",
+    "GHSA-957g-f97v-vppc",
+    "GHSA-98wm-3w3q-mw94",
+    "GHSA-9cmq-m9j5-mvww",
+    "GHSA-9f52-rjqv-25qv",
+    "GHSA-9m3c-qcxr-9x87",
+    "GHSA-9m89-8frq-c98c",
+    "GHSA-9w3m-gqgf-c4p9",
+    "GHSA-9xv2-5v5q-p794",
+    "GHSA-c4r9-r8fh-9vj2",
+    "GHSA-ccgv-vj62-xf9h",
+    "GHSA-chfm-68vv-pvw5",
+    "GHSA-cjpg-rgq5-fr37",
+    "GHSA-cx7f-g6mp-7hqm",
+    "GHSA-cxp5-3px4-pw24",
+    "GHSA-fccv-jmmp-qg76",
+    "GHSA-fpj8-gq4v-p354",
+    "GHSA-fv25-8xcx-gqjc",
+    "GHSA-g5mm-vmx4-3rg7",
+    "GHSA-g5vr-rgqm-vf78",
+    "GHSA-g8pj-r55q-5c2v",
+    "GHSA-gcx9-497g-6cp6",
+    "GHSA-gqp3-2cvr-x8m3",
+    "GHSA-gx5v-xp9w-j4cg",
+    "GHSA-gx83-3vf8-gh7j",
+    "GHSA-h2fw-rfh5-95r3",
+    "GHSA-h376-j262-vhq6",
+    "GHSA-h383-gmxw-35v2",
+    "GHSA-h3gc-qfqq-6h8f",
+    "GHSA-h3qp-gqrc-q736",
+    "GHSA-h3x4-894j-xpx5",
+    "GHSA-h46c-h94j-95f3",
+    "GHSA-h6fc-48rj-7qqh",
+    "GHSA-h792-v28v-ppgr",
+    "GHSA-hfrx-6qgj-fp6c",
+    "GHSA-hgj6-7826-r7m5",
+    "GHSA-hgjh-9rj2-g67j",
+    "GHSA-hgrr-935x-pq79",
+    "GHSA-hh26-6xwr-ggv7",
+    "GHSA-hhhw-99gj-p3c3",
+    "GHSA-j3rv-43j4-c7qm",
+    "GHSA-jfh8-c2jp-5v3q",
+    "GHSA-jjjh-jjxp-wpff",
+    "GHSA-jmp9-x22r-554x",
+    "GHSA-m494-w24q-6f7w",
+    "GHSA-mjmj-j48q-9wg2",
+    "GHSA-mq64-j8f9-9gcj",
+    "GHSA-mqg3-r7h5-24x4",
+    "GHSA-p22x-g9px-3945",
+    "GHSA-p6xc-xr62-6r2g",
+    "GHSA-pc63-qcmh-9cmg",
+    "GHSA-pfh2-hfmq-phg5",
+    "GHSA-q3mw-pvr8-9ggc",
+    "GHSA-qppj-fm5r-hxr3",
+    "GHSA-qv9r-c865-cp47",
+    "GHSA-r29c-68gh-xp6x",
+    "GHSA-r5w3-xv2f-j59q",
+    "GHSA-r6j3-px5g-cq3x",
+    "GHSA-r7wm-3cxj-wff9",
+    "GHSA-r936-gwx5-v52f",
+    "GHSA-rc42-6c7j-7h5r",
+    "GHSA-rgv9-q543-rqg4",
+    "GHSA-rmj7-2vxq-3g9f",
+    "GHSA-rq2w-37h9-vg94",
+    "GHSA-rqfh-9r24-8c9r",
+    "GHSA-rv64-5gf8-9qq8",
+    "GHSA-v682-8vv8-vpwr",
+    "GHSA-vc5p-v9hr-52mj",
+    "GHSA-vfww-5hm6-hx2j",
+    "GHSA-vvgp-rfg2-7rr6",
+    "GHSA-w37g-rhq8-7m4j",
+    "GHSA-w3c8-7r8f-9jp8",
+    "GHSA-wc4r-xq3c-5cf3",
+    "GHSA-wf8f-6423-gfxg",
+    "GHSA-wg35-8jpf-2xv3",
+    "GHSA-wjgm-6hv5-3cvf",
+    "GHSA-wm9w-rjj3-j356",
+    "GHSA-wmwf-9ccg-fff5",
+    "GHSA-wr62-c79q-cv37",
+    "GHSA-wv8q-qhhj-9h54",
+    "GHSA-wwpq-f5c3-7hvx",
+    "GHSA-wxpp-56q6-5pcg",
+    "GHSA-wxqc-pxw9-g2p8",
+    "GHSA-x23c-287f-qqv5",
+    "GHSA-x4m4-345f-5h5g",
+    "GHSA-xf96-w227-r7c4"
+   ]
+  },
+  "deploy": {
+   "only_osv": [],
+   "only_grype": [
+    "GHSA-23c5-xmqv-rm74",
+    "GHSA-23hp-3jrh-7fpw",
+    "GHSA-2865-hh9g-w894",
+    "GHSA-2g4f-4pwh-qvx6",
+    "GHSA-2p57-rm9w-gvfp",
+    "GHSA-343g-5v7x-x325",
+    "GHSA-34x7-hfp2-rc4v",
+    "GHSA-3jxr-9vmj-r5cp",
+    "GHSA-3ppc-4f35-3m26",
+    "GHSA-3xgq-45jj-v275",
+    "GHSA-4mjr-xmp4-gh2g",
+    "GHSA-4xh5-x5gv-qwph",
+    "GHSA-58qw-9mgm-455v",
+    "GHSA-5qxq-cgm8-6j7r",
+    "GHSA-5rjg-fvgr-3xxf",
+    "GHSA-6j4f-fj2g-mc7p",
+    "GHSA-6rw7-vpxm-498p",
+    "GHSA-6vgw-5pg2-w6jp",
+    "GHSA-72xf-g2v4-qvf3",
+    "GHSA-78xj-cgh5-2h22",
+    "GHSA-7c32-79xj-j3jp",
+    "GHSA-7r86-cg39-jmmj",
+    "GHSA-83g3-92jg-28cx",
+    "GHSA-8qq5-rm4j-mr97",
+    "GHSA-8rrh-rw8j-w5fx",
+    "GHSA-8x88-c5mf-7j5w",
+    "GHSA-9239-v992-p74f",
+    "GHSA-93q8-gq69-wqmw",
+    "GHSA-9hmx-4f52-v64x",
+    "GHSA-9ppj-qmqm-q256",
+    "GHSA-c2qf-rxjj-qqgw",
+    "GHSA-c6wh-w8c3-cv3g",
+    "GHSA-cx63-2mw6-8hw5",
+    "GHSA-f5x3-32g6-xq36",
+    "GHSA-f886-m6hf-6m8v",
+    "GHSA-ffhw-4r4q-5cwv",
+    "GHSA-fjxv-7rqg-78g4",
+    "GHSA-ghv9-86vm-4v8m",
+    "GHSA-gvrf-jx37-rjv5",
+    "GHSA-gvwx-54wh-qm9j",
+    "GHSA-h35f-9h28-mq5c",
+    "GHSA-hmw2-7cc7-3qxx",
+    "GHSA-hqgx-p3r3-2cfg",
+    "GHSA-jp4c-xjxw-mgf9",
+    "GHSA-mh99-v99m-4gvg",
+    "GHSA-mhqm-9wj8-w7r4",
+    "GHSA-mpg7-vg3p-wc3m",
+    "GHSA-mq26-g339-26xf",
+    "GHSA-p8p7-x288-28g6",
+    "GHSA-pfrx-2q88-qq97",
+    "GHSA-q2hr-2g5m-vwhr",
+    "GHSA-qffp-2rhf-9h96",
+    "GHSA-qhr7-859c-m2p7",
+    "GHSA-qr28-fpjm-wq7f",
+    "GHSA-qv2w-fc3h-pm27",
+    "GHSA-qwm4-qh6w-59xr",
+    "GHSA-r292-9mhp-454m",
+    "GHSA-r6q2-hw4h-h46w",
+    "GHSA-r9hx-vwmv-q579",
+    "GHSA-rc47-6667-2j5j",
+    "GHSA-rgw5-rvv9-x895",
+    "GHSA-v6h2-p8h4-qcjw",
+    "GHSA-vcc3-ghjq-m6fr",
+    "GHSA-vmf3-w455-68vh",
+    "GHSA-w3gc-668g-rf8f",
+    "GHSA-w5hq-g745-h8pq",
+    "GHSA-w8wr-v893-vjvp",
+    "GHSA-wf93-45jw-7689",
+    "GHSA-wpwg-r92p-fjjh",
+    "GHSA-xm6h-2993-3ch9",
+    "GHSA-xmj3-9gf7-h52w"
+   ],
+   "both": []
+  },
+  "edge-jobs": {
+   "only_osv": [],
+   "only_grype": [],
+   "both": [
+    "GHSA-2jcm-hq8r-84wx",
+    "GHSA-329j-jfvr-rhr6",
+    "GHSA-43xg-8wmj-cw8h",
+    "GHSA-4x9r-j582-cgr8",
+    "GHSA-59hw-j9g6-mfg3",
+    "GHSA-6p6v-m64v-jx8q",
+    "GHSA-6w46-j5rx-g56g",
+    "GHSA-9437-39hj-3c93",
+    "GHSA-9rr6-jpg7-9jg6",
+    "GHSA-m3px-q5gj-j9x7"
+   ]
+  },
+  "eligibility-api": {
+   "only_osv": [],
+   "only_grype": [],
+   "both": [
+    "GHSA-22wj-vf5f-wrvj",
+    "GHSA-23hv-mwm6-g8jf",
+    "GHSA-25xr-qj8w-c4vf",
+    "GHSA-27hp-xhwr-wr2m",
+    "GHSA-2rmj-mq67-h97g",
+    "GHSA-2wrp-6fg6-hmc5",
+    "GHSA-3chg-m5w7-qfv5",
+    "GHSA-3mc7-4q67-w48m",
+    "GHSA-3pxv-7cmr-fjr4",
+    "GHSA-3wrr-7qpf-2prh",
+    "GHSA-42wg-hm62-jcwg",
+    "GHSA-4773-3jfm-qmx3",
+    "GHSA-493p-pfq6-5258",
+    "GHSA-4gc7-5j7h-4qph",
+    "GHSA-4j3c-42xv-3f84",
+    "GHSA-4wp7-92pw-q264",
+    "GHSA-4wrc-f8pq-fpqp",
+    "GHSA-549f-4rpc-3rw9",
+    "GHSA-563x-q5rq-57qp",
+    "GHSA-564r-hj7v-mcr5",
+    "GHSA-5gvw-p9qm-jgwh",
+    "GHSA-5j33-cvvr-w245",
+    "GHSA-5jmj-h7xm-6q6v",
+    "GHSA-5m62-pw8w-7w9f",
+    "GHSA-5mp6-jrq3-r938",
+    "GHSA-5v3h-fjv2-54fg",
+    "GHSA-659m-px2c-25wj",
+    "GHSA-6hcq-hmm3-jj3c",
+    "GHSA-6hg6-v5c8-fphq",
+    "GHSA-6p4f-wcwh-5vvm",
+    "GHSA-72pg-x5f8-j25j",
+    "GHSA-775g-4xr8-78h8",
+    "GHSA-7895-gffq-w6jq",
+    "GHSA-7hhh-6rmp-j9qf",
+    "GHSA-7jqf-v358-p8g7",
+    "GHSA-7phw-cxx7-q9vq",
+    "GHSA-7w75-32cg-r6g2",
+    "GHSA-83qj-6fr2-vhqg",
+    "GHSA-957g-f97v-vppc",
+    "GHSA-98wm-3w3q-mw94",
+    "GHSA-9cmq-m9j5-mvww",
+    "GHSA-9f52-rjqv-25qv",
+    "GHSA-9m3c-qcxr-9x87",
+    "GHSA-9m89-8frq-c98c",
+    "GHSA-9w3m-gqgf-c4p9",
+    "GHSA-9xv2-5v5q-p794",
+    "GHSA-c4r9-r8fh-9vj2",
+    "GHSA-ccgv-vj62-xf9h",
+    "GHSA-chfm-68vv-pvw5",
+    "GHSA-cjpg-rgq5-fr37",
+    "GHSA-cx7f-g6mp-7hqm",
+    "GHSA-cxp5-3px4-pw24",
+    "GHSA-fccv-jmmp-qg76",
+    "GHSA-fpj8-gq4v-p354",
+    "GHSA-fv25-8xcx-gqjc",
+    "GHSA-g5vr-rgqm-vf78",
+    "GHSA-g8pj-r55q-5c2v",
+    "GHSA-gcx9-497g-6cp6",
+    "GHSA-ggg2-9786-hwc8",
+    "GHSA-gqp3-2cvr-x8m3",
+    "GHSA-gx5v-xp9w-j4cg",
+    "GHSA-gx83-3vf8-gh7j",
+    "GHSA-h2fw-rfh5-95r3",
+    "GHSA-h383-gmxw-35v2",
+    "GHSA-h3gc-qfqq-6h8f",
+    "GHSA-h3qp-gqrc-q736",
+    "GHSA-h3x4-894j-xpx5",
+    "GHSA-h46c-h94j-95f3",
+    "GHSA-h6fc-48rj-7qqh",
+    "GHSA-h792-v28v-ppgr",
+    "GHSA-hfrx-6qgj-fp6c",
+    "GHSA-hgj6-7826-r7m5",
+    "GHSA-hgjh-9rj2-g67j",
+    "GHSA-hgrr-935x-pq79",
+    "GHSA-hhhw-99gj-p3c3",
+    "GHSA-j3rv-43j4-c7qm",
+    "GHSA-jjjh-jjxp-wpff",
+    "GHSA-jmp9-x22r-554x",
+    "GHSA-m494-w24q-6f7w",
+    "GHSA-mjmj-j48q-9wg2",
+    "GHSA-mq64-j8f9-9gcj",
+    "GHSA-mqg3-r7h5-24x4",
+    "GHSA-p22x-g9px-3945",
+    "GHSA-pc63-qcmh-9cmg",
+    "GHSA-pfh2-hfmq-phg5",
+    "GHSA-q3mw-pvr8-9ggc",
+    "GHSA-qppj-fm5r-hxr3",
+    "GHSA-qv9r-c865-cp47",
+    "GHSA-r29c-68gh-xp6x",
+    "GHSA-r5w3-xv2f-j59q",
+    "GHSA-r6j3-px5g-cq3x",
+    "GHSA-r7wm-3cxj-wff9",
+    "GHSA-r936-gwx5-v52f",
+    "GHSA-rc42-6c7j-7h5r",
+    "GHSA-rgv9-q543-rqg4",
+    "GHSA-rmj7-2vxq-3g9f",
+    "GHSA-rq2w-37h9-vg94",
+    "GHSA-rqfh-9r24-8c9r",
+    "GHSA-rv64-5gf8-9qq8",
+    "GHSA-v682-8vv8-vpwr",
+    "GHSA-vc5p-v9hr-52mj",
+    "GHSA-vfww-5hm6-hx2j",
+    "GHSA-vvgp-rfg2-7rr6",
+    "GHSA-w37g-rhq8-7m4j",
+    "GHSA-w3c8-7r8f-9jp8",
+    "GHSA-wc4r-xq3c-5cf3",
+    "GHSA-wg35-8jpf-2xv3",
+    "GHSA-wjgm-6hv5-3cvf",
+    "GHSA-wm9w-rjj3-j356",
+    "GHSA-wmwf-9ccg-fff5",
+    "GHSA-wr62-c79q-cv37",
+    "GHSA-wv8q-qhhj-9h54",
+    "GHSA-wwpq-f5c3-7hvx",
+    "GHSA-wxpp-56q6-5pcg",
+    "GHSA-wxqc-pxw9-g2p8",
+    "GHSA-x23c-287f-qqv5",
+    "GHSA-x4m4-345f-5h5g",
+    "GHSA-xf96-w227-r7c4"
+   ]
+  },
+  "member-portal": {
+   "only_osv": [
+    "GHSA-67mh-4wv8-2f99"
+   ],
+   "only_grype": [],
+   "both": [
+    "GHSA-29mw-wpgm-hmr9",
+    "GHSA-35jh-r3h4-6jhm",
+    "GHSA-3g43-6gmg-66jw",
+    "GHSA-3p68-rc4w-qgx5",
+    "GHSA-43fc-jf86-j433",
+    "GHSA-5c9x-8gcm-mpgx",
+    "GHSA-62hf-57xw-28j9",
+    "GHSA-6chq-wfr3-2hj9",
+    "GHSA-7q8q-rj6j-mhjq",
+    "GHSA-898c-q2cr-xwhg",
+    "GHSA-cph5-m8f7-6c5x",
+    "GHSA-fvcv-3m26-pcqx",
+    "GHSA-hfxv-24rg-xrqf",
+    "GHSA-j5f8-grm9-p9fc",
+    "GHSA-jr5f-v2jv-69x6",
+    "GHSA-m7pr-hjqh-92cm",
+    "GHSA-mmx7-hfxf-jppx",
+    "GHSA-mvjj-gqq2-p4hw",
+    "GHSA-p6mc-m468-83gw",
+    "GHSA-p92q-9vqr-4j8v",
+    "GHSA-pf86-5x62-jrwf",
+    "GHSA-pjwm-pj3p-43mv",
+    "GHSA-pmwg-cvhr-8vh7",
+    "GHSA-r5fr-rjxr-66jc",
+    "GHSA-r683-j2x4-v87g",
+    "GHSA-vf2m-468p-8v99",
+    "GHSA-w9j2-pvgh-6h63",
+    "GHSA-wf5p-g6vw-rhxx",
+    "GHSA-xhjh-pmcv-23jw",
+    "GHSA-xx6v-rp6x-q39c",
+    "GHSA-xxjr-mmjv-4gpg"
+   ]
+  },
+  "remit-batch": {
+   "only_osv": [],
+   "only_grype": [],
+   "both": [
+    "GHSA-3pxv-7cmr-fjr4",
+    "GHSA-599f-7c49-w659",
+    "GHSA-6hg6-v5c8-fphq",
+    "GHSA-7rjr-3q55-vv33",
+    "GHSA-8489-44mv-ggj8",
+    "GHSA-h383-gmxw-35v2",
+    "GHSA-j288-q9x7-2f5v",
+    "GHSA-jfh8-c2jp-5v3q",
+    "GHSA-p6xc-xr62-6r2g",
+    "GHSA-qv9r-c865-cp47",
+    "GHSA-vc5p-v9hr-52mj"
+   ]
+  },
+  "rules-service": {
+   "only_osv": [],
+   "only_grype": [],
+   "both": [
+    "GHSA-5crp-9r3c-p9vr"
+   ]
+  }
+ }
+}

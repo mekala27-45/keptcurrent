@@ -1,0 +1,105 @@
+{
+ "version": "2.1.0",
+ "runs": [
+  {
+   "results": [
+    {
+     "fingerprints": {
+      "matchBasedId/v1": "requires login"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimRepository.java",
+         "uriBaseId": "%SRCROOT%"
+        },
+        "region": {
+         "endColumn": 30,
+         "endLine": 37,
+         "snippet": {
+          "text": "        return jdbc.query(sql, ROWS);"
+         },
+         "startColumn": 27,
+         "startLine": 37
+        }
+       }
+      }
+     ],
+     "message": {
+      "text": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement) instead. You can obtain a PreparedStatement using 'connection.prepareStatement'."
+     },
+     "properties": {},
+     "ruleId": "scan.work.rules.java.spring.security.audit.spring-sqli.spring-sqli"
+    },
+    {
+     "fingerprints": {
+      "matchBasedId/v1": "requires login"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimRepository.java",
+         "uriBaseId": "%SRCROOT%"
+        },
+        "region": {
+         "endColumn": 30,
+         "endLine": 42,
+         "snippet": {
+          "text": "        return jdbc.query(sql, ROWS, providerId);"
+         },
+         "startColumn": 27,
+         "startLine": 42
+        }
+       }
+      }
+     ],
+     "message": {
+      "text": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement) instead. You can obtain a PreparedStatement using 'connection.prepareStatement'."
+     },
+     "properties": {},
+     "ruleId": "scan.work.rules.java.spring.security.audit.spring-sqli.spring-sqli"
+    }
+   ],
+   "tool": {
+    "driver": {
+     "name": "Semgrep OSS",
+     "rules": [
+      {
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "fullDescription": {
+        "text": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statement"
+       },
+       "help": {
+        "markdown": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statement",
+        "text": "Detected a string argument from a public method contract in a raw SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statement"
+       },
+       "helpUri": "https://semgrep.dev/r/java.spring.security.audit.spring-sqli.spring-sqli",
+       "id": "scan.work.rules.java.spring.security.audit.spring-sqli.spring-sqli",
+       "name": "scan.work.rules.java.spring.security.audit.spring-sqli.spring-sqli",
+       "properties": {
+        "precision": "very-high",
+        "tags": [
+         "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+         "MEDIUM CONFIDENCE",
+         "OWASP-A01:2017 - Injection",
+         "OWASP-A03:2021 - Injection",
+         "OWASP-A05:2025 - Injection",
+         "security"
+        ]
+       },
+       "shortDescription": {
+        "text": "Semgrep Finding: scan.work.rules.java.spring.security.audit.spring-sqli.spring-sqli"
+       }
+      }
+     ],
+     "semanticVersion": "1.189.0"
+    }
+   }
+  }
+ ],
+ "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json"
+}

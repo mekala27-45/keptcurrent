@@ -1,0 +1,3482 @@
+{
+ "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+ "bomFormat": "CycloneDX",
+ "components": [
+  {
+   "bom-ref": "pkg:nuget/Microsoft.CodeCoverage@17.11.1?package-id=9ac8b973214f422c",
+   "cpe": "cpe:2.3:a:microsoft_codecoverage:microsoft_visualstudio_codecoverage_shim_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.CodeCoverage",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_codecoverage:microsoft_visualstudio_codecoverage_shim:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft:microsoft_visualstudio_codecoverage_shim_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft:microsoft_visualstudio_codecoverage_shim:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_codecoverage:microsoft_codecoverage_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_codecoverage:microsoft_codecoverage:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft:microsoft_codecoverage_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft:microsoft_codecoverage:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.CodeCoverage@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Microsoft.CodeCoverage@17.11.1?package-id=803c5a7052c033b1",
+   "cpe": "cpe:2.3:a:microsoft_codecoverage:microsoft_codecoverage_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.CodeCoverage",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_codecoverage:microsoft_codecoverage:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.CodeCoverage@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1?package-id=0861fc31aaca0e81",
+   "cpe": "cpe:2.3:a:microsoft_net_test_sdk:microsoft_net_test_sdk_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.NET.Test.Sdk",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_net_test_sdk:microsoft_net_test_sdk:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1?package-id=7e21c8f1fe130597",
+   "cpe": "cpe:2.3:a:microsoft_net_test_sdk:microsoft_net_test_sdk_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.NET.Test.Sdk",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_net_test_sdk:microsoft_net_test_sdk:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.11.1?package-id=0e9126f306195de6",
+   "cpe": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_visualstudio_testplatform_objectmodel_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.TestPlatform.ObjectModel",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_platformabstractions_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_visualstudio_testplatform_objectmodel:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_platformabstractions:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_coreutilities_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_visualstudio_testplatform_objectmodel_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_objectmodel_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_coreutilities:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_platformabstractions_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_visualstudio_testplatform_objectmodel:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_objectmodel:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_platformabstractions:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_coreutilities_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_objectmodel_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_coreutilities:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_objectmodel:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:10:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:11:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:12:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:13:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:14:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:15:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:16:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:17:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:18:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:19:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.CoreUtilities.dll"
+    },
+    {
+     "name": "syft:location:20:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:21:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:22:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:23:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:24:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:25:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:26:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:27:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:28:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:29:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:2:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.PlatformAbstractions.dll"
+    },
+    {
+     "name": "syft:location:3:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll"
+    },
+    {
+     "name": "syft:location:4:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:5:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:6:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:7:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    },
+    {
+     "name": "syft:location:8:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:9:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.11.1?package-id=59849bfe7d849a79",
+   "cpe": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_objectmodel_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.TestPlatform.ObjectModel",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_objectmodel:microsoft_testplatform_objectmodel:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1?package-id=cbcea7d859db2547",
+   "cpe": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_communicationutilities_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.TestPlatform.TestHost",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_visualstudio_testplatform_common_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_communicationutilities:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_crossplatengine_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_visualstudio_testplatform_common:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_communicationutilities_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_crossplatengine:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_visualstudio_testplatform_common_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_utilities_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_testhost_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_communicationutilities:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_crossplatengine_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_visualstudio_testplatform_common:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_utilities:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_testhost:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_crossplatengine:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_utilities_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_testhost_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_utilities:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:microsoft_testplatform_testhost:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:testhost_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:testhost:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:testhost_.net:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_corporation:testhost:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:10:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:11:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:12:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:13:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:14:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:15:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:16:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:17:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:18:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:19:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.CommunicationUtilities.dll"
+    },
+    {
+     "name": "syft:location:20:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:21:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:22:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:23:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:24:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:25:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:26:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:27:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:28:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:29:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:2:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.CrossPlatEngine.dll"
+    },
+    {
+     "name": "syft:location:30:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:31:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:32:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:33:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:34:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:35:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/testhost.dll"
+    },
+    {
+     "name": "syft:location:36:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:37:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:38:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:39:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:3:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.Utilities.dll"
+    },
+    {
+     "name": "syft:location:40:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:41:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:42:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:43:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:44:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:4:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.Common.dll"
+    },
+    {
+     "name": "syft:location:5:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:6:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    },
+    {
+     "name": "syft:location:7:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+    },
+    {
+     "name": "syft:location:8:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+    },
+    {
+     "name": "syft:location:9:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1?package-id=21a897c463a9f62f",
+   "cpe": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_testhost_.net:17.11.1:*:*:*:*:*:*:*",
+   "name": "Microsoft.TestPlatform.TestHost",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:microsoft_testplatform_testhost:microsoft_testplatform_testhost:17.11.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1",
+   "type": "library",
+   "version": "17.11.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Newtonsoft.Json@12.0.3?package-id=cb71094abdfc613e",
+   "cpe": "cpe:2.3:a:newtonsoft_json:newtonsoft_json_.net:12.0.3:*:*:*:*:*:*:*",
+   "name": "Newtonsoft.Json",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft_json:newtonsoft_json:12.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/src/RulesService/bin/Debug/net8.0/RulesService.deps.json"
+    }
+   ],
+   "purl": "pkg:nuget/Newtonsoft.Json@12.0.3",
+   "type": "library",
+   "version": "12.0.3"
+  },
+  {
+   "bom-ref": "pkg:nuget/Newtonsoft.Json@12.0.3?package-id=f891fe64c9b6fb88",
+   "cpe": "cpe:2.3:a:newtonsoft_json:newtonsoft_json_.net:12.0.3:*:*:*:*:*:*:*",
+   "name": "Newtonsoft.Json",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft_json:newtonsoft_json:12.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/src/RulesService/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/Newtonsoft.Json@12.0.3",
+   "type": "library",
+   "version": "12.0.3"
+  },
+  {
+   "bom-ref": "pkg:nuget/Newtonsoft.Json@13.0.1?package-id=f7aa756182cf3be7",
+   "cpe": "cpe:2.3:a:newtonsoft_json:newtonsoft_json_.net:13.0.1:*:*:*:*:*:*:*",
+   "name": "Newtonsoft.Json",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft:newtonsoft_json_.net:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft_json:newtonsoft_json:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft_json:json_net_.net:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft:newtonsoft_json:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft:json_net_.net:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft_json:json_net:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft:json_net:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/Newtonsoft.Json.dll"
+    }
+   ],
+   "purl": "pkg:nuget/Newtonsoft.Json@13.0.1",
+   "type": "library",
+   "version": "13.0.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/Newtonsoft.Json@13.0.1?package-id=78cf197dc460cfed",
+   "cpe": "cpe:2.3:a:newtonsoft_json:newtonsoft_json_.net:13.0.1:*:*:*:*:*:*:*",
+   "name": "Newtonsoft.Json",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:newtonsoft_json:newtonsoft_json:13.0.1:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/Newtonsoft.Json@13.0.1",
+   "type": "library",
+   "version": "13.0.1"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService@1.0.0?package-id=eec03098567655e4",
+   "cpe": "cpe:2.3:a:rulesservice:rulesservice_.net:1.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice:rulesservice:1.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/src/RulesService/bin/Debug/net8.0/RulesService.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/src/RulesService/bin/Debug/net8.0/RulesService.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService@1.0.0",
+   "type": "library",
+   "version": "1.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService@1.0.0.0?package-id=cbab68020d0f5e0b",
+   "cpe": "cpe:2.3:a:rulesservice:rulesservice_.net:1.0.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice:rulesservice:1.0.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/src/RulesService/obj/Debug/net8.0/RulesService.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService@1.0.0.0",
+   "type": "library",
+   "version": "1.0.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService@1.0.0.0?package-id=1ec9c975e7f0da50",
+   "cpe": "cpe:2.3:a:rulesservice:rulesservice_.net:1.0.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice:rulesservice:1.0.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/src/RulesService/obj/Debug/net8.0/ref/RulesService.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService@1.0.0.0",
+   "type": "library",
+   "version": "1.0.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService@1.0.0.0?package-id=f1caa146e1759336",
+   "cpe": "cpe:2.3:a:rulesservice:rulesservice_.net:1.0.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice:rulesservice:1.0.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/src/RulesService/obj/Debug/net8.0/refint/RulesService.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService@1.0.0.0",
+   "type": "library",
+   "version": "1.0.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService.Tests@1.0.0?package-id=f21aa744b92be5b4",
+   "cpe": "cpe:2.3:a:rulesservice_tests:rulesservice_tests_.net:1.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService.Tests",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice_tests:rulesservice_tests:1.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService.Tests@1.0.0",
+   "type": "library",
+   "version": "1.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService.Tests@1.0.0.0?package-id=04daf002b73ede57",
+   "cpe": "cpe:2.3:a:rulesservice_tests:rulesservice_tests_.net:1.0.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService.Tests",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice_tests:rulesservice_tests:1.0.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/obj/Debug/net8.0/RulesService.Tests.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService.Tests@1.0.0.0",
+   "type": "library",
+   "version": "1.0.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService.Tests@1.0.0.0?package-id=988e74a555d66ed1",
+   "cpe": "cpe:2.3:a:rulesservice_tests:rulesservice_tests_.net:1.0.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService.Tests",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice_tests:rulesservice_tests:1.0.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/obj/Debug/net8.0/ref/RulesService.Tests.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService.Tests@1.0.0.0",
+   "type": "library",
+   "version": "1.0.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/RulesService.Tests@1.0.0.0?package-id=2c84a23df77b52a6",
+   "cpe": "cpe:2.3:a:rulesservice_tests:rulesservice_tests_.net:1.0.0.0:*:*:*:*:*:*:*",
+   "name": "RulesService.Tests",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice_tests:rulesservice_tests:1.0.0.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/obj/Debug/net8.0/refint/RulesService.Tests.dll"
+    }
+   ],
+   "purl": "pkg:nuget/RulesService.Tests@1.0.0.0",
+   "type": "library",
+   "version": "1.0.0.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/System.Reflection.Metadata@1.6.0?package-id=483f2059e7cc479e",
+   "cpe": "cpe:2.3:a:system_reflection_metadata:system_reflection_metadata_.net:1.6.0:*:*:*:*:*:*:*",
+   "name": "System.Reflection.Metadata",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:system_reflection_metadata:system_reflection_metadata:1.6.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/System.Reflection.Metadata@1.6.0",
+   "type": "library",
+   "version": "1.6.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/rulesservice?package-id=9070c89d6347eb9d",
+   "cpe": "cpe:2.3:a:rulesservice:rulesservice_.net:*:*:*:*:*:*:*:*",
+   "name": "rulesservice",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:rulesservice:rulesservice:*:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/rulesservice",
+   "type": "library",
+   "version": "UNKNOWN"
+  },
+  {
+   "bom-ref": "pkg:nuget/xUnit.net%20Testing%20Framework@2.8.2%2B699d445a1a?package-id=e8feec9e7f138548",
+   "cpe": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework_.net:2.8.2\\+699d445a1a:*:*:*:*:*:*:*",
+   "name": "xUnit.net Testing Framework",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework:2.8.2\\+699d445a1a:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.runner.visualstudio.testadapter.dll"
+    }
+   ],
+   "purl": "pkg:nuget/xUnit.net%20Testing%20Framework@2.8.2%2B699d445a1a",
+   "type": "library",
+   "version": "2.8.2+699d445a1a"
+  },
+  {
+   "bom-ref": "pkg:nuget/xUnit.net%20Testing%20Framework@2.9.0%2B593e57303e?package-id=3e1b1148a62db0a0",
+   "cpe": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework_.net:2.9.0\\+593e57303e:*:*:*:*:*:*:*",
+   "name": "xUnit.net Testing Framework",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework:2.9.0\\+593e57303e:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.runner.reporters.netcoreapp10.dll"
+    }
+   ],
+   "purl": "pkg:nuget/xUnit.net%20Testing%20Framework@2.9.0%2B593e57303e",
+   "type": "library",
+   "version": "2.9.0+593e57303e"
+  },
+  {
+   "bom-ref": "pkg:nuget/xUnit.net%20Testing%20Framework@2.9.0%2B593e57303e?package-id=503ffb8d1c3ecbed",
+   "cpe": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework_.net:2.9.0\\+593e57303e:*:*:*:*:*:*:*",
+   "name": "xUnit.net Testing Framework",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-portable-executable-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework:2.9.0\\+593e57303e:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.runner.utility.netcoreapp10.dll"
+    }
+   ],
+   "purl": "pkg:nuget/xUnit.net%20Testing%20Framework@2.9.0%2B593e57303e",
+   "type": "library",
+   "version": "2.9.0+593e57303e"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit@2.9.2?package-id=4e0a1a78fc27e28a",
+   "cpe": "cpe:2.3:a:xunit:xunit_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit:xunit:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit@2.9.2?package-id=4ae5c6179546b5e1",
+   "cpe": "cpe:2.3:a:xunit:xunit_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit:xunit:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.abstractions@2.0.3?package-id=2a31b9213430bd7b",
+   "cpe": "cpe:2.3:a:outercurve_foundation:xunit_net_testing_framework_.net:2.0.3:*:*:*:*:*:*:*",
+   "name": "xunit.abstractions",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_abstractions:xunit_net_testing_framework_.net:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:outercurve_foundation:xunit_net_testing_framework:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_abstractions:xunit_net_testing_framework:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:outercurve_foundation:xunit_abstractions_.net:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_abstractions:xunit_abstractions_.net:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:outercurve_foundation:xunit_abstractions:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_abstractions:xunit_abstractions:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.abstractions.dll"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.abstractions@2.0.3",
+   "type": "library",
+   "version": "2.0.3"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.abstractions@2.0.3?package-id=b99c2508246fe1d2",
+   "cpe": "cpe:2.3:a:xunit_abstractions:xunit_abstractions_.net:2.0.3:*:*:*:*:*:*:*",
+   "name": "xunit.abstractions",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_abstractions:xunit_abstractions:2.0.3:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.abstractions@2.0.3",
+   "type": "library",
+   "version": "2.0.3"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.analyzers@1.16.0?package-id=4bc6120d0b145629",
+   "cpe": "cpe:2.3:a:xunit_analyzers:xunit_analyzers_.net:1.16.0:*:*:*:*:*:*:*",
+   "name": "xunit.analyzers",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_analyzers:xunit_analyzers:1.16.0:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.analyzers@1.16.0",
+   "type": "library",
+   "version": "1.16.0"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.assert@2.9.2?package-id=6c735ea044d3fcbb",
+   "cpe": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.assert",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_assert:xunit_net_testing_framework_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_assert:xunit_net_testing_framework:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_assert_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_assert:xunit_assert_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_assert:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_assert:xunit_assert:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.assert.dll"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.assert@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.assert@2.9.2?package-id=18750741646e6e11",
+   "cpe": "cpe:2.3:a:xunit_assert:xunit_assert_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.assert",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_assert:xunit_assert:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.assert@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.core@2.9.2?package-id=79dd0021d06a11e2",
+   "cpe": "cpe:2.3:a:xunit_core:xunit_core_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.core",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_core:xunit_core:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.core@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.core@2.9.2?package-id=c6e8942eb8aabc18",
+   "cpe": "cpe:2.3:a:xunit_core:xunit_core_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.core",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_core:xunit_core:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.core@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=4f8582a7f607bd01",
+   "cpe": "cpe:2.3:a:xunit_extensibility_core:xunit_net_testing_framework_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.extensibility.core",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_core:xunit_extensibility_core_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_core:xunit_net_testing_framework:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_core:xunit_extensibility_core:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_extensibility_core_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_extensibility_core:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.core.dll"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.extensibility.core@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=7bd042ac8987c8fb",
+   "cpe": "cpe:2.3:a:xunit_extensibility_core:xunit_extensibility_core_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.extensibility.core",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_core:xunit_extensibility_core:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.extensibility.core@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.extensibility.execution@2.9.2?package-id=bc4a69de6dfb6a1d",
+   "cpe": "cpe:2.3:a:xunit_extensibility_execution:xunit_extensibility_execution_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.extensibility.execution",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-deps-binary-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-deps-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_execution:xunit_net_testing_framework_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_execution:xunit_extensibility_execution:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_execution:xunit_net_testing_framework:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_extensibility_execution_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework_.net:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_extensibility_execution:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:_net_foundation:xunit_net_testing_framework:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json"
+    },
+    {
+     "name": "syft:location:1:path",
+     "value": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.execution.dotnet.dll"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.extensibility.execution@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.extensibility.execution@2.9.2?package-id=47e2bf104e1ea5fd",
+   "cpe": "cpe:2.3:a:xunit_extensibility_execution:xunit_extensibility_execution_.net:2.9.2:*:*:*:*:*:*:*",
+   "name": "xunit.extensibility.execution",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_extensibility_execution:xunit_extensibility_execution:2.9.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.extensibility.execution@2.9.2",
+   "type": "library",
+   "version": "2.9.2"
+  },
+  {
+   "bom-ref": "pkg:nuget/xunit.runner.visualstudio@2.8.2?package-id=8d1defeb5137edf9",
+   "cpe": "cpe:2.3:a:xunit_runner_visualstudio:xunit_runner_visualstudio_.net:2.8.2:*:*:*:*:*:*:*",
+   "name": "xunit.runner.visualstudio",
+   "properties": [
+    {
+     "name": "syft:package:foundBy",
+     "value": "dotnet-packages-lock-cataloger"
+    },
+    {
+     "name": "syft:package:language",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:type",
+     "value": "dotnet"
+    },
+    {
+     "name": "syft:package:metadataType",
+     "value": "dotnet-packages-lock-entry"
+    },
+    {
+     "name": "syft:cpe23",
+     "value": "cpe:2.3:a:xunit_runner_visualstudio:xunit_runner_visualstudio:2.8.2:*:*:*:*:*:*:*"
+    },
+    {
+     "name": "syft:location:0:path",
+     "value": "/tests/RulesService.Tests/packages.lock.json"
+    }
+   ],
+   "purl": "pkg:nuget/xunit.runner.visualstudio@2.8.2",
+   "type": "library",
+   "version": "2.8.2"
+  },
+  {
+   "bom-ref": "cc28fb14256b040f",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "71817c4e6c7f9004742dc8189e038c16b8d7544e"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "5f6ee8b0de75d23330e112adf4a1ea770c893c60d02e98a83c0a4da0143271d6"
+    }
+   ],
+   "name": "/src/RulesService/bin/Debug/net8.0/RulesService.deps.json",
+   "type": "file"
+  },
+  {
+   "bom-ref": "da75b12a5070dcca",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "1468b35bab8158a81e4b00f4e56b87c109215e22"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "f9da6a8b89d957c370656a4cafec24766791038483d5010307c9fe27066109df"
+    }
+   ],
+   "name": "/src/RulesService/bin/Debug/net8.0/RulesService.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "c16f0b81f2eede28",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "1468b35bab8158a81e4b00f4e56b87c109215e22"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "f9da6a8b89d957c370656a4cafec24766791038483d5010307c9fe27066109df"
+    }
+   ],
+   "name": "/src/RulesService/obj/Debug/net8.0/RulesService.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "085c2a2faa585e49",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "e36770413809ca05ffce671b7cf90e015bd2b939"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "8b69925bf96fe3c8f17d16d58fd78fe08ced675ea020c2989081725d58ea2f76"
+    }
+   ],
+   "name": "/src/RulesService/obj/Debug/net8.0/ref/RulesService.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "2410a45a88c3afeb",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "e36770413809ca05ffce671b7cf90e015bd2b939"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "8b69925bf96fe3c8f17d16d58fd78fe08ced675ea020c2989081725d58ea2f76"
+    }
+   ],
+   "name": "/src/RulesService/obj/Debug/net8.0/refint/RulesService.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "34551cf0e6cb9134",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "a1aa1249c37ed2d428ae4fdf4841369ed5db544b"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "6edef7c17bc7438c74404debbb3724bf7660cb0100146db0611dd846208dd1e5"
+    }
+   ],
+   "name": "/src/RulesService/packages.lock.json",
+   "type": "file"
+  },
+  {
+   "bom-ref": "c25c536979fe5e19",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "1290eb82e222159142186a86ee2c33742271bdd0"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "4af79cd0ad77cee8821a19bb27126be6d60ff7e6ddfce75f33036a02945c7214"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.CommunicationUtilities.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "0c2f048a498252bc",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "9ea261505b9b7a25eb412d081e9b6b5f542b4c94"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "24c64fa3c37d613f91ff5d700144b718292e926e70dfed71aa8d2f7455d2d38a"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.CoreUtilities.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "d71554cecb01b839",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "df27ca156bae603361c195bf1492ee56b585d5f3"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "5d82805edda54ff20990f0b875566d4b667b6b3287152fda3c9c1630f373d56a"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.CrossPlatEngine.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "619bae2f25adc96d",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "1c1cd2e247a5103053a17438fe32a951b54b95c4"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "dc94115de32657885b7d2e719cf0c1396be76268842e49118fe544632973ae05"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.PlatformAbstractions.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "369214e29799260b",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "7459d453e33f1a14b36b29a4b5b968b2f7abdd35"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "a4d547b17a1caa7f447968b048c7e81219ab7cca1f51b2c70c0bf89df3ece194"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.TestPlatform.Utilities.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "9f53ddef73d9a0e5",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "34be8ba746fb50e314183faf9c6e4748ea30ce43"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "6aac89994cb9e4a7d528191fdd5b679a2fc8de05bfe61175c9f869c9cf7753ab"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "30ee867c995577ee",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "3371d5c1f94b7f0a7135a231e1de1e788bb8baef"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "dd0a26502c57b1f889173dbbdf9d256ab085a92477f6b51845f075058e33f192"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.Common.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "0a666538c7adf76c",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "7881a1c9bb8996c9d92ed0c46d93783bae1f7c7e"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "35c38d49f9f1535550507eea8e3499b549a8dd8fbd757f8a2335a1b430001937"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "e5bd99b184396ee3",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "e3673d05d46f29e68241d4536bddf18cdd0a913d"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "72cf291d4bab0edd08a9b07c6173e1e7ad1abb7ab727fd7044bf6305d7515661"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/Newtonsoft.Json.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "2d2c660c7660c058",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "ed560babdb85de9fdc3638bfec045e89b2136cd7"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "a71a7853f9de9f15704a3cfa0bdcc8284a22462edd5cb468f52b8268147478ed"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.deps.json",
+   "type": "file"
+  },
+  {
+   "bom-ref": "8973a3308cd6565d",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "444b0954d9a0957c1f661e108bd5b1d39e3972a1"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "e2a273bd914b1cf808264bc75fa18009c77c5ce27b6bc44e4f43145ef000a43a"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/RulesService.Tests.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "2ed1730a9643e875",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "472201cd20309488f7746c18c20144c47cf3d5d5"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "d4f2292f58d94621c002378cf60314961569f1c6748feb65eec723dbc0bb3fa4"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "ce91e71a74c9fbb7",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "45db7ac325c6c9bfd065106c0e958a72b6fe09c6"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "8dc2961d7d1b35013ae72eca243ac5489728630bdfad05de1da97130bbea3a73"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "0585b5855f56a137",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "da4f3fa8f2765f6814ad336155003b5bb9a8f61d"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "81ec7935dd7a03cb5ad8c77070afe536063a4727371c5af70d8cc4d53cebf69c"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "f3a3a50cd378a09f",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "6c2046fe23ea7c31942422acb914e6fd847c730b"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "6aed1a94417c8637a92e731c3f5aef59fee71f15dee3cf3c3cccf739237bea98"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "3f09cbd2d9d7d4ed",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "89a35a19dfddb263890953f986efe704c44e5ab3"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "84d18427d6d6208019e69e8fbdaeac4c3bcb24bbc640eb12cd1268078968b7bb"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "a10bacdd2e7325b6",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "e33a5777ac48c1fa760d28725475ac9dbf28a6c3"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "c857799c4fc2220a58ed30f2cd7e8531a145ca1b074437be94202bf8601a849a"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "b329287525a8c113",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "b5652c5e1741dcaa31ed350045bde6a27488c62d"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "e3d64b483c298eff3057f5e27bf185f95894e126b766af818341348e04103609"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "a0640cb3ae566a89",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "304c45f70808879c52bc46bcb404e42832f8e62d"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "147a1aae64a232ce9de3c908deb7a24d0865c79011af9ff23866bb5e7919cf69"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "16e4126e4c45501e",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "f502fca7b06e0f978484705549eb37743fb317d4"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "871c957707ea65ca68674001da69c76cf120368f484425725ecd9d97cf18f8cf"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "a83e7c2b1a3cd894",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "a1a50897074a072c7607400752622b09c8b78be4"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "fbb6fb0702fc660f495a032cbe5e6ca06725c2e0c21ef5c14c4b983eee38710d"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "4540eff8361ff9c2",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "961be6dae0a29ec6faf9eb47f51a4cd94ec9ba48"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "4a74a9c83dfcad73fc81769368f39d453f77fcaf4b92514a0b3aaa397112767e"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "822e01f0d6845c5b",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "27ac0128767eca0cba1ee539e15fde6ff117c50d"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "9a92fbb178190798e2887964d78e814771891a791f7cfaa30e9f7c46d4089978"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "231325936da798eb",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "9668dcf1cf8dc5163c8873f67ae21c7ea74a0192"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "b3485c92240a69d3e8b5ebdb4fd702a9173e0c0c8b110f86b690130ad091d5ae"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "f19d0e9bebd1bab0",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "b76fb9ad1e8c7557566e3b7616ee7f96716ddb29"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "2c8b17e3fbb8387c0d10addb9c3c779c02526c214b5e5abae1d438e4d8cb3893"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "a3b4c4e486b45cda",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "d005e43ed81858930b98b620a646c228d5937602"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "3162c15f53814ca99db585a6f7af4da3c03e56c5fbcd57f9f3124cec1d06957a"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "048cebcc7b81790b",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "95929d8c557bc262c6e3078933db19a123ab6dc1"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "9e3b02fb8d7832f7ea76f6265d96b1bfef13a9150c3154521a1268cbdc783034"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "6ca7b5bcb2ca0884",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "8b83d8b79ee3a42a5a43c98a1c18379590d03fad"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "cd9c7cac39f6819a918a547ba0c1012cae0de358a76cdaffb1c7fed284e5559d"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "624da34bd01f1cea",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "6340333f42df974947c1e3b65ff8c434abc3dd34"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "16a6580904908810fb31e0c08c8ba0522bb1e9b589ebc29178fde80309294e2b"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "9d1aed9c8b5d8a55",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "b49805221cd6388409a308a3255558d420ccee77"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "cdc4b16f1e873e64cdc2eca2c06d35a7215a6646a776a165974e234cfe2965d4"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "602b6c2857ce42ea",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "bbdcbc31d5303402afd535fd5afe071c5efd3429"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "c164d3204b5563dcd8a9c9750cb77cbe9ae4702d69bb3431743c80e7338800b9"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "81a8118e3f02d99c",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "008cad24a79e681f3dc568e5670fc30442b28664"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "bfc5b99eb61b3c639cedc9d2ddd85419437eb2aa630c501d0f303840663ebaad"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "3475674d7259553a",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "7a561a99be448573813d4b8f5c4606064b7ea909"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "842af45d08c86cecc5a0760e51b78ed31d89a2e86efa9b61ab956d176a7a2cc8"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "5d5134d652443947",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "d8d3031c8e67c730f36ab3c0fad200d180416857"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "6aaf6cb3c42d42842cac7c8e0da98f418c3dad13d29951aed9e22195079fb451"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "1edb5d67ec84d488",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "75f66235b780dab374caad8e6a76e68d11f9d646"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "a1ecf9ec22f9a16ed3d53d16f67a961a7090e05cdb0b9f6087ba1a1681a49a5d"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "5ad9d8fdd7cd546c",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "4be174864b27eec9aca0cc7c3d45fccd9835d78a"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "bb2fefc420dbec897e0c58ed7592411305c1d3f2b41e59b7c5b827df4b930151"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "43afb3e06c3ec603",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "d9cccadc8d7a84ccaaa4db999d5e2082116b1357"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "f65695ce935f1941afc88a2c6046dd8ede33840c6a8e0614d7d9de7d1982e0a9"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "9d992cc170c78bc5",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "17935b97011fe81d00ae9dbe2d2341e9a859cb9f"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "898fff59e603ef80d17d9618aa1dc4ae21aaa809c35632a5dc265a184b3439fc"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "fcfbfdc6d13aeb83",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "79184d685d58d9a8016ede43f882f8d760443467"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "795802998b0784f14f90b6d01aab38299e0faab2e4d60290ae534921a523dab9"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "3df8a5b8a3b6e81e",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "cd63bcddd4467cb2744d7de02a5bd859b748d50e"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "b6e003f2a0fd8c5cdab2065ef65afcdc43cd9dcbbdf6356bf5cdfe27ade6c395"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "a981b372f77e0f99",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "c869311f6903d3fe02e8209a531ebd765c2d9e07"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "3494cad84460f9b3cf82d6a9f49c91e16353f9f24b8b8e4cc3827b752a52f6d6"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "5ed4e41a63e461a0",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "02409b1f826e336c64a0660ae91db022ccdbf7dc"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "ec8a8e1b688fda7c7ad331013123d5a34207c6fcb3581f71ba27a34abb745e6f"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "16201110bff6f459",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "04147d96bd7526ba0dac6f00307cfb463dc8689a"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "3cfdb1574c7f16ac766cabd32c0c6080635fcc9ec63da6860bd3f98ed788e9b9"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "18786b2aec452816",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "f7284b0c6917f75972fd065c061afe42b2932ad0"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "2113b81232f308e212977e686acc20f97ef728f1787adef6a41569577474335c"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "6e21b646096ca5cd",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "110e63bdfc43e35f15732a8762f6c96d418690d9"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "abd591378d6b2db0decece3cc94318c046d078a481104c852f1a712ef7f7b8a1"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "d7450e5ba6ec1385",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "6f90785a19153251623aea789c53a0d8b2c5bdb0"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "510ad16f474a1d14f670662b4595d44c25f540ed27110c73d59fc55d365c6f26"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "29cbd797da2db630",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "45508dbe48e1e11a4c6682d4de3e657d83cc8072"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "f530ff64799fcc679c7b68b61066a6ada87635c83da3cc9a7c6f5d663bdd397e"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "af8293becba52589",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "c946459ba5197ac2abd2b1f154469e85cb280088"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "9d02a74ef047e1f9f70b2bdf8ff874b27c1570e66837ff5ca6ced3993d7e1399"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "40b5c0c0ead0c04d",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "b44880815ffea138f6886015f279879a1107ed71"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "dc441ecac9d8ea1c9eb9969b8edcca33e13ecf880b83938923864e54fc16bf7f"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "e6044de8de4b10a2",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "48951a3e9ebb32e601aae11a20f5fec283b8bd7e"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "70470705976073d0fae94b89a5729223aad977b9f5491dba0aac180b9bf3d4df"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "84686548dc933ac7",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "0fd5a9f476693dbeff60cddf13c0db22fa1697e9"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "aa492571ff64357cda010ec10a54d29938d13cdec7fd385ce14c01780dc443c7"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "61a2c4ddda712732",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "b5924299b34db956791240697077535156cab7cf"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "94dcb8754a43be2b490b917d6a1ab0e5f4bbee748fa33512b9a82e0a75e4d2bc"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "210566ca3b1da249",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "6e3a92ff034ede628b5f14273bf5111ed709c873"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "be63bd40dd8c93b8de849cf8814d8ac64a5b2845c1ea831c87d9600419140a88"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "eda00af46c8b4d09",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "dd2bcfb4379e8b486fe889f8cb300b0e55cb629b"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "234158d16c78ded247b070d2476fad3f3300d92202a98bd14e75b972135cffce"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "12326576f6a812e2",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "ce99ace5b32f4bb1b108d6f4f1752addef29f058"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "da441c5437bf119856a5d7de0b10984200693a6b8e19d0818bb3bb34a450cef8"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "b0d2311109a1efbe",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "46f7cae2309ab0fc304502868771ec29070c344a"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "aef9e9f490e6535c648cf8abefe6e5d1ce488f8af9f14e5f3da389c88540b186"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "117ebe4a0e9d0a69",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "a40a55b9b54bb1f37bd5fb678bcad96763b4398c"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "e297a5b77246e2ce10d0a8a51164e4d3b216f07bad340de74a521ad2889e03c6"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "217668082bdcaca8",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "cd4e73304849cdef729df89fbedce31c722b2716"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "caa9ddbbc1af5c9643c6a6b942f04942020183f3d0424cf37d7492a5a273b08f"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "159ea8797fa3a9fc",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "acea11a14cef7e356f25a4857d0b33b379411371"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "f837a497e83508d98d0364709971cfbbe4f42d335d65a791366a1f6c8de6aefe"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "a7dd3026ca91fbb5",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "784a661f75498ff296386cd7c44c3711b42a73db"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "43ca5331f395c841af45b172414b658700aee483b01e670a32b83cff01ed0e79"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "ef6e2daf9dbf2853",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "d5d6c139fa608484e27b551a27fa2672b35daac9"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "38fe372c30ab1c62685f996075151c7357fc97826fbf34e2f0b35cb5d69e966c"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "d51652a86adb5e49",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "a81ed394f638e3a0642cc0e97a47df22e5eb0c3f"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "d3817a1f17e00b7f7b1040ab01e7aae73378f80c32aa4f62cb99c2aeed3cd5ad"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/testhost.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "841f351c721122ad",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "788a6a3c3f1811f171901ff99e67c3b3109196a8"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "2ae060291b5f84460a43aa48569a7292d75318eba3bfa0160ec2d2db53b1f9f7"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "8830d0a622568937",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "509e7c6e6b236cb293a443cebbf09d0213e1ce7f"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "a698e9b94bdad001bebea2107f01741b8b3b18792397040aebef2a7d047d893d"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "cb9733f30408c90c",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "ee00b2e0015afcea88fdc078604ca0cae5ba8687"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "d26d2882572eddec4f2f064252994a2dbb5a41a9ef0e699e1d90c51a49e50b48"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "66bb3862b1fd44e0",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "f12f4b0a131e6a10a2f0cc76fb625c1330126405"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "97734925b97bb7cb459fed10d3fa4f9bdb66a87b31ea88589437b7745fed2c32"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "d208e7dcd085ad9b",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "c3aef042645aa34643aa557bce863b811a8e663e"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "e698426c200b0b9e91b887de7fe28e6047bae2dab83d46054945e4e01ad76bc2"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "71cdabe0c047f10f",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "92a0d358e7342e3da1e73dfb27c783de55a379c1"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "3166dc70323fb30ccf1cedb0fe86f2ad122c46d254542342d90386efc4c9285c"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.abstractions.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "61dcfa332acc4159",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "a9befb6128d878e5f5f81058858c1fe2406e43f7"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "50694822851cd81c29adcd0f33e4041d1605befcdc9384c02eadd62218b643b1"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.assert.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "c18487c65b3316b9",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "732bb015d67103a64a2deae088298ba48f7f108a"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "0ed5297c796b0225aab35564319ebb6600738e14e868fddb21c317e35b99513b"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.core.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "f20c50fb69507f4a",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "4567ea646863aa9b0eaf46e6882368bc6633aa52"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "d112327a738f816894cdd314b27b141a07d5550bc2a747c08d9cab0659a76887"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.execution.dotnet.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "59e31691c055b903",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "e7074e55f8c7b1a58e6fdd8210a645110b0e366b"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "194458c816e0ea9ff0c5eac8896c52133fe9205661833b3d0f57e85a4e66936b"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.runner.reporters.netcoreapp10.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "11d27efc96b68545",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "4789941b710f843f416d50e325f0d0ebb91b0bb2"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "ec705ad62e33f31fc46ad5800c9b1694c02d0ec4e1ee704712da9f24ebbea22e"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.runner.utility.netcoreapp10.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "35b047abca95a6dd",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "c6d655e973b3c92b50b5d65bc4cb3778d6de7aac"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "c5ac41b36fac0fcef9714fb80fea0175913530fb53dd7bb8e5e1470339667100"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/xunit.runner.visualstudio.testadapter.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "f4d16594bcead4a7",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "92fe3d3efc45aac8a9835c8ee87de1ed41ec1bec"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "0dfda0aec925eefab4ee6e901bb13f993ca18beea607dc4a990d5e49f6388aa1"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "e054b80031c47199",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "67311f500da04e95e8a795daf59ca2ceadb468d7"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "56ca7ba918ce468daa8c46010f4b4a2cb99dc611dc2b74ca2828d071bdaadfe6"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "3ffa3e550c83ea00",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "1a190dae0d8548283dc156a35d868eb67a03d1bf"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "15c887a38d91fee1c8c31ec0ced4e5a5b82b2d5b6618def0efe411ec5f8e249f"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "02c62569a9b82c90",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "6c6bdd7519fdb3cbc5cd135506970af9d38c70cf"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "b9433e3ae2518608e04b5277f27797fca04a32b212cb382dfddf98a1c3d7ef42"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "ee71c98ad6f88719",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "3461b78a3cb15d55425284ae43ed0127cccfbfbb"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "3b53e8ca1476998896098e38601c6d81c333e4901a5f8f07df442518317c35ec"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "53a1112687abbfad",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "1966546a72329b1723843ab82c38036362687a6c"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "535576e03793bdedf60347d9ae4e9323bcf664944424ae1096be0bb8458e7d7e"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.TestPlatform.CommunicationUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "8f33e8869ce5f894",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "2154eff435715803e255f4b8290835cc977faf67"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "cb88fe318d4e351f0fe9e896591199c169c43df82c8a0578308c0278f0e9a9cc"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "4e4fe114d8a7b76c",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "677d277e6c96b6d80758060e138e7227532e9489"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "2b311289cc8f50409c6608a45d7ef523139a98f28d25f9cdabf31b1a67cd81b7"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.TestPlatform.CrossPlatEngine.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "d196edb50066656d",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "3507f3dcd18816e0a190696a11ced342e93e6997"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "5295c55ad50cfbeaac7feeaa55f560947868342969bbbe2bc5dd6d9c3edf9c8c"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.Common.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "ec3dd0228bdd12af",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "94f5c1e7e571030e09e5afa82f842a40764365c7"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "33534dac170f6b86e09a9a2cd358afcf62d6e123b52de69fd939a4b4b1e8568b"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/bin/Debug/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "d460967ff9eee787",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "444b0954d9a0957c1f661e108bd5b1d39e3972a1"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "e2a273bd914b1cf808264bc75fa18009c77c5ce27b6bc44e4f43145ef000a43a"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/obj/Debug/net8.0/RulesService.Tests.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "45664fe83ca961ac",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "c4ad7e828774c55d2664f2943de4782a434e6be2"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "d17ac7a582f10bc53a132d6be421c5bbf04b6fdd5ffa90ebf063db7e3405e3d7"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/obj/Debug/net8.0/ref/RulesService.Tests.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "ab5c6ea5ddc3cf7b",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "c4ad7e828774c55d2664f2943de4782a434e6be2"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "d17ac7a582f10bc53a132d6be421c5bbf04b6fdd5ffa90ebf063db7e3405e3d7"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/obj/Debug/net8.0/refint/RulesService.Tests.dll",
+   "type": "file"
+  },
+  {
+   "bom-ref": "7574561e7e93d0db",
+   "hashes": [
+    {
+     "alg": "SHA-1",
+     "content": "58545df629312bac4c0175c24e51aa80d4e4bc44"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "bd2b60fa26d8f7bc145d602b08e7791428aee2aa5fb7d98c18d3c4d39efc5fde"
+    }
+   ],
+   "name": "/tests/RulesService.Tests/packages.lock.json",
+   "type": "file"
+  }
+ ],
+ "dependencies": [
+  {
+   "dependsOn": [
+    "pkg:nuget/Microsoft.CodeCoverage@17.11.1?package-id=9ac8b973214f422c",
+    "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1?package-id=cbcea7d859db2547"
+   ],
+   "ref": "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1?package-id=0861fc31aaca0e81"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/Microsoft.CodeCoverage@17.11.1?package-id=803c5a7052c033b1",
+    "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1?package-id=21a897c463a9f62f"
+   ],
+   "ref": "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1?package-id=7e21c8f1fe130597"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/System.Reflection.Metadata@1.6.0?package-id=483f2059e7cc479e"
+   ],
+   "ref": "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.11.1?package-id=59849bfe7d849a79"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.11.1?package-id=59849bfe7d849a79",
+    "pkg:nuget/Newtonsoft.Json@13.0.1?package-id=78cf197dc460cfed"
+   ],
+   "ref": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1?package-id=21a897c463a9f62f"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/Microsoft.TestPlatform.ObjectModel@17.11.1?package-id=0e9126f306195de6",
+    "pkg:nuget/Newtonsoft.Json@13.0.1?package-id=f7aa756182cf3be7"
+   ],
+   "ref": "pkg:nuget/Microsoft.TestPlatform.TestHost@17.11.1?package-id=cbcea7d859db2547"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/Microsoft.NET.Test.Sdk@17.11.1?package-id=0861fc31aaca0e81",
+    "pkg:nuget/Newtonsoft.Json@13.0.1?package-id=f7aa756182cf3be7",
+    "pkg:nuget/xunit@2.9.2?package-id=4e0a1a78fc27e28a"
+   ],
+   "ref": "pkg:nuget/RulesService.Tests@1.0.0?package-id=f21aa744b92be5b4"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/Newtonsoft.Json@12.0.3?package-id=cb71094abdfc613e"
+   ],
+   "ref": "pkg:nuget/RulesService@1.0.0?package-id=eec03098567655e4"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/Newtonsoft.Json@13.0.1?package-id=78cf197dc460cfed"
+   ],
+   "ref": "pkg:nuget/rulesservice?package-id=9070c89d6347eb9d"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=4f8582a7f607bd01",
+    "pkg:nuget/xunit.extensibility.execution@2.9.2?package-id=bc4a69de6dfb6a1d"
+   ],
+   "ref": "pkg:nuget/xunit.core@2.9.2?package-id=79dd0021d06a11e2"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=7bd042ac8987c8fb",
+    "pkg:nuget/xunit.extensibility.execution@2.9.2?package-id=47e2bf104e1ea5fd"
+   ],
+   "ref": "pkg:nuget/xunit.core@2.9.2?package-id=c6e8942eb8aabc18"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.abstractions@2.0.3?package-id=2a31b9213430bd7b"
+   ],
+   "ref": "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=4f8582a7f607bd01"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.abstractions@2.0.3?package-id=b99c2508246fe1d2"
+   ],
+   "ref": "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=7bd042ac8987c8fb"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=7bd042ac8987c8fb"
+   ],
+   "ref": "pkg:nuget/xunit.extensibility.execution@2.9.2?package-id=47e2bf104e1ea5fd"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.extensibility.core@2.9.2?package-id=4f8582a7f607bd01"
+   ],
+   "ref": "pkg:nuget/xunit.extensibility.execution@2.9.2?package-id=bc4a69de6dfb6a1d"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.analyzers@1.16.0?package-id=4bc6120d0b145629",
+    "pkg:nuget/xunit.assert@2.9.2?package-id=18750741646e6e11",
+    "pkg:nuget/xunit.core@2.9.2?package-id=c6e8942eb8aabc18"
+   ],
+   "ref": "pkg:nuget/xunit@2.9.2?package-id=4ae5c6179546b5e1"
+  },
+  {
+   "dependsOn": [
+    "pkg:nuget/xunit.assert@2.9.2?package-id=6c735ea044d3fcbb",
+    "pkg:nuget/xunit.core@2.9.2?package-id=79dd0021d06a11e2"
+   ],
+   "ref": "pkg:nuget/xunit@2.9.2?package-id=4e0a1a78fc27e28a"
+  }
+ ],
+ "metadata": {
+  "component": {
+   "bom-ref": "867cf86e14d989fd",
+   "name": "/home/claude/keptcurrent/estate/rules-service",
+   "type": "file"
+  },
+  "tools": {
+   "components": [
+    {
+     "author": "anchore",
+     "name": "syft",
+     "type": "application",
+     "version": "[not provided]"
+    }
+   ]
+  }
+ },
+ "specVersion": "1.7",
+ "version": 1
+}

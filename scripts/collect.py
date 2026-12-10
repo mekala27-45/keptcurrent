@@ -97,7 +97,51 @@ def estate(part: Part) -> None:
     )
 
 
-AREAS = {"estate": estate}
+def scan(part: Part) -> None:
+    scans = sorted((ROOT / "evidence" / "scans").glob("*.json"))
+    first, second = (json.loads(p.read_text(encoding="utf-8")) for p in scans[-2:])
+    src_b = rel(scans[-1])
+    versions: dict[str, tuple[str, str]] = {}
+    for s in second["scanners"]:
+        versions.setdefault(s["scanner"], (s["scanner_version"], s["database_time"]))
+    part.table(
+        "scan.scanners",
+        ["Scanner", "Version", "Database or rules"],
+        ["text", "text", "text"],
+        [[k, v[0], v[1]] for k, v in sorted(versions.items())],
+        src_b,
+    )
+    part.value("scan.runs_per_scan", len(second["scanners"]), "int", src_b)
+    part.value("scan.observations", second["observations"], "int", src_b)
+    part.value("scan.first.new", first["lifecycle"]["new"], "int", rel(scans[-2]))
+    part.value("scan.second.open", second["lifecycle"]["open"], "int", src_b)
+    part.value("scan.second.new", second["lifecycle"]["new"], "int", src_b)
+    card_path = ROOT / "evidence" / "scorecard" / f"{second['scan_id']}.json"
+    card = json.loads(card_path.read_text(encoding="utf-8"))
+    src_c = rel(card_path)
+    part.value("scorecard.in_scope", len(card["items_in_scope"]), "int", src_c)
+    part.value("scorecard.found_any", len(card["found_by_any_scanner"]), "int", src_c)
+    part.value("scorecard.missed_all", len(card["missed_by_every_scanner"]), "int", src_c)
+    part.value("scorecard.missed_ids", ", ".join(card["missed_by_every_scanner"]), "text", src_c)
+    rows: list[list[Any]] = []
+    totals: dict[str, list[int]] = {}
+    for r in card["rows"]:
+        t = totals.setdefault(r["scanner"], [0, 0, 0])
+        t[0] += len(r["planted"])
+        t[1] += len(r["found"])
+        t[2] += len(r["extra"])
+    for scanner, (planted, found, extra) in sorted(totals.items()):
+        rows.append([scanner, planted, found, planted - found, extra])
+    part.table(
+        "scorecard.by_scanner",
+        ["Scanner", "Planted in scope", "Found", "Missed", "Reported but not planted"],
+        ["text", "int", "int", "int", "int"],
+        rows,
+        src_c,
+    )
+
+
+AREAS = {"estate": estate, "scan": scan}
 
 
 def main(argv: list[str]) -> int:

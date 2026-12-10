@@ -43,3 +43,24 @@ Read from the registry manifest endpoint (Docker Hub and mcr.microsoft.com) on 2
 | --- | --- | --- |
 | Gradle distribution (remit-batch wrapper) | 8.14.3 | distributionSha256Sum bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531 from services.gradle.org, enforced by the wrapper |
 | Gradle wrapper jar | 8.14.3 | sha256 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172, equal to the value services.gradle.org publishes |
+
+## Scanners
+
+Read on 2026-12-10 from each tool's own package source. `scan/tools/install.sh` installs exactly these, and each install checks a published checksum.
+
+| Scanner | Version | Source | Check |
+| --- | --- | --- | --- |
+| OSV-Scanner | v2.7.1 | Go module github.com/google/osv-scanner/v2, `scan/tools/go/osv-scanner/go.mod` | go.sum hash h1:U7tpL4Gjajxb/laKd9Is1YswSZVu/mbLhReVlUpi57g= verified by sum.golang.org; `go version -m` on the binary reports it |
+| gitleaks | v8.30.1 | Go module github.com/zricethezav/gitleaks/v8, `scan/tools/go/gitleaks/go.mod` | go.sum hash h1:PmEvCfVI7ti9dV3s5aMZUY7sS2GxRvG3yzih7E+cS3w= verified by sum.golang.org |
+| Grype | v0.122.1 | Go module github.com/anchore/grype, `scan/tools/go/grype/go.mod` | go.sum verified by sum.golang.org; database checksum checked by Grype on download |
+| Syft | v1.57.2 | Go module github.com/anchore/syft, `scan/tools/go/syft/go.mod` | go.sum verified by sum.golang.org |
+| Semgrep | 1.189.0 | PyPI, `scan/tools/python/requirements.txt` | installed with --require-hashes |
+| Bandit | 1.9.4 (with sarif extra) | PyPI, same file | installed with --require-hashes |
+| SpotBugs | 4.10.5 | Maven Central, `scan/tools/spotbugs/pom.xml` | Maven strict checksums (-C) |
+| FindSecBugs plugin | 1.14.0 | Maven Central, same pom | Maven strict checksums (-C) |
+| PSScriptAnalyzer | 1.25.0 | PowerShell Gallery, exact version | same version the Windows runner ships |
+| CycloneDX Maven plugin | 2.9.3 | Maven Central | Maven strict checksums (-C) |
+| Semgrep rule packs | java, python, javascript, csharp, dockerfile, kubernetes | semgrep.dev, `scan/rules.yaml` | sha256 of each pack, refused when it changes |
+| Grype database | schema v6, built 2026-12-09T06:24:53Z | grype.anchore.io | the build time is recorded with every scan |
+
+Trivy is optional in the spec and is not used: after the March 2026 incident its tags were the attack path, and the other scanners cover the same ground.

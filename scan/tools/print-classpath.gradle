@@ -1,0 +1,9 @@
+// Init script for the scan: prints the runtime classpath of a Gradle unit, one entry per line,
+// so SpotBugs can resolve the types the unit uses. It changes nothing in the unit's build.
+allprojects {
+    tasks.register('keptcurrentClasspath') {
+        doLast {
+            project.configurations.getByName('runtimeClasspath').files.each { println "KCP:" + it }
+        }
+    }
+}

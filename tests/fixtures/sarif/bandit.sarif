@@ -1,0 +1,223 @@
+{
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "Bandit",
+     "organization": "PyCQA",
+     "rules": [
+      {
+       "id": "B403",
+       "name": "blacklist",
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-502"
+        ],
+        "precision": "high"
+       },
+       "helpUri": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle"
+      },
+      {
+       "id": "B404",
+       "name": "blacklist",
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-78"
+        ],
+        "precision": "high"
+       },
+       "helpUri": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess"
+      },
+      {
+       "id": "B701",
+       "name": "jinja2_autoescape_false",
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-94"
+        ],
+        "precision": "high"
+       },
+       "helpUri": "https://bandit.readthedocs.io/en/1.9.4/plugins/b701_jinja2_autoescape_false.html"
+      }
+     ],
+     "version": "1.9.4",
+     "semanticVersion": "1.9.4"
+    }
+   },
+   "properties": {
+    "metrics": {
+     "_totals": {
+      "loc": 61,
+      "nosec": 0,
+      "skipped_tests": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.LOW": 4,
+      "CONFIDENCE.LOW": 1,
+      "SEVERITY.MEDIUM": 4,
+      "CONFIDENCE.MEDIUM": 1,
+      "SEVERITY.HIGH": 4,
+      "CONFIDENCE.HIGH": 10
+     },
+     "estate/audit-export/audit_export/__init__.py": {
+      "loc": 0,
+      "nosec": 0,
+      "skipped_tests": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.HIGH": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.HIGH": 0
+     },
+     "estate/audit-export/audit_export/export.py": {
+      "loc": 54,
+      "nosec": 0,
+      "skipped_tests": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "SEVERITY.LOW": 3,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.HIGH": 4,
+      "CONFIDENCE.UNDEFINED": 0,
+      "CONFIDENCE.LOW": 1,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.HIGH": 9
+     },
+     "estate/audit-export/audit_export/settings.py": {
+      "loc": 7,
+      "nosec": 0,
+      "skipped_tests": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.HIGH": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.HIGH": 1
+     }
+    }
+   },
+   "results": [
+    {
+     "message": {
+      "text": "Consider possible security implications associated with pickle module."
+     },
+     "level": "note",
+     "locations": [
+      {
+       "physicalLocation": {
+        "region": {
+         "snippet": {
+          "text": "import pickle\n"
+         },
+         "endColumn": 14,
+         "endLine": 6,
+         "startColumn": 1,
+         "startLine": 6
+        },
+        "artifactLocation": {
+         "uri": "estate/audit-export/audit_export/export.py"
+        },
+        "contextRegion": {
+         "snippet": {
+          "text": "import os\nimport pickle\nimport subprocess\n"
+         },
+         "endLine": 7,
+         "startLine": 5
+        }
+       }
+      }
+     ],
+     "properties": {
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+     },
+     "ruleId": "B403",
+     "ruleIndex": 0
+    },
+    {
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module."
+     },
+     "level": "note",
+     "locations": [
+      {
+       "physicalLocation": {
+        "region": {
+         "snippet": {
+          "text": "import subprocess\n"
+         },
+         "endColumn": 18,
+         "endLine": 7,
+         "startColumn": 1,
+         "startLine": 7
+        },
+        "artifactLocation": {
+         "uri": "estate/audit-export/audit_export/export.py"
+        },
+        "contextRegion": {
+         "snippet": {
+          "text": "import pickle\nimport subprocess\nimport tempfile\n"
+         },
+         "endLine": 8,
+         "startLine": 6
+        }
+       }
+      }
+     ],
+     "properties": {
+      "issue_confidence": "HIGH",
+      "issue_severity": "LOW"
+     },
+     "ruleId": "B404",
+     "ruleIndex": 1
+    },
+    {
+     "message": {
+      "text": "Using jinja2 templates with autoescape=False is dangerous and can lead to XSS. Use autoescape=True or use the select_autoescape function to mitigate XSS vulnerabilities."
+     },
+     "level": "error",
+     "locations": [
+      {
+       "physicalLocation": {
+        "region": {
+         "snippet": {
+          "text": "SUMMARY = Environment(autoescape=False).from_string(\n"
+         },
+         "endColumn": 40,
+         "endLine": 16,
+         "startColumn": 11,
+         "startLine": 16
+        },
+        "artifactLocation": {
+         "uri": "estate/audit-export/audit_export/export.py"
+        },
+        "contextRegion": {
+         "snippet": {
+          "text": "\nSUMMARY = Environment(autoescape=False).from_string(\n    \"<html><body><h1>Export for {{ partner }}</h1><ul>{% for r in rows %}<li>{{ r.member_name }}</li>{% endfor %}</ul></body></html>\"\n"
+         },
+         "endLine": 17,
+         "startLine": 15
+        }
+       }
+      }
+     ],
+     "properties": {
+      "issue_confidence": "HIGH",
+      "issue_severity": "HIGH"
+     },
+     "ruleId": "B701",
+     "ruleIndex": 2
+    }
+   ]
+  }
+ ],
+ "version": "2.1.0",
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json"
+}

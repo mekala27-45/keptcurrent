@@ -1,0 +1,311 @@
+{
+  "scan_id": "20261210-a",
+  "units": [
+    "audit-export",
+    "claims-intake",
+    "deploy",
+    "edge-jobs",
+    "eligibility-api",
+    "member-portal",
+    "provider-sync",
+    "recon-etl",
+    "remit-batch",
+    "rules-service"
+  ],
+  "scanners": [
+    {
+      "unit": "claims-intake",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: java 7d0e2b65102a",
+      "results": 3
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "spotbugs",
+      "scanner_version": "4.10.5 with findsecbugs 1.14.0",
+      "database_time": "rules in spotbugs 4.10.5, findsecbugs 1.14.0",
+      "results": 22
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 0
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T03:58:06Z",
+      "results": 135
+    },
+    {
+      "unit": "claims-intake",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 203
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: java 7d0e2b65102a",
+      "results": 6
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "spotbugs",
+      "scanner_version": "4.10.5 with findsecbugs 1.14.0",
+      "database_time": "rules in spotbugs 4.10.5, findsecbugs 1.14.0",
+      "results": 21
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 1
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T03:58:35Z",
+      "results": 119
+    },
+    {
+      "unit": "eligibility-api",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 187
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: java 7d0e2b65102a",
+      "results": 5
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "spotbugs",
+      "scanner_version": "4.10.5 with findsecbugs 1.14.0",
+      "database_time": "rules in spotbugs 4.10.5, findsecbugs 1.14.0",
+      "results": 28
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 2
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T03:59:08Z",
+      "results": 11
+    },
+    {
+      "unit": "remit-batch",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 11
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: python de5bc79d074c",
+      "results": 4
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "bandit",
+      "scanner_version": "1.9.4",
+      "database_time": "rules in bandit 1.9.4",
+      "results": 12
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 1
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T03:59:21Z",
+      "results": 71
+    },
+    {
+      "unit": "audit-export",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 58
+    },
+    {
+      "unit": "recon-etl",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: python de5bc79d074c",
+      "results": 0
+    },
+    {
+      "unit": "recon-etl",
+      "scanner": "bandit",
+      "scanner_version": "1.9.4",
+      "database_time": "rules in bandit 1.9.4",
+      "results": 5
+    },
+    {
+      "unit": "recon-etl",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 0
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: python de5bc79d074c",
+      "results": 0
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "bandit",
+      "scanner_version": "1.9.4",
+      "database_time": "rules in bandit 1.9.4",
+      "results": 2
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 0
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T03:59:42Z",
+      "results": 20
+    },
+    {
+      "unit": "edge-jobs",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 11
+    },
+    {
+      "unit": "provider-sync",
+      "scanner": "psscriptanalyzer",
+      "scanner_version": "1.25.0",
+      "database_time": "rules in PSScriptAnalyzer 1.25.0",
+      "results": 24
+    },
+    {
+      "unit": "provider-sync",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 0
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: javascript 745b13761f38",
+      "results": 1
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 0
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:00:10Z",
+      "results": 32
+    },
+    {
+      "unit": "member-portal",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 101
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: csharp 112d3c3fd64f",
+      "results": 0
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 0
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "osv-scanner",
+      "scanner_version": "v2.7.1",
+      "database_time": "osv.dev live database queried at 2026-12-10T04:00:19Z",
+      "results": 2
+    },
+    {
+      "unit": "rules-service",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 2
+    },
+    {
+      "unit": "deploy",
+      "scanner": "semgrep",
+      "scanner_version": "1.189.0",
+      "database_time": "rule packs read 2026-12-10: dockerfile e0a371f2d781, kubernetes df2a9fd500c7",
+      "results": 8
+    },
+    {
+      "unit": "deploy",
+      "scanner": "gitleaks",
+      "scanner_version": "v8.30.1",
+      "database_time": "rules in gitleaks v8.30.1",
+      "results": 0
+    },
+    {
+      "unit": "deploy",
+      "scanner": "grype",
+      "scanner_version": "v0.122.1",
+      "database_time": "grype database built 2026-12-09T06:24:53Z",
+      "results": 1815
+    }
+  ],
+  "observations": 2923,
+  "lifecycle": {
+    "new": 441,
+    "open": 0,
+    "reopened": 0,
+    "fixed": 0
+  }
+}

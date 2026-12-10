@@ -1,0 +1,49 @@
+name: scan
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["estate/**", "scan/**", "inventory/**"]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            11
+            17
+            21
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.24"
+          cache-dependency-path: scan/tools/go/*/go.sum
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: install pinned scanners
+        run: scan/tools/install.sh
+      - name: scan every unit
+        run: uv run python -m scan.runner --scan-id ci-${{ github.run_id }}
+      - name: ingest and score
+        run: |
+          uv run python -m scan.ingest ci-${{ github.run_id }} --snapshot scan/work/snapshot
+          uv run python -m scan.scorecard ci-${{ github.run_id }} --out scan/work/scorecard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: scan-${{ github.run_id }}
+          path: |
+            scan/work/ci-${{ github.run_id }}/
+            scan/work/scorecard/
+            evidence/scans/ci-${{ github.run_id }}.json

@@ -11,10 +11,10 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 1 | Continuous integration on the Windows runner | not done |  |  |
 | 2 | Ten estate units that build and pass their tests | local only | 2026-12-10 | `evidence/estate` |
 | 2 | Planted inventory, the truth scans are scored against | local only | 2026-12-10 | `evidence/advisories/osv-2026-12-10.json` |
-| 3 | Scanners pinned to versions and verified by checksum | not done |  |  |
+| 3 | Scanners pinned to versions and verified by checksum | local only | 2026-12-10 | `docs/pins.md` |
 | 3 | A scan that did not run fails the job | not done |  |  |
-| 3 | One findings store from SARIF, with stable fingerprints | not done |  |  |
-| 3 | Scanner scorecard against the inventory, as sets | not done |  |  |
+| 3 | One findings store from SARIF, with stable fingerprints | local only | 2026-12-10 | `evidence/scans/20261210-b.json` |
+| 3 | Scanner scorecard against the inventory, as sets | local only | 2026-12-10 | `evidence/scorecard/20261210-b.json` |
 | 4 | Policy, statuses per unit and grace periods | not done |  |  |
 | 4 | Written mitigations with approver and expiry | not done |  |  |
 | 4 | Known exploited list and exploit prediction scores | not done |  |  |

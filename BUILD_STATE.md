@@ -6,11 +6,11 @@ Updated at the end of every step.
 
 ## Where the build is
 
-Phase 1, steps 1 and 2 done: scaffold, gates, CI on Linux and Windows, state files; the estate of ten units with the planted inventory.
+Phase 1, steps 1 to 3 done: scaffold and gates; the estate with its planted inventory; pinned scanners, SARIF parsers, the findings store and the scorecard.
 
 ## Next
 
-Step 3: pinned scanners, SARIF parsers, the findings store, the scorecard, and the test that a failed scan fails.
+Step 4: policy, statuses per unit with grace periods, written mitigations, and the known exploited list and exploit prediction scores.
 
 ## Skills and plugins
 
