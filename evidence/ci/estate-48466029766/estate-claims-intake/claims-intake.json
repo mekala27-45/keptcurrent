@@ -1,0 +1,11 @@
+{
+  "unit": "claims-intake",
+  "suite": "unit",
+  "runtime": "openjdk version \"1.8.0_514\"",
+  "command": "mvn -B -q test",
+  "tests": 8,
+  "failures": 0,
+  "exit_code": 0,
+  "finished": "2026-12-10T03:40:09Z",
+  "host": "Linux 7.0.0-1020-azure"
+}

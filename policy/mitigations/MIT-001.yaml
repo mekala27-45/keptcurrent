@@ -1,0 +1,17 @@
+id: MIT-001
+match:
+  unit: claims-intake
+  package: com.h2database:h2
+  version: "1.4.200"
+  advisories: [CVE-2021-23463, CVE-2021-42392, CVE-2022-23221, CVE-2022-45868, GHSA-22wj-vf5f-wrvj, GHSA-45hx-wfhj-473x, GHSA-7rpj-hg47-cx62, GHSA-h376-j262-vhq6]
+action: by environment
+technique: The H2 database is a test dependency only. It runs inside the unit tests on the build machine and is never packaged with the service.
+specifics: estate/claims-intake/pom.xml declares h2 with scope test. The resolved tree shows com.h2database:h2:1.4.200:test, and the packaged jar holds 32 libraries with no h2 among them. In service the unit talks to SQL Server through mssql-jdbc. The H2 console and its JNDI and SQL paths named by these advisories are never reachable outside a test run.
+remaining_risk: A malicious test input on a build machine could reach H2 during a test run. Test inputs here are generated and committed, and builds run on short lived runners. If someone moves h2 to compile or runtime scope, every advisory applies again.
+verification: Run mvn dependency:tree -Dincludes=com.h2database in estate/claims-intake and confirm the scope is test; run mvn package -DskipTests and confirm no h2 jar under BOOT-INF/lib. Both outputs are in the evidence file. A rescan that shows h2 in a runtime scope voids this mitigation.
+approver: Ajay Mekala (lab owner, role play)
+approved: 2026-12-10
+expires: 2027-03-10
+evidence:
+  - evidence/mitigations/MIT-001-h2-test-scope.txt
+  - evidence/sbom/claims-intake.cdx.json

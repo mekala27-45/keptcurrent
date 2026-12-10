@@ -36,7 +36,7 @@ def test_every_unit_is_a_real_unit_folder() -> None:
 
 def test_every_code_anchor_appears_exactly_once_in_its_file() -> None:
     for item in ITEMS:
-        if item["type"] != "code":
+        if item["type"] != "code" or item.get("state") == "fixed":
             continue
         text = (ROOT / item["file"]).read_text(encoding="utf-8")
         assert text.count(item["anchor"]) == 1, item["id"]

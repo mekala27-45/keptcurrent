@@ -1,0 +1,11 @@
+{
+  "unit": "provider-sync",
+  "suite": "practice",
+  "runtime": "PowerShell 7.6.10",
+  "command": "Invoke-Pester tests/practice",
+  "tests": 6,
+  "failures": 6,
+  "exit_code": 6,
+  "finished": "2026-12-10T03:39:56Z",
+  "host": "Linux 7.0.0-1020-azure"
+}

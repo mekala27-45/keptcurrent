@@ -53,9 +53,13 @@ class Score:
         return self.planted - self.found
 
 
-def anchor_lines(item: dict[str, Any]) -> tuple[int, int]:
-    text = (ROOT / item["file"]).read_text(encoding="utf-8")
-    start = text.index(item["anchor"])
+def anchor_lines(item: dict[str, Any]) -> tuple[int, int] | None:
+    """Current lines of the planted code, or None once a fix has removed it."""
+    path = ROOT / item["file"]
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    start = text.find(item["anchor"])
+    if start < 0:
+        return None
     first = text.count("\n", 0, start) + 1
     return first, first + item["anchor"].count("\n")
 
@@ -94,7 +98,10 @@ def matches(item: dict[str, Any], f: Finding) -> bool:
         return False
     if f.weakness_class != item["class"] and f.weakness_class not in EQUIVALENT.get(item["class"], set()):
         return False
-    lo, hi = anchor_lines(item)
+    span = anchor_lines(item)
+    if span is None:
+        return False
+    lo, hi = span
     return lo - SLACK <= f.line <= hi + SLACK
 
 

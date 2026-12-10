@@ -1,0 +1,9 @@
+# MIT-001 verification, 2026-12-10T04:18:43Z
+# 1. Where h2 sits in the resolved tree (mvn dependency:tree -Dincludes=com.h2database)
+lab.keptcurrent:claims-intake:jar:1.4.0
+\- com.h2database:h2:jar:1.4.200:test
+# 2. The packaged service: mvn -B -q package -DskipTests, then the libraries inside the jar
+jar: target/claims-intake-1.4.0.jar
+libraries packaged: 32
+h2 entries in the jar: 0
+  BOOT-INF/lib/mssql-jdbc-9.2.1.jre8.jar

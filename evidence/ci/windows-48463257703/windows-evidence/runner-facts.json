@@ -1,0 +1,7 @@
+{
+  "os": "Microsoft Windows Server 2025 Datacenter",
+  "powershell": "7.6.10",
+  "pester": "5.9.0",
+  "psscriptanalyzer": "Major  Minor  Build  Revision\r\n-----  -----  -----  --------\r\n1      25     0      -1",
+  "openssh_server": true
+}

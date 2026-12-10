@@ -206,7 +206,9 @@ def test_scorecard_reports_found_missed_and_extra_as_sets() -> None:
             "anchor": 'MessageDigest.getInstance("MD5")',
         },
     ]
-    lo, _ = scorecard.anchor_lines(items[0])
+    span = scorecard.anchor_lines(items[0])
+    assert span is not None
+    lo, _ = span
     found = [
         Finding(
             "claims-intake", items[0]["file"], lo, "r", "sql-injection", "CWE-89", "high", "semgrep", "1", "t", "m"

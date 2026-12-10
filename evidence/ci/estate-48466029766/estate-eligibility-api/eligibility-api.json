@@ -1,0 +1,11 @@
+{
+  "unit": "eligibility-api",
+  "suite": "unit",
+  "runtime": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "command": "mvn -B -q test",
+  "tests": 10,
+  "failures": 0,
+  "exit_code": 0,
+  "finished": "2026-12-10T03:39:58Z",
+  "host": "Linux 7.0.0-1020-azure"
+}

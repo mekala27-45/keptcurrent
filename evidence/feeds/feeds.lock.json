@@ -1,0 +1,28 @@
+{
+ "entries": [
+  {
+   "name": "epss.json.gz",
+   "url": "https://api.first.org/data/v1/epss?cve=<list>",
+   "sha256": "964b6a9dd3b9b60a0a3eeae29903330a097cf10bea8830677139b8940f5f7a17",
+   "size": 102590,
+   "fetched_at": "2026-12-10T04:27:46Z",
+   "rows": 1016
+  },
+  {
+   "name": "kev.json.gz",
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "sha256": "7228122a57127d8b3c34851c9b7848351383c3b72fe76664c0be64951e95e55b",
+   "size": 1928384,
+   "fetched_at": "2026-12-10T04:27:44Z",
+   "rows": 1821
+  },
+  {
+   "name": "osv-records.json.gz",
+   "url": "https://api.osv.dev/v1/vulns/<id>",
+   "sha256": "011f5c5e5f169e1af4150f6a1da44b884f5944289a40726c429c10e2180ee5b3",
+   "size": 8482684,
+   "fetched_at": "2026-12-10T04:27:44Z",
+   "rows": 1270
+  }
+ ]
+}

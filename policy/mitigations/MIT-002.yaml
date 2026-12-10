@@ -1,0 +1,15 @@
+id: MIT-002
+match:
+  unit: audit-export
+  package: ecdsa
+  advisories: [GHSA-wj6h-64fc-37mp, CVE-2024-23342, PYSEC-2026-1325]
+action: accept the risk
+technique: No fixed version exists. The Minerva timing side channel needs an attacker who can time many signing operations made with one long lived private key.
+specifics: audit-export signs each export file once with a P-256 key that sign() generates for that run when no key is passed. The job signs a handful of files a night on the batch host, so no one key signs many messages, and no outside party can trigger or time a signature. The other ecdsa advisory, GHSA-9f5j-8jwj-x28g, has a fix in 0.19.2 and is handled by upgrading, not by this mitigation.
+remaining_risk: Someone with code running on the batch host while the job runs could observe timing. A future change that keeps one signing key across runs, or signs on request, would make the attack practical. Review when python-ecdsa or a replacement library ships a constant time P-256.
+verification: The OSV records in the evidence file show no fixed version for GHSA-wj6h-64fc-37mp and a fixed version 0.19.2 for GHSA-9f5j-8jwj-x28g. export.py shows the key is generated per call. This mitigation covers the finding only while every advisory on it is in the list above.
+approver: Ajay Mekala (lab owner, role play)
+approved: 2026-12-10
+expires: 2027-03-10
+evidence:
+  - evidence/mitigations/MIT-002-ecdsa-no-fix.txt

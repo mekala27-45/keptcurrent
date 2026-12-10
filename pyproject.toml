@@ -24,7 +24,7 @@ package = false
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["estate", "dashboard", "node_modules"]
+extend-exclude = ["estate", "dashboard", "node_modules", ".claude", "scan/tools", "scan/work"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
@@ -33,7 +33,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-packages = ["core", "scripts", "scan"]
+packages = ["core", "scripts", "scan", "policy"]
 mypy_path = "."
 explicit_package_bases = true
 exclude = ["estate/", "dashboard/", "scan/tools/", "scan/work/"]

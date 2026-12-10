@@ -1,0 +1,9 @@
+# MIT-002 verification, read 2026-12-10T04:19:03Z
+# OSV records for the ecdsa advisories (api.osv.dev/v1/vulns/<id>): fixed versions
+GHSA-wj6h-64fc-37mp aliases CVE-2024-23342,PYSEC-2026-1325 modified 2026-09-10T03:50:09.447249599Z fixed none
+GHSA-9f5j-8jwj-x28g aliases CVE-2026-33936,PYSEC-2026-2467 modified 2026-09-10T03:51:00.142533331Z fixed ['0.19.2']
+# Where audit-export signs: estate/audit-export/audit_export/export.py
+11:from ecdsa import NIST256p, SigningKey
+41:def sign(path, key=None):
+42:    key = key or SigningKey.generate(curve=NIST256p)
+44:        return key, key.sign(handle.read())

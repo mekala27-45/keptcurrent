@@ -6,18 +6,18 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 
 | Step | Capability | Done | Date | Evidence |
 | ---: | --- | --- | --- | --- |
-| 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | local only | 2026-12-10 | `evidence/gates/local-step1.txt` |
-| 1 | Continuous integration on the Linux runner | not done |  |  |
-| 1 | Continuous integration on the Windows runner | not done |  |  |
-| 2 | Ten estate units that build and pass their tests | local only | 2026-12-10 | `evidence/estate` |
+| 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | done | 2026-12-10 | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Continuous integration on the Linux runner | done | 2026-12-10 | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Continuous integration on the Windows runner | done | 2026-12-10 | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
+| 2 | Ten estate units that build and pass their tests | done | 2026-12-10 | `evidence/ci/estate-48466029766/run.json` |
 | 2 | Planted inventory, the truth scans are scored against | local only | 2026-12-10 | `evidence/advisories/osv-2026-12-10.json` |
 | 3 | Scanners pinned to versions and verified by checksum | local only | 2026-12-10 | `docs/pins.md` |
 | 3 | A scan that did not run fails the job | not done |  |  |
 | 3 | One findings store from SARIF, with stable fingerprints | local only | 2026-12-10 | `evidence/scans/20261210-b.json` |
 | 3 | Scanner scorecard against the inventory, as sets | local only | 2026-12-10 | `evidence/scorecard/20261210-b.json` |
-| 4 | Policy, statuses per unit and grace periods | not done |  |  |
-| 4 | Written mitigations with approver and expiry | not done |  |  |
-| 4 | Known exploited list and exploit prediction scores | not done |  |  |
+| 4 | Policy, statuses per unit and grace periods | local only | 2026-12-10 | `evidence/policy/status-2026-12-10.json` |
+| 4 | Written mitigations with approver and expiry | local only | 2026-12-10 | `evidence/policy/status-2026-12-10.json` |
+| 4 | Known exploited list and exploit prediction scores | local only | 2026-12-10 | `evidence/feeds/feeds.lock.json` |
 | 5 | Twelve worked fixes with tests, rescans and change records | not done |  |  |
 | 6 | Scheduled task monitor catching planted failures | not done |  |  |
 | 7 | SQL Server tuning measured before and after | not done |  |  |
@@ -31,3 +31,7 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 15 | Runbooks, contacts and the term map | not done |  |  |
 | 16 | Dashboard from the manifest | not done |  |  |
 | 18 | Demo video | not done |  |  |
+
+Notes:
+
+- Ten estate units that build and pass their tests: Every unit built and passed at its stated runtime on the Linux runner, and every practice check failed on main. Local runs are in evidence/estate.

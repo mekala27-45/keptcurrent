@@ -6,11 +6,11 @@ Updated at the end of every step.
 
 ## Where the build is
 
-Phase 1, steps 1 to 3 done: scaffold and gates; the estate with its planted inventory; pinned scanners, SARIF parsers, the findings store and the scorecard.
+Phase 1, steps 1 to 4 done: scaffold and gates; the estate with its planted inventory; pinned scanners, parsers, the findings store and the scorecard; policy, statuses, mitigations and priority feeds.
 
 ## Next
 
-Step 4: policy, statuses per unit with grace periods, written mitigations, and the known exploited list and exploit prediction scores.
+Step 5: twelve worked fixes, each on its own branch with a pull request, a test that fails before and passes after, a rescan, and a change record. The pull requests wait for Ajay to review and merge.
 
 ## Skills and plugins
 

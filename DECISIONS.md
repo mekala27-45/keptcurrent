@@ -29,3 +29,8 @@ Dated decisions and reversals. Newest last.
 - Findings from different scanners merge when they name the same file, the same weakness class and lines within three of each other; dependency findings merge on package and version. The scorecard accepts a small set of neighbouring classes (for example Bandit files a weak hash under CWE-327), listed in `scan/scorecard.py`.
 - The identifier scan skips the email check inside `evidence/sbom/`: those files carry the public mailing list addresses that projects publish in their package metadata. Every other identifier check still runs there.
 - Raw SARIF of each recorded scan is kept as a compressed archive under `evidence/scans/`.
+- Priority adds three facts to severity: whether any CVE of the finding is on the CISA known exploited list, the highest FIRST exploit prediction score among its CVEs, and whether OSV lists a fixed version. CVEs come from the advisory ids the scanners report and the aliases in each OSV record. The raw answers are kept gzip compressed and locked by digest in `evidence/feeds/feeds.lock.json`; a changed file stops the evaluation.
+- A finding on the known exploited list is held to the shorter of its severity grace and three days, and counts against the unit even at medium severity.
+- MIT-002 covers only the Minerva advisory on ecdsa. Until the ecdsa upgrade (worked fix D06) removes the other advisory, the finding stays open, by design of the covers rule.
+- The identifier scan skips its NPI and phone checks in `evidence/ci/`, where GitHub writes runner names that end in ten digit counters.
+- The README lists only the CVEs that are on the known exploited list for each finding, with a count of the rest, because a full CVE list of an old Tomcat is unreadable.

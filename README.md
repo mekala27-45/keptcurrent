@@ -18,22 +18,22 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 0 capabilities ran, 6 ran here only, 19 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 4 capabilities ran, 7 ran here only, 14 are not built yet, out of 25.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
-| 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | local only | session linux machine | `evidence/gates/local-step1.txt` |
-| 1 | Continuous integration on the Linux runner | not built |  |  |
-| 1 | Continuous integration on the Windows runner | not built |  |  |
-| 2 | Ten estate units that build and pass their tests | local only | session linux machine | `evidence/estate` |
+| 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Continuous integration on the Linux runner | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Continuous integration on the Windows runner | ran | github actions | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
+| 2 | Ten estate units that build and pass their tests | ran | github actions | `evidence/ci/estate-48466029766/run.json` |
 | 2 | Planted inventory, the truth scans are scored against | local only | session linux machine | `evidence/advisories/osv-2026-12-10.json` |
 | 3 | Scanners pinned to versions and verified by checksum | local only | session linux machine | `docs/pins.md` |
 | 3 | A scan that did not run fails the job | not built |  |  |
 | 3 | One findings store from SARIF, with stable fingerprints | local only | session linux machine | `evidence/scans/20261210-b.json` |
 | 3 | Scanner scorecard against the inventory, as sets | local only | session linux machine | `evidence/scorecard/20261210-b.json` |
-| 4 | Policy, statuses per unit and grace periods | not built |  |  |
-| 4 | Written mitigations with approver and expiry | not built |  |  |
-| 4 | Known exploited list and exploit prediction scores | not built |  |  |
+| 4 | Policy, statuses per unit and grace periods | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
+| 4 | Written mitigations with approver and expiry | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
+| 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
 | 5 | Twelve worked fixes with tests, rescans and change records | not built |  |  |
 | 6 | Scheduled task monitor catching planted failures | not built |  |  |
 | 7 | SQL Server tuning measured before and after | not built |  |  |
@@ -91,6 +91,54 @@ Scored against `inventory/planted.yaml` as sets of item ids. 73 of 93 planted it
 
 A second scan of the same code kept every finding: 441 new in the first scan, 441 open and 0 new in the second.
 
+## Policy and status
+
+The lab policy is `policy/policy.yaml`, an example written for practice: very high and high findings may not stay open past their grace period, a finding on the known exploited list gets the shortest grace, and a unit must be scanned at least weekly. Status is pass, conditional while every such finding is inside its grace period, or did not pass. The second status column shows the same findings a month on, with no fix and no rescan.
+
+| Unit | Status on 2026-12-10 | Status on 2027-01-10 if nothing changes | Open | Very high | High | Medium | Mitigated |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| audit-export | conditional | did not pass | 22 | 2 | 10 | 7 | 0 |
+| claims-intake | conditional | did not pass | 40 | 7 | 11 | 13 | 1 |
+| deploy | conditional | did not pass | 272 | 47 | 137 | 73 | 0 |
+| edge-jobs | conditional | did not pass | 5 | 1 | 1 | 2 | 0 |
+| eligibility-api | conditional | did not pass | 42 | 4 | 15 | 11 | 0 |
+| member-portal | conditional | did not pass | 7 | 1 | 3 | 3 | 0 |
+| provider-sync | conditional | did not pass | 16 | 0 | 1 | 3 | 0 |
+| recon-etl | pass | did not pass | 5 | 0 | 0 | 2 | 0 |
+| remit-batch | conditional | did not pass | 29 | 2 | 1 | 13 | 1 |
+| rules-service | conditional | did not pass | 1 | 0 | 1 | 0 | 0 |
+
+10 dependency findings carry an advisory on the CISA known exploited list:
+
+| Unit | Package | Version | On the known exploited list | Other CVEs | Highest exploit prediction score |
+| --- | --- | --- | --- | ---: | ---: |
+| claims-intake | org.apache.logging.log4j:log4j-core | 2.14.1 | CVE-2021-44228, CVE-2021-45046 | 6 | 1.00 |
+| claims-intake | org.apache.tomcat.embed:tomcat-embed-core | 9.0.54 | CVE-2023-44487, CVE-2025-24813 | 71 | 1.00 |
+| claims-intake | org.springframework.boot:spring-boot-starter-web | 2.5.6 | CVE-2022-22965 | 0 | 1.00 |
+| claims-intake | org.springframework:spring-beans | 5.3.12 | CVE-2022-22965 | 1 | 1.00 |
+| claims-intake | org.springframework:spring-webmvc | 5.3.12 | CVE-2022-22965 | 17 | 1.00 |
+| deploy | libbrotli1 | 1.0.7-6ubuntu0.1 | CVE-2026-111497 | 0 | 1.00 |
+| deploy | node | 14.21.3 | CVE-2023-44487, CVE-2026-111497 | 57 | 1.00 |
+| edge-jobs | pyspark | 3.1.1 | CVE-2022-33891 | 6 | 0.93 |
+| eligibility-api | org.apache.tomcat.embed:tomcat-embed-core | 9.0.63 | CVE-2023-44487, CVE-2025-24813 | 71 | 1.00 |
+| remit-batch | org.apache.logging.log4j:log4j-core | 2.14.1 | CVE-2021-44228, CVE-2021-45046 | 6 | 1.00 |
+
+Mitigations are files under `policy/mitigations/`, each with technique, specifics, remaining risk, verification, an approver and an expiry. A mitigation for a package covers only the advisories it lists.
+
+| Mitigation | Unit | Covers | Action | Expires | Findings covered today |
+| --- | --- | --- | --- | --- | ---: |
+| MIT-001 | claims-intake | com.h2database:h2 | by environment | 2027-03-10 | 1 |
+| MIT-002 | audit-export | ecdsa | accept the risk | 2027-03-10 | 0 |
+| MIT-003 | remit-batch | RemitBatchTest.java | false positive | 2027-03-10 | 1 |
+
+The feeds behind the priority, locked by digest:
+
+| Feed file | Source | Rows | Fetched | SHA-256 |
+| --- | --- | ---: | --- | --- |
+| epss.json.gz | https://api.first.org/data/v1/epss?cve=<list> | 1,016 | 2026-12-10T04:27:46Z | 964b6a9dd3b9b60a |
+| kev.json.gz | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json | 1,821 | 2026-12-10T04:27:44Z | 7228122a57127d8b |
+| osv-records.json.gz | https://api.osv.dev/v1/vulns/<id> | 1,270 | 2026-12-10T04:27:44Z | 011f5c5e5f169e1a |
+
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
@@ -108,12 +156,7 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 ## What is not built
 
-- Continuous integration on the Linux runner
-- Continuous integration on the Windows runner
 - A scan that did not run fails the job
-- Policy, statuses per unit and grace periods
-- Written mitigations with approver and expiry
-- Known exploited list and exploit prediction scores
 - Twelve worked fixes with tests, rescans and change records
 - Scheduled task monitor catching planted failures
 - SQL Server tuning measured before and after

@@ -4,26 +4,37 @@
 capabilities:
   gates:
     capability: Commit gates (dashes, statement, company, identifiers, pins, claims)
-    status: local only
-    step: 1
+    status: ran
     date: "2026-12-10"
-    where: session linux machine
-    evidence: evidence/gates/local-step1.txt
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48466030201
+    evidence: evidence/ci/ci-48466030201/run.json
+    step: 1
   ci_linux:
     capability: Continuous integration on the Linux runner
-    status: not built
+    status: ran
+    date: "2026-12-10"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48466030201
+    evidence: evidence/ci/ci-48466030201/run.json
     step: 1
   ci_windows:
     capability: Continuous integration on the Windows runner
-    status: not built
+    status: ran
+    date: "2026-12-10"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48463257703
+    evidence: evidence/ci/windows-48463257703/windows-evidence/runner-facts.json
     step: 1
   estate:
     capability: Ten estate units that build and pass their tests
-    status: local only
-    step: 2
+    status: ran
     date: "2026-12-10"
-    where: session linux machine
-    evidence: evidence/estate
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48466029766
+    evidence: evidence/ci/estate-48466029766/run.json
+    note: Every unit built and passed at its stated runtime on the Linux runner, and every practice check failed on main. Local runs are in evidence/estate.
+    step: 2
   inventory:
     capability: Planted inventory, the truth scans are scored against
     status: local only
@@ -58,16 +69,25 @@ capabilities:
     evidence: evidence/scorecard/20261210-b.json
   policy_status:
     capability: Policy, statuses per unit and grace periods
-    status: not built
+    status: local only
     step: 4
+    date: "2026-12-10"
+    where: session linux machine
+    evidence: evidence/policy/status-2026-12-10.json
   mitigations:
     capability: Written mitigations with approver and expiry
-    status: not built
+    status: local only
     step: 4
+    date: "2026-12-10"
+    where: session linux machine
+    evidence: evidence/policy/status-2026-12-10.json
   priority_feeds:
     capability: Known exploited list and exploit prediction scores
-    status: not built
+    status: local only
     step: 4
+    date: "2026-12-10"
+    where: session linux machine
+    evidence: evidence/feeds/feeds.lock.json
   worked_fixes:
     capability: Twelve worked fixes with tests, rescans and change records
     status: not built

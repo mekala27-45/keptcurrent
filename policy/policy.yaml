@@ -1,0 +1,15 @@
+# The policy of this lab. It is an example, written for practice; it is not any company's policy.
+label: example policy for a practice lab
+# Severities that may not stay open past their grace period.
+not_allowed: [very high, high]
+# Days a finding may stay open from the day it was first seen, by severity.
+grace_days:
+  very high: 7
+  high: 30
+  medium: 90
+  low: 180
+  very low: 365
+# An advisory on the known exploited list gets this many days, whatever its severity.
+known_exploited_grace_days: 3
+# A unit whose last scan is older than this does not pass.
+scan_every_days: 7

@@ -171,6 +171,9 @@ IDENTIFIER_EXEMPT = {"docs/SPEC.md"}
 # SBOMs carry the public mailing list addresses that open source projects publish in their
 # package metadata. They identify projects, not people, so only the email check skips them.
 EMAIL_EXEMPT_PREFIXES = ("evidence/sbom/",)
+# Run metadata that GitHub writes (runner names end in a ten digit counter) is full of
+# counters, so the NPI and phone checks skip it; the other checks still run.
+COUNTER_EXEMPT_PREFIXES = ("evidence/ci/",)
 
 
 def luhn_valid(digits: str) -> bool:
@@ -190,7 +193,7 @@ def npi_valid(digits: str) -> bool:
     return len(digits) == 10 and luhn_valid("80840" + digits)
 
 
-def find_identifiers(text: str, *, emails: bool = True) -> list[tuple[int, str]]:
+def find_identifiers(text: str, *, emails: bool = True, counters: bool = True) -> list[tuple[int, str]]:
     hits: list[tuple[int, str]] = []
     for number, line in enumerate(text.splitlines(), start=1):
         if SSN.search(line):
@@ -199,12 +202,12 @@ def find_identifiers(text: str, *, emails: bool = True) -> list[tuple[int, str]]
             digits = re.sub(r"[ -]", "", m.group(0))
             if 13 <= len(digits) <= 19 and len(set(digits)) > 1 and luhn_valid(digits):
                 hits.append((number, "card number that passes the Luhn check"))
-        for m in NPI.finditer(line):
+        for m in NPI.finditer(line) if counters else []:
             if npi_valid(m.group(0)):
                 hits.append((number, "ten digit number that passes the NPI check"))
         if MBI.search(line):
             hits.append((number, "Medicare beneficiary identifier pattern"))
-        if PHONE.search(line):
+        if counters and PHONE.search(line):
             hits.append((number, "phone number pattern"))
         for m in EMAIL.finditer(line) if emails else []:
             address = m.group(0).lower()
@@ -229,7 +232,9 @@ def check_identifiers(root: Path, files: list[Path] | None = None) -> int:
         if text is None:
             continue
         emails = not rel.startswith(EMAIL_EXEMPT_PREFIXES)
-        problems += [str(Hit(rel, n, what)) for n, what in find_identifiers(text, emails=emails)]
+        counters = not rel.startswith(COUNTER_EXEMPT_PREFIXES)
+        found = find_identifiers(text, emails=emails, counters=counters)
+        problems += [str(Hit(rel, n, what)) for n, what in found]
     if problems:
         raise GateError("identifier scan failed:\n" + "\n".join(problems[:50]))
     return len(targets)

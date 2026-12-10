@@ -1,0 +1,10 @@
+# MIT-003 verification, 2026-12-10T04:19:04Z
+# The value gitleaks reported, and every place it appears in remit-batch
+  estate/remit-batch/src/test/java/lab/keptcurrent/remit/practice/RemitPracticeTest.java:119:        byte[] key = "0123456789abcdef".getBytes(StandardCharsets.UTF_8);
+  estate/remit-batch/src/test/java/lab/keptcurrent/remit/RemitBatchTest.java:87:        byte[] key = "0123456789abcdef".getBytes(StandardCharsets.UTF_8);
+# The production code takes the key as a parameter and holds no key
+7:import javax.crypto.spec.SecretKeySpec;
+14:    public byte[] seal(byte[] archive, byte[] key) throws Exception {
+16:        cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, "AES"));
+20:    public byte[] open(byte[] sealed, byte[] key) throws Exception {
+22:        cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"));

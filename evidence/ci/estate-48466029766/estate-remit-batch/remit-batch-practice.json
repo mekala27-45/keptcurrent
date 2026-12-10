@@ -1,0 +1,11 @@
+{
+  "unit": "remit-batch",
+  "suite": "practice",
+  "runtime": "openjdk version \"11.0.33.1\" 2026-11-17",
+  "command": "./gradlew test -q --no-daemon -Ppractice",
+  "tests": 10,
+  "failures": 10,
+  "exit_code": 1,
+  "finished": "2026-12-10T03:40:07Z",
+  "host": "Linux 7.0.0-1020-azure"
+}

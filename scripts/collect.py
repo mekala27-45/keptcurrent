@@ -141,7 +141,94 @@ def scan(part: Part) -> None:
     )
 
 
-AREAS = {"estate": estate, "scan": scan}
+def policy(part: Part) -> None:
+    import duckdb
+
+    today = ROOT / "evidence" / "policy" / "status-2026-12-10.json"
+    later = ROOT / "evidence" / "policy" / "status-2027-01-10.json"
+    now, then = (json.loads(p.read_text(encoding="utf-8")) for p in (today, later))
+    rows = []
+    for unit, s in now["units"].items():
+        sev = s["by_severity"]
+        rows.append(
+            [
+                unit,
+                s["status"],
+                then["units"][unit]["status"],
+                s["open"],
+                sev["very high"],
+                sev["high"],
+                sev["medium"],
+                s["mitigated"],
+            ]
+        )
+    part.table(
+        "policy.units",
+        [
+            "Unit",
+            "Status on 2026-12-10",
+            "Status on 2027-01-10 if nothing changes",
+            "Open",
+            "Very high",
+            "High",
+            "Medium",
+            "Mitigated",
+        ],
+        ["text", "text", "text", "int", "int", "int", "int", "int"],
+        rows,
+        rel(today),
+    )
+    part.value("policy.as_of", now["as_of"], "text", rel(today))
+    kev = now["known_exploited_findings"]
+    part.value("priority.known_exploited", len(kev), "int", rel(today))
+    prio = now["priority"]
+    part.value("priority.dependency_findings", len(prio), "int", rel(today))
+    part.value("priority.fixed_available", sum(1 for v in prio.values() if v["fixed_available"]), "int", rel(today))
+    con = duckdb.connect()
+    snap = str(ROOT / "results" / "findings" / "findings.parquet")
+    kev_rows = []
+    for fid in kev:
+        row = con.execute(
+            "SELECT unit, package, version FROM read_parquet(?) WHERE finding_id = ?", [snap, fid]
+        ).fetchone()
+        if row is None:
+            raise SystemExit(f"finding {fid} is not in the snapshot")
+        unit, pkg, ver = row
+        listed = ", ".join(prio[fid]["kev_cves"])
+        others = len(prio[fid]["cves"]) - len(prio[fid]["kev_cves"])
+        epss = prio[fid]["epss"]
+        kev_rows.append([unit, pkg, ver, listed, others, epss if epss is not None else 0.0])
+    part.table(
+        "priority.kev",
+        ["Unit", "Package", "Version", "On the known exploited list", "Other CVEs", "Highest exploit prediction score"],
+        ["text", "text", "text", "text", "int", "float2"],
+        sorted(kev_rows),
+        rel(today),
+    )
+    mit_rows = []
+    for m in now["mitigations"]:
+        data = yaml.safe_load((ROOT / "policy" / "mitigations" / f"{m['id']}.yaml").read_text(encoding="utf-8"))
+        target = data["match"].get("package") or data["match"].get("file", "").split("/")[-1]
+        mit_rows.append([m["id"], data["match"]["unit"], target, m["action"], m["expires"], len(m["covers"])])
+    part.table(
+        "policy.mitigations",
+        ["Mitigation", "Unit", "Covers", "Action", "Expires", "Findings covered today"],
+        ["text", "text", "text", "text", "text", "int"],
+        mit_rows,
+        rel(today),
+    )
+    lock = ROOT / "evidence" / "feeds" / "feeds.lock.json"
+    entries = json.loads(lock.read_text(encoding="utf-8"))["entries"]
+    part.table(
+        "priority.feeds",
+        ["Feed file", "Source", "Rows", "Fetched", "SHA-256"],
+        ["text", "text", "int", "text", "text"],
+        [[e["name"], e["url"], e["rows"], e["fetched_at"], e["sha256"][:16]] for e in entries],
+        rel(lock),
+    )
+
+
+AREAS = {"estate": estate, "scan": scan, "policy": policy}
 
 
 def main(argv: list[str]) -> int:

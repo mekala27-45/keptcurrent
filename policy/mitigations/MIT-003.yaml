@@ -1,0 +1,15 @@
+id: MIT-003
+match:
+  unit: remit-batch
+  file: estate/remit-batch/src/test/java/lab/keptcurrent/remit/RemitBatchTest.java
+  weakness_class: hardcoded-credential
+action: false positive
+technique: The reported value is a fixed sixteen byte test vector for an encrypt then decrypt round trip, not a credential.
+specifics: gitleaks generic-api-key matched the string 0123456789abcdef at RemitBatchTest.java line 87. It is passed to Archiver.seal and Archiver.open inside the test only. Archiver takes its key as a parameter and holds none; no system accepts this value.
+remaining_risk: None for this value. A real key pasted into a test the same way would look identical to the scanner, which is why each case gets its own mitigation file rather than a rule that silences the pattern.
+verification: The evidence file lists every place the value appears (two test files, no production file) and shows the Archiver methods that take the key as an argument.
+approver: Ajay Mekala (lab owner, role play)
+approved: 2026-12-10
+expires: 2027-03-10
+evidence:
+  - evidence/mitigations/MIT-003-test-vector.txt

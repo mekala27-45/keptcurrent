@@ -1,0 +1,11 @@
+{
+  "unit": "rules-service",
+  "suite": "unit",
+  "runtime": "dotnet 11.0.100",
+  "command": "dotnet test tests/RulesService.Tests --filter Category!=Practice",
+  "tests": 3,
+  "failures": 0,
+  "exit_code": 0,
+  "finished": "2026-12-10T03:40:07Z",
+  "host": "Linux 7.0.0-1018-aws"
+}

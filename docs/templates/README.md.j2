@@ -46,6 +46,26 @@ Scored against `inventory/planted.yaml` as sets of item ids. {{ v('scorecard.fou
 A second scan of the same code kept every finding: {{ v('scan.first.new') }} new in the first scan, {{ v('scan.second.open') }} open and {{ v('scan.second.new') }} new in the second.
 
 {% endif %}
+{% if has('policy.units') %}
+## Policy and status
+
+The lab policy is `policy/policy.yaml`, an example written for practice: very high and high findings may not stay open past their grace period, a finding on the known exploited list gets the shortest grace, and a unit must be scanned at least weekly. Status is pass, conditional while every such finding is inside its grace period, or did not pass. The second status column shows the same findings a month on, with no fix and no rescan.
+
+{{ table('policy.units') }}
+
+{{ v('priority.known_exploited') }} dependency findings carry an advisory on the CISA known exploited list:
+
+{{ table('priority.kev') }}
+
+Mitigations are files under `policy/mitigations/`, each with technique, specifics, remaining risk, verification, an approver and an expiry. A mitigation for a package covers only the advisories it lists.
+
+{{ table('policy.mitigations') }}
+
+The feeds behind the priority, locked by digest:
+
+{{ table('priority.feeds') }}
+
+{% endif %}
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.

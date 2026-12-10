@@ -1,0 +1,11 @@
+{
+  "unit": "edge-jobs",
+  "suite": "practice",
+  "runtime": "Python 3.9.25",
+  "command": "pytest -m practice",
+  "tests": 2,
+  "failures": 2,
+  "exit_code": 1,
+  "finished": "2026-12-10T03:39:51Z",
+  "host": "Linux 7.0.0-1018-aws"
+}
