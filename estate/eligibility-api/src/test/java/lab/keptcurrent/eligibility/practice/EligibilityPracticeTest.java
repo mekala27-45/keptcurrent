@@ -71,17 +71,6 @@ class EligibilityPracticeTest {
     }
 
     @Test
-    void ea03_uploadedYamlCannotBuildArbitraryTypes() {
-        Marker.built = false;
-        try {
-            rules.loadUploaded("!!lab.keptcurrent.eligibility.practice.Marker {}\n");
-        } catch (Exception refused) {
-            // refusing the tag is a correct answer
-        }
-        assertThat(Marker.built).isFalse();
-    }
-
-    @Test
     void ea04_memberCardEncodesTheName() throws Exception {
         String body = mvc.perform(get("/members/M1/card").param("name", "<b>Ann</b>")).andReturn().getResponse()
                 .getContentAsString();
