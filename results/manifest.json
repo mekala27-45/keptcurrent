@@ -47,17 +47,17 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.local_only": {
-      "value": 7,
+      "value": 4,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.not_built": {
-      "value": 14,
+      "value": 13,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.ran": {
-      "value": 4,
+      "value": 8,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },

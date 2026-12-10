@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 4 capabilities ran, 7 ran here only, 14 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 8 capabilities ran, 4 ran here only, 13 are not built yet, out of 25.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -27,10 +27,10 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 1 | Continuous integration on the Windows runner | ran | github actions | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
 | 2 | Ten estate units that build and pass their tests | ran | github actions | `evidence/ci/estate-48466029766/run.json` |
 | 2 | Planted inventory, the truth scans are scored against | local only | session linux machine | `evidence/advisories/osv-2026-12-10.json` |
-| 3 | Scanners pinned to versions and verified by checksum | local only | session linux machine | `docs/pins.md` |
-| 3 | A scan that did not run fails the job | not built |  |  |
-| 3 | One findings store from SARIF, with stable fingerprints | local only | session linux machine | `evidence/scans/20261210-b.json` |
-| 3 | Scanner scorecard against the inventory, as sets | local only | session linux machine | `evidence/scorecard/20261210-b.json` |
+| 3 | Scanners pinned to versions and verified by checksum | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | A scan that did not run fails the job | ran | github actions | `tests/scan/test_scan.py` |
+| 3 | One findings store from SARIF, with stable fingerprints | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | Scanner scorecard against the inventory, as sets | ran | github actions | `evidence/ci/scan-48469363306/scorecard.json` |
 | 4 | Policy, statuses per unit and grace periods | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Written mitigations with approver and expiry | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
@@ -156,7 +156,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 ## What is not built
 
-- A scan that did not run fails the job
 - Twelve worked fixes with tests, rescans and change records
 - Scheduled task monitor catching planted failures
 - SQL Server tuning measured before and after

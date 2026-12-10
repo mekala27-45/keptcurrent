@@ -11,10 +11,10 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 1 | Continuous integration on the Windows runner | done | 2026-12-10 | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
 | 2 | Ten estate units that build and pass their tests | done | 2026-12-10 | `evidence/ci/estate-48466029766/run.json` |
 | 2 | Planted inventory, the truth scans are scored against | local only | 2026-12-10 | `evidence/advisories/osv-2026-12-10.json` |
-| 3 | Scanners pinned to versions and verified by checksum | local only | 2026-12-10 | `docs/pins.md` |
-| 3 | A scan that did not run fails the job | not done |  |  |
-| 3 | One findings store from SARIF, with stable fingerprints | local only | 2026-12-10 | `evidence/scans/20261210-b.json` |
-| 3 | Scanner scorecard against the inventory, as sets | local only | 2026-12-10 | `evidence/scorecard/20261210-b.json` |
+| 3 | Scanners pinned to versions and verified by checksum | done | 2026-12-10 | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | A scan that did not run fails the job | done | 2026-12-10 | `tests/scan/test_scan.py` |
+| 3 | One findings store from SARIF, with stable fingerprints | done | 2026-12-10 | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | Scanner scorecard against the inventory, as sets | done | 2026-12-10 | `evidence/ci/scan-48469363306/scorecard.json` |
 | 4 | Policy, statuses per unit and grace periods | local only | 2026-12-10 | `evidence/policy/status-2026-12-10.json` |
 | 4 | Written mitigations with approver and expiry | local only | 2026-12-10 | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | 2026-12-10 | `evidence/feeds/feeds.lock.json` |
@@ -35,3 +35,7 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 Notes:
 
 - Ten estate units that build and pass their tests: Every unit built and passed at its stated runtime on the Linux runner, and every practice check failed on main. Local runs are in evidence/estate.
+- Scanners pinned to versions and verified by checksum: The runner installed every scanner through scan/tools/install.sh with its checksum checks, then scanned all ten units. Pins are listed in docs/pins.md.
+- A scan that did not run fails the job: Seven tests pin it: missing SARIF, SARIF with no runs, a missing scanner, an unexpected exit code, an empty Grype database, a changed rule pack, and the scan command exiting non zero. They run in the ci workflow on every push.
+- One findings store from SARIF, with stable fingerprints: Two local scans kept every finding id (evidence/scans/20261210-a.json and 20261210-b.json); the runner ingested its own scan into a fresh store.
+- Scanner scorecard against the inventory, as sets: The runner and the session machine found the same 73 of 93 planted items and missed the same 20.
