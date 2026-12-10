@@ -773,6 +773,8 @@ items:
   severity: medium
   kind: worked
   case: direct upgrade
+  state: fixed
+  fixed_by: D05
 - id: DEP-06
   unit: audit-export
   type: dependency
