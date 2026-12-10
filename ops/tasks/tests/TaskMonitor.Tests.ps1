@@ -1,6 +1,10 @@
 # Every planted failure, and a healthy run, classified by the monitor from its facts.
 # Runs on any machine with PowerShell 7 and Pester 5.
 
+BeforeDiscovery {
+    Import-Module (Join-Path $PSScriptRoot '..' 'TaskMonitor' 'TaskMonitor.psm1') -Force
+}
+
 BeforeAll {
     Import-Module (Join-Path $PSScriptRoot '..' 'TaskMonitor' 'TaskMonitor.psm1') -Force
     $script:Definition = @{ Name = 'KC-Test'; ExpectedMinutes = 5; Output = @{ MaxAgeHours = 26; MinRows = 1 } }
