@@ -243,6 +243,8 @@ items:
   severity: medium
   kind: worked
   check: rb01
+  state: fixed
+  fixed_by: F04
 - id: RB-02
   unit: remit-batch
   type: code
