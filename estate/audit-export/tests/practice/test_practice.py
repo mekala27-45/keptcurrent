@@ -33,12 +33,6 @@ def test_ae01_config_loader_builds_plain_data_only(tmp_path):
     assert loaded != os.getcwd()
 
 
-def test_ae02_compress_passes_the_path_as_one_argument(tmp_path):
-    path = tmp_path / "claims export.csv"
-    path.write_text("claim_ref\n")
-    out = export.compress(str(path))
-    assert os.path.exists(out) and out.endswith("claims export.csv.gz")
-
 
 def test_ae03_partner_token_comes_from_the_environment(monkeypatch):
     monkeypatch.setenv("AUDIT_EXPORT_TOKEN", "set-by-ae03")

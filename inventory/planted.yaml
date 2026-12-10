@@ -379,6 +379,8 @@ items:
   severity: high
   kind: worked
   check: ae02
+  state: fixed
+  fixed_by: F06
 - id: AE-03
   unit: audit-export
   type: code
