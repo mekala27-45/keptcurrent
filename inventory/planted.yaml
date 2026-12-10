@@ -125,6 +125,8 @@ items:
   severity: high
   kind: worked
   check: ea01
+  state: fixed
+  fixed_by: F03
 - id: EA-02
   unit: eligibility-api
   type: code
