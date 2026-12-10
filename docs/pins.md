@@ -21,6 +21,7 @@ Verified with `git ls-remote --tags` against the action repository on 2026-12-10
 | actions/upload-pages-artifact | v3.0.1 | 56afc609e74202658d3ffba0e8f6dda462b719fa |
 | actions/deploy-pages | v4.0.5 | d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e |
 | actions/github-script | v7.1.0 | f28e40c7f34bde8b3046d885e986cb6290c5673b |
+| actions/cache | v4.3.0 | 0057852bfaa89a56745cba8c7296529d2fc39830 |
 
 ## Images (digest)
 

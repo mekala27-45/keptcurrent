@@ -1,0 +1,111 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 30,
+      "deletions": 18,
+      "overlap": [
+        "checkpoint",
+        "java"
+      ],
+      "path": "estate/remit-batch/src/main/java/lab/keptcurrent/remit/Checkpoint.java",
+      "reasons": [
+        "intent/path overlap: checkpoint, java"
+      ],
+      "relatedness": 0.286,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 15,
+      "deletions": 0,
+      "overlap": [
+        "java"
+      ],
+      "path": "estate/remit-batch/src/test/java/lab/keptcurrent/remit/RemitBatchTest.java",
+      "reasons": [
+        "intent/path overlap: java"
+      ],
+      "relatedness": 0.143,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 16,
+      "deletions": 0,
+      "overlap": [
+        "java"
+      ],
+      "path": "estate/remit-batch/src/test/java/lab/keptcurrent/remit/SerialMarker.java",
+      "reasons": [
+        "intent/path overlap: java"
+      ],
+      "relatedness": 0.143,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "keep the checkpoint as plain text instead of java serialization",
+  "likely_creep": [
+    {
+      "additions": 51,
+      "deletions": 0,
+      "overlap": [],
+      "path": "evidence/fixes/D04.json",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "evidence"
+    },
+    {
+      "additions": 51,
+      "deletions": 0,
+      "overlap": [],
+      "path": "evidence/fixes/D05.json",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "evidence"
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 165,
+    "deletions": 18,
+    "files_touched": 6,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 3,
+      "evidence": 2,
+      "inventory": 1
+    }
+  }
+}

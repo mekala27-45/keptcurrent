@@ -1,0 +1,3 @@
+# What the checker compares your result with. A hash, never the answer.
+id: SQL05
+ordered: false

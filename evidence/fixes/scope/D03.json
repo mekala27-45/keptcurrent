@@ -1,0 +1,73 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 11,
+      "deletions": 0,
+      "overlap": [
+        "claims",
+        "intake"
+      ],
+      "path": "estate/claims-intake/pom.xml",
+      "reasons": [
+        "intent/path overlap: claims, intake"
+      ],
+      "relatedness": 0.333,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 6,
+      "deletions": 0,
+      "overlap": [
+        "claims",
+        "intake"
+      ],
+      "path": "estate/claims-intake/src/test/java/lab/keptcurrent/claims/ClaimsIntakeTest.java",
+      "reasons": [
+        "intent/path overlap: claims, intake"
+      ],
+      "relatedness": 0.333,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "exclude snakeyaml from the claims-intake starters",
+  "likely_creep": [
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 19,
+    "deletions": 0,
+    "files_touched": 3,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 2,
+      "inventory": 1
+    }
+  }
+}

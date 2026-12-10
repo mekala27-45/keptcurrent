@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<testsuites xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="junit_schema_4.xsd" name="Pester" tests="38" errors="0" failures="0" disabled="18" time="0.907">
+  <testsuite name="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" tests="38" errors="0" failures="0" hostname="runnervmadfh8" id="0" skipped="0" disabled="18" package="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" time="0.907">
+    <properties>
+      <property name="user" value="runneradmin" />
+      <property name="clr-version" value="10.0.15" />
+      <property name="os-version" value="10.0.26100" />
+      <property name="platform" value="Microsoft Windows Server 2025 Datacenter|C:\Windows|\Device\Harddisk0\Partition3" />
+      <property name="framework-version" value="5.9.0" />
+      <property name="user-domain" value="runnervmadfh8" />
+      <property name="cwd" value="D:\a\keptcurrent\keptcurrent" />
+      <property name="machine-name" value="runnervmadfh8" />
+      <property name="junit-version" value="4" />
+    </properties>
+    <testcase name="Resolve-TaskHealth.calls a run that wrote a fresh, full file healthy" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.118" />
+    <testcase name="Resolve-TaskHealth.F01 finds a run that returned zero and wrote no file" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.042" />
+    <testcase name="Resolve-TaskHealth.F02 finds a start folder that does not exist" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.005" />
+    <testcase name="Resolve-TaskHealth.F03 finds output that a relative path sent elsewhere" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.003" />
+    <testcase name="Resolve-TaskHealth.F04 finds an account that could not log on, as the Windows runner reports it" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.007" />
+    <testcase name="Resolve-TaskHealth.F04 finds an account without the batch logon right from the result code" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.004" />
+    <testcase name="Resolve-TaskHealth.F04 also finds an account that cannot write to the output folder" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.004" />
+    <testcase name="Resolve-TaskHealth.F05 finds a disabled task" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.003" />
+    <testcase name="Resolve-TaskHealth.F06 finds a run that never happened" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.003" />
+    <testcase name="Resolve-TaskHealth.F07 finds a second instance refused while the first runs on" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.007" />
+    <testcase name="Resolve-TaskHealth.F07 calls a run past its window running too long even without a refusal" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.004" />
+    <testcase name="Resolve-TaskHealth.F08 finds a run stopped at its time limit" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.005" />
+    <testcase name="Resolve-TaskHealth.F09 finds an input file that arrived after the run" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.004" />
+    <testcase name="Resolve-TaskHealth.F10 finds a full output volume" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.004" />
+    <testcase name="Resolve-TaskHealth.F11 finds an execution policy that refused the script" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.008" />
+    <testcase name="Resolve-TaskHealth.F12 finds a run that succeeded with an empty file" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.011" />
+    <testcase name="Resolve-TaskHealth.reports any other non zero result with its code" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.006" />
+    <testcase name="Resolve-TaskHealth.turns a negative result code into its unsigned form" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.005" />
+    <testcase name="lab definitions.has six jobs and twelve planted failures" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.012" />
+    <testcase name="lab definitions.names a script that exists for every task" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.029" />
+  </testsuite>
+</testsuites>

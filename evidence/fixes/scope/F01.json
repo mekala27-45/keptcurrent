@@ -1,0 +1,78 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [],
+  "intent": "bind the member id in member search",
+  "likely_creep": [
+    {
+      "additions": 1,
+      "deletions": 2,
+      "overlap": [],
+      "path": "estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimRepository.java",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 7,
+      "deletions": 0,
+      "overlap": [],
+      "path": "estate/claims-intake/src/test/java/lab/keptcurrent/claims/ClaimsIntakeTest.java",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 0,
+      "deletions": 7,
+      "overlap": [],
+      "path": "estate/claims-intake/src/test/java/lab/keptcurrent/claims/practice/ClaimsPracticeTest.java",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 10,
+    "deletions": 9,
+    "files_touched": 4,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 3,
+      "inventory": 1
+    }
+  }
+}
