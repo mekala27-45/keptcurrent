@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<testsuites xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="junit_schema_4.xsd" name="Pester" tests="38" errors="0" failures="0" disabled="20" time="0.854">
+  <testsuite name="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" tests="38" errors="0" failures="0" hostname="runnervmadfh8" id="0" skipped="0" disabled="20" package="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" time="0.854">
+    <properties>
+      <property name="machine-name" value="runnervmadfh8" />
+      <property name="cwd" value="D:\a\keptcurrent\keptcurrent" />
+      <property name="clr-version" value="10.0.15" />
+      <property name="os-version" value="10.0.26100" />
+      <property name="user-domain" value="runnervmadfh8" />
+      <property name="platform" value="Microsoft Windows Server 2025 Datacenter|C:\Windows|\Device\Harddisk0\Partition3" />
+      <property name="framework-version" value="5.9.0" />
+      <property name="junit-version" value="4" />
+      <property name="user" value="runneradmin" />
+    </properties>
+    <testcase name="task lab on Windows.the monitor classifies KC-Export as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.143" />
+    <testcase name="task lab on Windows.the monitor classifies KC-Load as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.006" />
+    <testcase name="task lab on Windows.the monitor classifies KC-Transfer as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.006" />
+    <testcase name="task lab on Windows.the monitor classifies KC-Cleanup as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.004" />
+    <testcase name="task lab on Windows.the monitor classifies KC-Report as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.006" />
+    <testcase name="task lab on Windows.the monitor classifies KC-Sync as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.006" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F01-ZeroNoFile as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.007" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F02-WrongStartFolder as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.004" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F03-RelativePath as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.005" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F04-NoBatchRight as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.007" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F05-Disabled as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.007" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F06-MissedRun as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.006" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F07-Overlap as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.013" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F08-TimeLimit as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.024" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F09-LateInput as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.018" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F10-FullDisk as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.006" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F11-ExecutionPolicy as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.067" />
+    <testcase name="task lab on Windows.the monitor classifies KC-F12-EmptyFile as the lab expects" status="Passed" classname="D:\a\keptcurrent\keptcurrent\ops\tasks\tests\TaskMonitor.Tests.ps1" assertions="0" time="0.009" />
+  </testsuite>
+</testsuites>

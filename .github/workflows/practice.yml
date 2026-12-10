@@ -1,0 +1,88 @@
+name: practice
+# Proves the practice checkers: each fails the starter and a wrong answer, and passes the
+# reference answer from the answers branch. Drills run on Windows, where Ajay practises;
+# the Java findings run on Linux with a rescan of the answers tree.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["practice/**", "tests/fixtures/practice/**", "scripts/prove_practice.py", ".github/workflows/practice.yml"]
+permissions:
+  contents: read
+env:
+  MAVEN_OPTS: -Daether.transport.http.retryHandler.count=6 -Daether.transport.http.retryHandler.interval=5000
+jobs:
+  drills-windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: answers
+          path: answers-tree
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --group sql
+      - name: pester
+        shell: pwsh
+        run: Install-Module Pester -RequiredVersion 5.9.0 -Force -SkipPublisherCheck -Scope CurrentUser
+      - name: start LocalDB and build the lab database
+        shell: pwsh
+        run: |
+          sqllocaldb start MSSQLLocalDB
+          $driver = (uv run python -c "import pyodbc; print([d for d in pyodbc.drivers() if 'SQL Server' in d][-1])").Trim()
+          $conn = "DRIVER={$driver};SERVER=(localdb)\MSSQLLocalDB;Trusted_Connection=yes"
+          "KC_SQL_CONN=$conn" | Out-File -Append $env:GITHUB_ENV
+          $env:KC_SQL_CONN = $conn
+          uv run python -m ops.sqltools.measure build
+      - name: prove the drill checkers
+        run: uv run python scripts/prove_practice.py --answers answers-tree --groups powershell,python,sql --out evidence/practice-ci/drills-windows.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: practice-drills-windows
+          path: evidence/practice-ci/
+  java-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: answers
+          path: answers-tree
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            11
+            17
+            21
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.24"
+          cache-dependency-path: scan/tools/go/*/go.sum
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: deps-${{ runner.os }}-${{ hashFiles('estate/**/pom.xml', 'estate/**/build.gradle', 'estate/**/gradle.lockfile', 'scan/tools/spotbugs/pom.xml') }}
+          restore-keys: deps-${{ runner.os }}-
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: install pinned scanners
+        run: scan/tools/install.sh
+      - name: prove the Java finding checkers and rescan the answers tree
+        run: uv run python scripts/prove_practice.py --answers answers-tree --groups java --out evidence/practice-ci/java-linux.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: practice-java-linux
+          path: evidence/practice-ci/

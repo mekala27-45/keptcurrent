@@ -14,9 +14,9 @@
  "test_passed_after": true,
  "unit_suite_after": {
   "passed": true,
-  "tests": null,
-  "failures": null,
-  "runtime": null
+  "tests": 8,
+  "failures": 0,
+  "runtime": "Python 3.9.25"
  },
  "rescan": {
   "ran": true,
@@ -46,6 +46,6 @@
   ]
  },
  "verified": true,
- "verified_at": "2026-12-10T04:45:10Z",
+ "verified_at": "2026-12-10T04:58:49Z",
  "before_output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_requests_is_at_or_past_its_fixed_versions ________________\n\n    def test_requests_is_at_or_past_its_fixed_versions():\n        # OSV lists GHSA-j8r2-6x86-q33q as fixed in 2.31.0 and GHSA-9wx4-h78v-vm56 as fixed in 2.32.0.\n>       assert installed(\"requests\") >= (2, 32, 0)\nE       AssertionError: assert (2, 25, 1) >= (2, 32, 0)\nE        +  where (2, 25, 1) = installed('requests')\n\ntests/test_export.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_export.py::test_requests_is_at_or_past_its_fixed_versions\n"
 }

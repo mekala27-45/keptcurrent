@@ -1,0 +1,7 @@
+[
+ {"TaskName": "KC-Export", "LastRunTime": "2026-12-09T02:00:05", "LastTaskResult": 0},
+ {"TaskName": "KC-Load", "LastRunTime": "2026-12-09T02:10:00", "LastTaskResult": 2},
+ {"TaskName": "KC-Report", "LastRunTime": "2026-12-08T02:30:00", "LastTaskResult": 1},
+ {"TaskName": "KC-Sync", "LastRunTime": "2026-12-09T03:00:00", "LastTaskResult": 267014},
+ {"TaskName": "KC-Cleanup", "LastRunTime": "2026-12-09T04:00:00", "LastTaskResult": 0}
+]

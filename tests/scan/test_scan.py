@@ -187,7 +187,14 @@ def test_a_changed_rule_pack_is_refused(tmp_path: Path, monkeypatch: pytest.Monk
 # ----------------------------------------------------------- scorecard compares sets
 
 
-def test_scorecard_reports_found_missed_and_extra_as_sets() -> None:
+def test_scorecard_reports_found_missed_and_extra_as_sets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # A tree of its own, so a worked fix that removes the planted line does not change this test.
+    monkeypatch.setattr(scorecard, "ROOT", tmp_path)
+    folder = tmp_path / "estate/claims-intake/src/main/java/lab/keptcurrent/claims"
+    folder.mkdir(parents=True)
+    body = '    String sql = "SELECT * FROM claim WHERE member_id = \'" + memberId;\n'
+    (folder / "ClaimRepository.java").write_text("class R {\n  void f(String memberId) {\n" + body + "  }\n}\n")
+    (folder / "MemberKey.java").write_text('class K { Object d = MessageDigest.getInstance("MD5"); }\n')
     items = [
         {
             "id": "CI-01",

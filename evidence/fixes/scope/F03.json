@@ -1,0 +1,85 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 3,
+      "deletions": 0,
+      "overlap": [
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityXmlReader.java",
+      "reasons": [
+        "intent/path overlap: eligibility"
+      ],
+      "relatedness": 0.25,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 21,
+      "deletions": 0,
+      "overlap": [
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/src/test/java/lab/keptcurrent/eligibility/EligibilityApiTest.java",
+      "reasons": [
+        "intent/path overlap: eligibility"
+      ],
+      "relatedness": 0.25,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 0,
+      "deletions": 13,
+      "overlap": [
+        "eligibility"
+      ],
+      "path": "estate/eligibility-api/src/test/java/lab/keptcurrent/eligibility/practice/EligibilityPracticeTest.java",
+      "reasons": [
+        "intent/path overlap: eligibility"
+      ],
+      "relatedness": 0.25,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "refuse a dtd in eligibility requests",
+  "likely_creep": [
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 26,
+    "deletions": 13,
+    "files_touched": 4,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 3,
+      "inventory": 1
+    }
+  }
+}

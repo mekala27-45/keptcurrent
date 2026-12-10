@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <Triggers><CalendarTrigger><StartBoundary>2026-12-01T02:00:00</StartBoundary><ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger></Triggers>
+  <Settings><ExecutionTimeLimit>PT30M</ExecutionTimeLimit><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy></Settings>
+  <Actions Context="Author"><Exec><Command>pwsh.exe</Command><Arguments>-File C:\jobs\export.ps1</Arguments><WorkingDirectory>C:\jobs</WorkingDirectory></Exec></Actions>
+</Task>

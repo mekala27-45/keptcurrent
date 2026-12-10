@@ -1,0 +1,10 @@
+2026-12-09T01:05:00 INFO job=export started
+2026-12-09T01:06:00 ERROR job=export timeout talking to sftp
+2026-12-09T01:40:00 ERROR job=load input not found
+2026-12-09T02:02:00 INFO job=load retry
+2026-12-09T02:15:00 ERROR job=load input not found
+2026-12-09T02:59:00 WARN job=report slow query
+2026-12-09T03:01:00 ERROR job=report deadlock
+2026-12-09T03:02:00 ERROR job=report deadlock
+2026-12-09T03:03:00 ERROR job=report deadlock
+2026-12-09T04:00:00 INFO job=sync done
