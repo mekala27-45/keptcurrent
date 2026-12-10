@@ -239,9 +239,20 @@ def sql(part: Part) -> None:
         data = json.loads(path.read_text(encoding="utf-8"))
         for r in data["tunings"]:
             b, a = r["before"], r["after"]
-            rows.append([r["id"], r["pattern"], label, b["reads"], a["reads"], r["cut"], b["elapsed_ms"], a["elapsed_ms"],
-                         "yes" if r["kept_result"] else "no",
-                         ", ".join(b["operators"]) + " to " + ", ".join(a["operators"])])
+            rows.append(
+                [
+                    r["id"],
+                    r["pattern"],
+                    label,
+                    b["reads"],
+                    a["reads"],
+                    r["cut"],
+                    b["elapsed_ms"],
+                    a["elapsed_ms"],
+                    "yes" if r["kept_result"] else "no",
+                    ", ".join(b["operators"]) + " to " + ", ".join(a["operators"]),
+                ]
+            )
         if label == "session container":
             server = data["server"]
             part.value("sql.server", server["version"], "text", rel(path))
@@ -250,8 +261,18 @@ def sql(part: Part) -> None:
             part.value("sql.worked", len(data["tunings"]), "int", rel(path))
     part.table(
         "sql.tunings",
-        ["Piece", "Pattern", "Where", "Reads before", "Reads after", "Cut", "Elapsed ms before", "Elapsed ms after",
-         "Same result", "Plan"],
+        [
+            "Piece",
+            "Pattern",
+            "Where",
+            "Reads before",
+            "Reads after",
+            "Cut",
+            "Elapsed ms before",
+            "Elapsed ms after",
+            "Same result",
+            "Plan",
+        ],
         ["text", "text", "text", "int", "int", "pct1", "float1", "float1", "text", "text"],
         rows,
         rel(sources[0][1]),
