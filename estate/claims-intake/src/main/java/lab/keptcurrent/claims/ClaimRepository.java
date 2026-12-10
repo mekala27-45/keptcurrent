@@ -1,10 +1,6 @@
 package lab.keptcurrent.claims;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -16,9 +12,6 @@ public class ClaimRepository {
             rs.getLong("id"), rs.getString("claim_ref"), rs.getString("member_id"),
             rs.getString("member_name"), rs.getString("provider_id"), rs.getBigDecimal("amount"),
             rs.getString("status"));
-
-    private static final Set<String> SORT_COLUMNS = Collections.unmodifiableSet(
-            new HashSet<>(Arrays.asList("id", "claim_ref", "member_id", "amount", "status")));
 
     private final JdbcTemplate jdbc;
 
@@ -44,11 +37,28 @@ public class ClaimRepository {
         return jdbc.query(sql, ROWS);
     }
 
+    /** The sort column picks one fixed query; a name not on the list is refused, never pasted into SQL. */
     public List<Claim> listForProvider(String providerId, String sortColumn) {
-        if (!SORT_COLUMNS.contains(sortColumn)) {
-            throw new IllegalArgumentException("not a sort column: " + sortColumn);
+        String sql;
+        switch (sortColumn) {
+            case "id":
+                sql = "SELECT * FROM claim WHERE provider_id = ? ORDER BY id";
+                break;
+            case "claim_ref":
+                sql = "SELECT * FROM claim WHERE provider_id = ? ORDER BY claim_ref";
+                break;
+            case "member_id":
+                sql = "SELECT * FROM claim WHERE provider_id = ? ORDER BY member_id";
+                break;
+            case "amount":
+                sql = "SELECT * FROM claim WHERE provider_id = ? ORDER BY amount";
+                break;
+            case "status":
+                sql = "SELECT * FROM claim WHERE provider_id = ? ORDER BY status";
+                break;
+            default:
+                throw new IllegalArgumentException("not a sort column: " + sortColumn);
         }
-        String sql = "SELECT * FROM claim WHERE provider_id = ? ORDER BY " + sortColumn;
         return jdbc.query(sql, ROWS, providerId);
     }
 }
