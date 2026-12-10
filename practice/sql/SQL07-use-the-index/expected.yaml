@@ -1,0 +1,6 @@
+# What the checker compares your result with. A hash, never the answer.
+id: SQL07
+ordered: false
+plan_includes: Index Seek
+expected_rows: 100
+expected_sha256: 1efca064532409ac19dd207b2956adee3da6f6a6395b793ba9a775c436ed6f34

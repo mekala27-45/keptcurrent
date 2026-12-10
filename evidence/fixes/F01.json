@@ -1,0 +1,52 @@
+{
+ "id": "F01",
+ "branch": "fix/F01-member-search-sql",
+ "items": [
+  "CI-01"
+ ],
+ "test": {
+  "kind": "maven",
+  "select": "ClaimsIntakeTest#memberSearchTreatsInputAsAValue"
+ },
+ "test_commit": "df53702ea266eb9d44484c33cab198f5ab8ef2d9",
+ "fix_commit": "b6504b52acc45d2704d38aa449b1200bbfe77dad",
+ "test_failed_before": true,
+ "test_passed_after": true,
+ "unit_suite_after": {
+  "passed": true,
+  "tests": 9,
+  "failures": 0,
+  "runtime": "openjdk version \"1.8.0_514\""
+ },
+ "rescan": {
+  "ran": true,
+  "scanners": [
+   "gitleaks v8.30.1",
+   "grype v0.122.1",
+   "osv-scanner v2.7.1",
+   "semgrep 1.189.0",
+   "spotbugs 4.10.5 with findsecbugs 1.14.0"
+  ],
+  "items_still_reported": [],
+  "clean": true,
+  "found_by_any_scanner": [
+   "CI-02",
+   "CI-03",
+   "CI-04",
+   "CI-05",
+   "CI-07",
+   "CI-08",
+   "CI-09",
+   "CI-10",
+   "DEP-02",
+   "DEP-03",
+   "DEP-08",
+   "DEP-09",
+   "DEP-20",
+   "DEP-21"
+  ]
+ },
+ "verified": true,
+ "verified_at": "2026-12-10T04:50:23Z",
+ "before_output_tail": " with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41287 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\n"
+}

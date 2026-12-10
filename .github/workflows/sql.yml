@@ -1,0 +1,65 @@
+name: sql
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/sql/**", "ops/sqltools/**", "tests/sql/**"]
+permissions:
+  contents: read
+jobs:
+  linux-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --group sql
+      - name: start SQL Server Developer in a container, pinned by digest
+        run: |
+          pw="$(openssl rand -base64 24 | tr -d '/+=' | head -c 20)Aa1!"
+          echo "::add-mask::$pw"
+          echo "KC_SQL_CONN=DRIVER={ODBC Driver 18 for SQL Server};SERVER=127.0.0.1,1433;UID=sa;PWD=$pw;TrustServerCertificate=yes" >> "$GITHUB_ENV"
+          docker run -d --name kc-mssql -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e "MSSQL_SA_PASSWORD=$pw" -p 1433:1433 \
+            mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+          for i in $(seq 1 60); do docker logs kc-mssql 2>&1 | grep -q "ready for client connections" && break; sleep 2; done
+          odbcinst -q -d | grep -q "ODBC Driver 18" || { curl -sSL -o pmp.deb https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb && sudo dpkg -i pmp.deb && sudo apt-get update -q && sudo ACCEPT_EULA=Y apt-get install -y -q msodbcsql18; }
+      - name: build the lab database
+        run: uv run python -m ops.sqltools.measure build
+      - name: measure the worked tunings
+        run: uv run python -m ops.sqltools.measure run --out evidence/sql-ci/linux
+      - name: SQL lab tests
+        run: uv run pytest -q tests/sql
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: sql-linux
+          path: evidence/sql-ci/linux/
+  windows-localdb:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --group sql
+      - name: start LocalDB
+        shell: pwsh
+        run: |
+          sqllocaldb start MSSQLLocalDB
+          sqllocaldb info MSSQLLocalDB
+          $driver = (uv run python -c "import pyodbc; print([d for d in pyodbc.drivers() if 'SQL Server' in d][-1])").Trim()
+          "KC_SQL_CONN=DRIVER={$driver};SERVER=(localdb)\MSSQLLocalDB;Trusted_Connection=yes" | Out-File -Append $env:GITHUB_ENV
+      - name: build the lab database
+        run: uv run python -m ops.sqltools.measure build
+      - name: measure the worked tunings
+        run: uv run python -m ops.sqltools.measure run --out evidence/sql-ci/windows
+      - name: SQL lab tests
+        run: uv run pytest -q tests/sql
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: sql-windows
+          path: evidence/sql-ci/windows/

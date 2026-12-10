@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keptcurrent: results</title>
+<meta name="description" content="Results of a compliance engineering practice lab, each number read from a recorded run.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="#top">Keptcurrent</a>
+    <nav aria-label="Sections">
+      <a href="#record">The record</a>
+      <a href="#readings">Readings</a>
+      <a href="#practice">Practice</a>
+      <a href="https://github.com/mekala27-45/keptcurrent">Repository</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Every number here came from a run.</h1>
+        <p class="lead">An old estate on purpose, scanned, fixed and recorded on GitHub runners.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://github.com/mekala27-45/keptcurrent">Open the repository</a>
+          <a class="btn" href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/ledger.yaml">Read the ledger</a>
+        </div>
+      </div>
+      <figure class="reading-panel" aria-labelledby="reading-caption">
+        <div class="reading-panel__head">
+          <span>Scorecard, second scan</span>
+          <a class="measured" href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/scorecard/20261210-b.json">20261210-b.json</a>
+        </div>
+        <div class="reading-panel__body">
+          <p class="reading">73 of 93</p>
+          <p id="reading-caption" class="reading-panel__what">planted weaknesses found by at least one pinned scanner</p>
+        </div>
+        <dl class="reading-panel__facts">
+          <div><dt>Missed by every scanner</dt><dd class="measured cool">20</dd></div>
+          <div><dt>Findings open after the second scan</dt><dd class="measured cool">441</dd></div>
+          <div><dt>New in the second scan</dt><dd class="measured cool">0</dd></div>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="What this is">
+    <div class="container">
+      <p class="statement__text">Keptcurrent is a personal practice project. I built it to prepare for a compliance engineering role at Structure Health, formerly Cotiviti. It is not affiliated with or endorsed by that company and holds none of its data or code. The estate is deliberately out of date and insecure. Do not deploy it. All data is generated.</p>
+      <p class="statement__note">A gate fails any page or document in the repository without these lines.</p>
+    </div>
+  </section>
+
+  <section class="record" id="record">
+    <div class="container">
+      <div class="head-split">
+        <h2>The record, by capability</h2>
+        <p class="lead">11 capabilities ran on GitHub runners, 6 ran in the build session only, and 9 are not built yet.</p>
+      </div>
+      <div class="switcher" data-switcher>
+        <div class="switcher__tabs" role="tablist" aria-label="Status">
+          <button type="button" role="tab" id="tab-ran" aria-controls="panel-ran" aria-selected="true">Ran on runners</button>
+          <button type="button" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="false" tabindex="-1">Ran in the session</button>
+          <button type="button" role="tab" id="tab-later" aria-controls="panel-later" aria-selected="false" tabindex="-1">Not built yet</button>
+        </div>
+        <div class="panels" role="tabpanel" id="panel-ran" aria-labelledby="tab-ran">
+          <table class="trail">
+            <thead><tr><th scope="col">Capability, linked to its run</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48466030201">Commit gates on every push</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48466030201">Tests on the Linux runner</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48463257703">Tests on the Windows runner</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48466029766">Ten estate units build and pass</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48469363306">Scanners pinned and checksum verified</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48469355109">A scan that did not run fails</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48469363306">One findings store with stable fingerprints</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48469363306">Scorecard against the planted inventory</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48476493048">Scheduled task monitor catching planted failures</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48475935819">SQL Server tuning measured before and after</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48485951546">Practice folder with checkers and setup page</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panels" role="tabpanel" id="panel-local" aria-labelledby="tab-local" hidden>
+          <table class="trail">
+            <thead><tr><th scope="col">Capability, linked to its evidence file</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/advisories/osv-2026-12-10.json">Planted inventory, the truth scans are scored against</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/policy/status-2026-12-10.json">Policy, statuses per unit and grace periods</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/policy/status-2026-12-10.json">Written mitigations with approver and expiry</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/feeds/feeds.lock.json">Known exploited list and exploit prediction scores</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/fixes/pull-requests.json">Twelve worked fixes with tests, rescans and change records</a></td></tr>
+              <tr><td><a href="https://github.com/mekala27-45/keptcurrent/blob/main/site/index.html">Results page rendered from the manifest</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panels" role="tabpanel" id="panel-later" aria-labelledby="tab-later" hidden>
+          <table class="trail">
+            <thead><tr><th scope="col">Capability</th></tr></thead>
+            <tbody>
+              <tr><td>Reference fixes for practice findings outside the Java units</td></tr>
+              <tr><td>SFTP failure drills and runbook</td></tr>
+              <tr><td>Three migrations with parity test and records</td></tr>
+              <tr><td>Assisted remediation with guardrails, measured</td></tr>
+              <tr><td>Nightly scan job with one issue per changed unit</td></tr>
+              <tr><td>Owner lab guides and starter files</td></tr>
+              <tr><td>Runbooks, contacts and the term map</td></tr>
+              <tr><td>Dashboard from the manifest</td></tr>
+              <tr><td>Demo video</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="readings" id="readings">
+    <div class="container">
+      <h2>Four readings</h2>
+      <div class="bento panels">
+        <article class="tile tile--lead">
+          <h3>Worked fixes</h3>
+          <p class="reading reading--s">12 of 12</p>
+          <p>verified by a failing then passing test and a clean rescan. A person merges each one.</p>
+          <a class="measured" href="https://github.com/mekala27-45/keptcurrent/pulls">open pull requests</a>
+        </article>
+        <article class="tile">
+          <h3>Scheduled tasks</h3>
+          <p class="reading reading--s">12 of 12</p>
+          <p>planted task failures named by the monitor on Windows.</p>
+          <a class="measured" href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/ci/tasks-48476493048/task-lab/task-report.json">task-report.json</a>
+        </article>
+        <article class="tile">
+          <h3>Known exploited</h3>
+          <p class="reading reading--s">10</p>
+          <p>dependency findings on the CISA known exploited list.</p>
+          <a class="measured" href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/feeds/feeds.lock.json">feeds.lock.json</a>
+        </article>
+        <article class="tile tile--wide">
+          <h3>Planted, and what is practice</h3>
+          <p class="reading reading--s">93</p>
+          <p>planted weaknesses: 14 worked, 79 left open for practice.</p>
+          <a class="measured" href="https://github.com/mekala27-45/keptcurrent/blob/main/inventory/planted.yaml">planted.yaml</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="diffs">
+    <div class="container">
+      <div class="head-split">
+        <h2>Reads before and after</h2>
+        <p class="lead">SQL Server on the Linux runner. Both sides must return the same rows.</p>
+      </div>
+      <div class="panels">
+        <table class="diff">
+          <thead><tr><th scope="col">Piece</th><th scope="col">Pattern</th><th scope="col" class="num">Logical reads before</th><th scope="col" class="num">After</th><th scope="col">Same result</th></tr></thead>
+          <tbody>
+            <tr><td class="measured">S01</td><td>a predicate that cannot use an index</td><td class="measured num minus"><s>648</s></td><td class="measured num plus">21</td><td>yes</td></tr>
+            <tr><td class="measured">S02</td><td>a hidden type conversion</td><td class="measured num minus"><s>1,071</s></td><td class="measured num plus">27</td><td>yes</td></tr>
+            <tr><td class="measured">S03</td><td>a missing index</td><td class="measured num minus"><s>1,261</s></td><td class="measured num plus">3</td><td>yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="practice">
+    <div class="container practice__grid">
+      <div>
+        <h2>Left open for practice</h2>
+        <p class="lead">Each checker says pass or fail and why, never the answer.</p>
+        <a class="btn" href="https://github.com/mekala27-45/keptcurrent/tree/main/practice">Open the practice folder</a>
+      </div>
+      <ul class="practice__rows" role="list">
+        <li><span class="measured reading--row">15 of 15</span><span>PowerShell drill checkers proven</span></li>
+        <li><span class="measured reading--row">10 of 10</span><span>Python drill checkers proven</span></li>
+        <li><span class="measured reading--row">12 of 12</span><span>SQL drill checkers proven</span></li>
+        <li><span class="measured reading--row">30 of 30</span><span>Java practice finding checkers proven</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mark">Keptcurrent</p>
+    <ul class="footer__links" role="list">
+      <li><a href="https://github.com/mekala27-45/keptcurrent">Repository</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent/blob/main/README.md">Readme</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/ledger.yaml">Ledger</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent/blob/main/DECISIONS.md">Decisions</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent/blob/main/docs/SPEC.md">Build prompt</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent/blob/main/LICENSE">Licence</a></li>
+    </ul>
+    <p class="footer__legal">Code under the MIT licence. All data is generated. Rendered from results/manifest.json and evidence/ledger.yaml on 2026-12-10.</p>
+  </div>
+</footer>
+<script src="switcher.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+[
+  {
+    "Name": "KC-Export",
+    "Status": "healthy",
+    "Cause": "",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:01",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "healthy",
+      "CauseLike": ""
+    }
+  },
+  {
+    "Name": "KC-Load",
+    "Status": "healthy",
+    "Cause": "",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:04",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "healthy",
+      "CauseLike": ""
+    }
+  },
+  {
+    "Name": "KC-Transfer",
+    "Status": "healthy",
+    "Cause": "",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:06",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "healthy",
+      "CauseLike": ""
+    }
+  },
+  {
+    "Name": "KC-Cleanup",
+    "Status": "healthy",
+    "Cause": "",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:11",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "healthy",
+      "CauseLike": ""
+    }
+  },
+  {
+    "Name": "KC-Report",
+    "Status": "healthy",
+    "Cause": "",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:08",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "healthy",
+      "CauseLike": ""
+    }
+  },
+  {
+    "Name": "KC-Sync",
+    "Status": "healthy",
+    "Cause": "",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:02:59",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "healthy",
+      "CauseLike": ""
+    }
+  },
+  {
+    "Name": "KC-F01-ZeroNoFile",
+    "Status": "silent failure",
+    "Cause": "the script returned zero and wrote no file",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:13",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "silent failure",
+      "CauseLike": "*returned zero and wrote no file*"
+    }
+  },
+  {
+    "Name": "KC-F02-WrongStartFolder",
+    "Status": "failed",
+    "Cause": "the start folder C:\\kc-lab\\jobs-retired does not exist",
+    "Code": "0x8007010B",
+    "Evidence": [
+      "state Ready, last result 0x8007010B, last run 12/10/2026 05:03:15",
+      "events 101,106,110,140,203,325"
+    ],
+    "Expected": {
+      "Status": "failed",
+      "CauseLike": "*start folder*"
+    }
+  },
+  {
+    "Name": "KC-F03-RelativePath",
+    "Status": "silent failure",
+    "Cause": "a relative path sent the output to C:\\Windows\\System32\\kc-out\\relative-report-20261210.csv",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:18",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "silent failure",
+      "CauseLike": "*relative path*"
+    }
+  },
+  {
+    "Name": "KC-F04-NoBatchRight",
+    "Status": "failed",
+    "Cause": "the account kc_nopriv could not log on to run the task (events 101 and 104); most likely it lacks the log on as a batch job right",
+    "Code": "0x41303",
+    "Evidence": [
+      "state Ready, last result 0x41303, last run ",
+      "events 101,104,106,110,140"
+    ],
+    "Expected": {
+      "Status": "failed",
+      "CauseLike": "*account*"
+    }
+  },
+  {
+    "Name": "KC-F05-Disabled",
+    "Status": "missed",
+    "Cause": "the task is disabled, so it does not run at its scheduled time",
+    "Code": "0x41303",
+    "Evidence": [
+      "state Disabled, last result 0x41303, last run ",
+      "events 106,140,142"
+    ],
+    "Expected": {
+      "Status": "missed",
+      "CauseLike": "*disabled*"
+    }
+  },
+  {
+    "Name": "KC-F06-MissedRun",
+    "Status": "missed",
+    "Cause": "the task has not run since it was registered; a run missed while the machine was off is not made up",
+    "Code": "0x41303",
+    "Evidence": [
+      "state Ready, last result 0x41303, last run ",
+      "events 106,140"
+    ],
+    "Expected": {
+      "Status": "missed",
+      "CauseLike": "*not run since it was registered*"
+    }
+  },
+  {
+    "Name": "KC-F07-Overlap",
+    "Status": "running too long",
+    "Cause": "a new run was refused because the last one is still running (event 322)",
+    "Code": "0x800710E0",
+    "Evidence": [
+      "state Running, last result 0x800710E0, last run 12/10/2026 05:03:51",
+      "events 100,106,110,129,140,200,322,325"
+    ],
+    "Expected": {
+      "Status": "running too long",
+      "CauseLike": "*refused*"
+    }
+  },
+  {
+    "Name": "KC-F08-TimeLimit",
+    "Status": "failed",
+    "Cause": "the run was stopped at its time limit",
+    "Code": "0x41306",
+    "Evidence": [
+      "state Ready, last result 0x41306, last run 12/10/2026 05:03:31",
+      "events 100,102,106,110,129,140,200,201,325,329"
+    ],
+    "Expected": {
+      "Status": "failed",
+      "CauseLike": "*time limit*"
+    }
+  },
+  {
+    "Name": "KC-F09-LateInput",
+    "Status": "silent failure",
+    "Cause": "the input file arrived after the run started, and the job exited zero without it",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:22",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "silent failure",
+      "CauseLike": "*arrived after the run*"
+    }
+  },
+  {
+    "Name": "KC-F10-FullDisk",
+    "Status": "failed",
+    "Cause": "the volume that holds the output is full",
+    "Code": "0x70",
+    "Evidence": [
+      "state Ready, last result 0x70, last run 12/10/2026 05:03:25",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "failed",
+      "CauseLike": "*full*"
+    }
+  },
+  {
+    "Name": "KC-F11-ExecutionPolicy",
+    "Status": "failed",
+    "Cause": "the execution policy AllSigned refused the unsigned script",
+    "Code": "0x1",
+    "Evidence": [
+      "state Ready, last result 0x1, last run 12/10/2026 05:03:27",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "failed",
+      "CauseLike": "*execution policy*"
+    }
+  },
+  {
+    "Name": "KC-F12-EmptyFile",
+    "Status": "silent failure",
+    "Cause": "the file has 0 rows, fewer than the 1 expected",
+    "Code": "0x0",
+    "Evidence": [
+      "state Ready, last result 0x0, last run 12/10/2026 05:03:29",
+      "events 100,102,106,110,129,140,200,201,325"
+    ],
+    "Expected": {
+      "Status": "silent failure",
+      "CauseLike": "*rows, fewer than*"
+    }
+  }
+]
