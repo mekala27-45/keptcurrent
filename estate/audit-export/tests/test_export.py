@@ -52,3 +52,14 @@ def test_missing_cache_is_empty(tmp_path):
 
 def test_summary_lists_members():
     assert "Pat Example" in export.summary_html("PARTNER01", ROWS)
+
+
+def installed(name):
+    from importlib.metadata import version
+
+    return tuple(int(part) for part in version(name).split(".")[:3])
+
+
+def test_ecdsa_is_at_or_past_the_fix_for_the_der_length_advisory():
+    # OSV lists GHSA-9f5j-8jwj-x28g as fixed in 0.19.2. GHSA-wj6h-64fc-37mp has no fix: see MIT-002.
+    assert installed("ecdsa") >= (0, 19, 2)
