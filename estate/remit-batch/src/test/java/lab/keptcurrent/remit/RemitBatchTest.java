@@ -115,4 +115,20 @@ class RemitBatchTest {
         assertEquals(0, RemitBatch.run(dir.resolve("inbox"), dir.resolve("reports"), cp));
         assertTrue(Files.exists(dir.resolve("reports/b.rmt.report")));
     }
+
+    @Test
+    void skippedLinesAreLoggedWithoutLineBreaksOrControlCharacters() throws Exception {
+        String odd = "NOTE|reprocessed\u2028INFO forged line\u001b[2K\u0085end\n";
+        try (CapturedLog log = CapturedLog.on(RemitParser.class)) {
+            new RemitParser().parse(remit("odd.rmt", odd + FILE));
+            assertTrue(!log.messages.isEmpty());
+            for (String m : log.messages) {
+                for (char c : m.toCharArray()) {
+                    int type = Character.getType(c);
+                    assertTrue(!Character.isISOControl(c) && type != Character.LINE_SEPARATOR
+                            && type != Character.PARAGRAPH_SEPARATOR, "log line carries a break or control character: " + m);
+                }
+            }
+        }
+    }
 }
