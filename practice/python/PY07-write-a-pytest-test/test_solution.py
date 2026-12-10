@@ -1,5 +1,4 @@
 import pytest
-
 from target import format_claim_ref
 
 

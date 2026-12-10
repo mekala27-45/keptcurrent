@@ -9,13 +9,13 @@ def _rows(path, key):
 
 
 def compare_rows(left, right, key):
-    l, r = _rows(left, key), _rows(right, key)
+    lrows, rrows = _rows(left, key), _rows(right, key)
     out = []
-    for k in sorted(set(l) | set(r)):
-        if k not in r:
+    for k in sorted(set(lrows) | set(rrows)):
+        if k not in rrows:
             out.append((k, "left only"))
-        elif k not in l:
+        elif k not in lrows:
             out.append((k, "right only"))
-        elif l[k] != r[k]:
+        elif lrows[k] != rrows[k]:
             out.append((k, "changed"))
     return out
