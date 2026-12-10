@@ -122,4 +122,10 @@ class ClaimsIntakeTest {
                 .setMessage(new org.apache.logging.log4j.message.SimpleMessage("ref ${java:version}")).build();
         assertThat(layout.toSerializable(event)).isEqualTo("ref ${java:version}");
     }
+
+    @Test
+    void snakeyamlIsNotOnTheClasspath() {
+        org.junit.jupiter.api.Assertions.assertThrows(ClassNotFoundException.class,
+                () -> Class.forName("org.yaml.snakeyaml.Yaml"));
+    }
 }

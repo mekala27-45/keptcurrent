@@ -756,6 +756,8 @@ items:
   severity: high
   kind: worked
   case: exclusion
+  state: fixed
+  fixed_by: D03
 - id: DEP-04
   unit: eligibility-api
   type: dependency
