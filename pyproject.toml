@@ -48,3 +48,4 @@ testpaths = ["tests", "estate/deploy/tests"]
 pythonpath = ["."]
 addopts = "-q"
 norecursedirs = [".*", "build", "dist", "node_modules", "venv", "fixtures"]
+markers = ["planted: asserts the planted state of main; deselected on the answers branch"]
