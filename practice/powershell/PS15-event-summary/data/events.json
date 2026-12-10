@@ -1,0 +1,6 @@
+[
+ {"Id": 100, "TaskName": "\\Keptcurrent\\KC-Export"}, {"Id": 102, "TaskName": "\\Keptcurrent\\KC-Export"},
+ {"Id": 100, "TaskName": "\\Keptcurrent\\KC-Load"}, {"Id": 101, "TaskName": "\\Keptcurrent\\KC-Load"},
+ {"Id": 322, "TaskName": "\\Keptcurrent\\KC-Report"}, {"Id": 100, "TaskName": "\\Keptcurrent\\KC-Report"},
+ {"Id": 111, "TaskName": "\\Keptcurrent\\KC-Report"}
+]

@@ -1,0 +1,63 @@
+name: tasks
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  task-lab:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: monitor unit tests
+        shell: pwsh
+        run: |
+          $c = New-PesterConfiguration
+          $c.Run.Path = 'ops/tasks/tests'
+          $c.Filter.ExcludeTag = 'WindowsLab'
+          $c.Run.Exit = $true
+          $c.TestResult.Enabled = $true
+          $c.TestResult.OutputFormat = 'JUnitXml'
+          $c.TestResult.OutputPath = 'ops/tasks/unit-results.xml'
+          Invoke-Pester -Configuration $c
+      - name: script analyzer
+        shell: pwsh
+        run: |
+          $found = @(Invoke-ScriptAnalyzer -Path ops/tasks -Recurse -Severity Error, Warning)
+          $found | Format-Table RuleName, ScriptName, Line -AutoSize | Out-String -Width 200
+          $found | ConvertTo-Json -Depth 4 | Set-Content ops/tasks/analyzer.json
+          if ($found.Count) { throw "$($found.Count) analyzer findings" }
+      - name: build and run the task lab
+        shell: pwsh
+        run: ./ops/tasks/Start-TaskLab.ps1 -Root C:\kc-lab -ReportPath ${{ github.workspace }}\ops\tasks\task-report.json
+      - name: the monitor catches every planted failure
+        shell: pwsh
+        env:
+          KC_TASK_REPORT: ${{ github.workspace }}\ops\tasks\task-report.json
+        run: |
+          $c = New-PesterConfiguration
+          $c.Run.Path = 'ops/tasks/tests'
+          $c.Filter.Tag = 'WindowsLab'
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Detailed'
+          $c.TestResult.Enabled = $true
+          $c.TestResult.OutputFormat = 'JUnitXml'
+          $c.TestResult.OutputPath = 'ops/tasks/lab-results.xml'
+          Invoke-Pester -Configuration $c
+      - name: collect
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence-tasks | Out-Null
+          Copy-Item ops/tasks/*.json, ops/tasks/*.xml evidence-tasks -ErrorAction SilentlyContinue
+          Copy-Item C:\kc-lab\logs -Destination evidence-tasks\job-logs -Recurse -ErrorAction SilentlyContinue
+          Get-ScheduledTask -TaskPath '\Keptcurrent\' | Get-ScheduledTaskInfo |
+            Select-Object TaskName, LastRunTime, LastTaskResult, NextRunTime, NumberOfMissedRuns |
+            ConvertTo-Json | Set-Content evidence-tasks\task-info.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: task-lab
+          path: evidence-tasks/

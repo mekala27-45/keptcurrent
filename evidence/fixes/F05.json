@@ -1,0 +1,47 @@
+{
+ "id": "F05",
+ "branch": "fix/F05-checkpoint-filter",
+ "items": [
+  "RB-02"
+ ],
+ "test": {
+  "kind": "gradle",
+  "select": "lab.keptcurrent.remit.RemitBatchTest.checkpointRefusesATypeItNeverWrites"
+ },
+ "test_commit": "5cf8c5a3fd84254625933e860e10b5620eb2f948",
+ "fix_commit": "ccbb5770c3a8d649dcfef5dcbf99e8348437bbd5",
+ "test_failed_before": true,
+ "test_passed_after": true,
+ "unit_suite_after": {
+  "passed": true,
+  "tests": 14,
+  "failures": 0,
+  "runtime": "openjdk version \"11.0.33.1\" 2026-11-17"
+ },
+ "rescan": {
+  "ran": true,
+  "scanners": [
+   "gitleaks v8.30.1",
+   "grype v0.122.1",
+   "osv-scanner v2.7.1",
+   "semgrep 1.189.0",
+   "spotbugs 4.10.5 with findsecbugs 1.14.0"
+  ],
+  "items_still_reported": [],
+  "clean": true,
+  "found_by_any_scanner": [
+   "DEP-01",
+   "DEP-07",
+   "RB-01",
+   "RB-03",
+   "RB-04",
+   "RB-05",
+   "RB-07",
+   "RB-11",
+   "RB-12"
+  ]
+ },
+ "verified": true,
+ "verified_at": "2026-12-10T04:54:21Z",
+ "before_output_tail": "l.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41287 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\n\n1 test completed, 1 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':test'.\n> There were failing tests. See the report at: file:///tmp/keptcurrent-fixes/F05-before/estate/remit-batch/build/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILED in 12s\n"
+}

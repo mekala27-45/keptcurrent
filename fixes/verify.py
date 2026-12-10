@@ -74,10 +74,9 @@ def run_test(tree: Path, fix: dict[str, Any]) -> tuple[bool, str]:
 
 def unit_suite(tree: Path, unit: str) -> dict[str, Any]:
     code, out = sh(["uv", "run", "python", "scripts/estate.py", unit, "--out", "scan/work/fix-estate"], tree)
-    last = out.strip().splitlines()[-2:] if out.strip() else []
-    result = {}
-    for line in last:
-        if line.startswith("{"):
+    result: dict[str, Any] = {}
+    for line in out.splitlines():
+        if line.startswith('{"unit"'):
             result = json.loads(line)
     return {
         "passed": code == 0,
@@ -91,7 +90,9 @@ def rescan(tree: Path, fix: dict[str, Any], scan_id: str) -> dict[str, Any]:
     tools = ROOT / "scan" / "tools"
     for sub in ("bin", ".venv", "spotbugs/lib"):
         target = tree / "scan" / "tools" / sub
-        if not target.exists():
+        if target.is_symlink() and not target.exists():
+            target.unlink()
+        if not target.exists() and not target.is_symlink():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.symlink_to(tools / sub)
     code, out = sh(["uv", "run", "python", "-m", "scan.runner", fix["unit"], "--scan-id", scan_id], tree)
