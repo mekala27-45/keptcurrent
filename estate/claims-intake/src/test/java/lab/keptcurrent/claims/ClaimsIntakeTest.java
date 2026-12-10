@@ -91,4 +91,11 @@ class ClaimsIntakeTest {
     void referencesLookLikeClaimReferences() {
         assertThat(references.next()).matches("CLM-[A-Z2-9]{10}");
     }
+
+    @Test
+    void memberSearchTreatsInputAsAValue() {
+        seed("M900001", "One", "PRV0100", "1.00");
+        seed("M900002", "Two", "PRV0100", "1.00");
+        assertThat(claims.findByMember("M900001' OR '1'='1")).isEmpty();
+    }
 }
