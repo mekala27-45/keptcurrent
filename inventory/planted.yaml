@@ -13,6 +13,8 @@ items:
   severity: very high
   kind: worked
   check: ci01
+  state: fixed
+  fixed_by: F01
 - id: CI-02
   unit: claims-intake
   type: code
@@ -125,6 +127,8 @@ items:
   severity: high
   kind: worked
   check: ea01
+  state: fixed
+  fixed_by: F03
 - id: EA-02
   unit: eligibility-api
   type: code
@@ -245,6 +249,8 @@ items:
   severity: medium
   kind: worked
   check: rb01
+  state: fixed
+  fixed_by: F04
 - id: RB-02
   unit: remit-batch
   type: code
@@ -375,6 +381,8 @@ items:
   severity: high
   kind: worked
   check: ae02
+  state: fixed
+  fixed_by: F06
 - id: AE-03
   unit: audit-export
   type: code
