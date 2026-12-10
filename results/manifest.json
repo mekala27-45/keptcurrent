@@ -11,6 +11,16 @@
       "format": "int",
       "source": "evidence/estate"
     },
+    "fixes.count": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/fixes"
+    },
+    "fixes.verified": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/fixes"
+    },
     "inventory.advisories_read": {
       "value": 40,
       "format": "int",
@@ -42,22 +52,22 @@
       "source": "inventory/planted.yaml"
     },
     "ledger.capabilities": {
-      "value": 25,
+      "value": 26,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.local_only": {
-      "value": 4,
+      "value": 6,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.not_built": {
-      "value": 13,
+      "value": 9,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.ran": {
-      "value": 8,
+      "value": 11,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
@@ -65,6 +75,46 @@
       "value": "2026-12-10",
       "format": "text",
       "source": "evidence/policy/status-2026-12-10.json"
+    },
+    "practice.java.items": {
+      "value": 30,
+      "format": "int",
+      "source": "evidence/practice/java-2026-12-10.json"
+    },
+    "practice.java.ok": {
+      "value": 30,
+      "format": "int",
+      "source": "evidence/practice/java-2026-12-10.json"
+    },
+    "practice.powershell.items": {
+      "value": 15,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.powershell.ok": {
+      "value": 15,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.python.items": {
+      "value": 10,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.python.ok": {
+      "value": 10,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.sql.items": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
+    },
+    "practice.sql.ok": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/practice/drills-2026-12-10.json"
     },
     "priority.dependency_findings": {
       "value": 329,
@@ -125,6 +175,46 @@
       "value": "AE-06, CI-06, CI-11, DP-03, EA-03, MP-02, MP-03, PS-03, PS-05, RB-06, RB-08, RB-09, RB-10, RE-03, RE-04, RE-05, RE-06, RS-01, RS-02, RS-03",
       "format": "text",
       "source": "evidence/scorecard/20261210-b.json"
+    },
+    "sql.claims": {
+      "value": 400000,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.payments": {
+      "value": 350000,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.server": {
+      "value": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) ",
+      "format": "text",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.worked": {
+      "value": 3,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    },
+    "tasks.caught": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    },
+    "tasks.matched": {
+      "value": 18,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    },
+    "tasks.planted": {
+      "value": 12,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
+    },
+    "tasks.total": {
+      "value": 18,
+      "format": "int",
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
     }
   },
   "tables": {
@@ -228,6 +318,151 @@
         ]
       ],
       "source": "evidence/estate"
+    },
+    "fixes.table": {
+      "columns": [
+        "Fix",
+        "Items",
+        "Case",
+        "Test fails before",
+        "Passes after",
+        "Unit tests after",
+        "Rescan clean",
+        "Pull request"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "int",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "F01",
+          "CI-01",
+          "code",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#1"
+        ],
+        [
+          "F02",
+          "CI-04",
+          "code",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#2"
+        ],
+        [
+          "F03",
+          "EA-01",
+          "code",
+          "yes",
+          "yes",
+          11,
+          "yes",
+          "#3"
+        ],
+        [
+          "F04",
+          "RB-01",
+          "code",
+          "yes",
+          "yes",
+          14,
+          "yes",
+          "#4"
+        ],
+        [
+          "F05",
+          "RB-02",
+          "code",
+          "yes",
+          "yes",
+          14,
+          "yes",
+          "#5"
+        ],
+        [
+          "F06",
+          "AE-02",
+          "code",
+          "yes",
+          "yes",
+          8,
+          "yes",
+          "#6"
+        ],
+        [
+          "D01",
+          "DEP-01",
+          "direct upgrade",
+          "yes",
+          "yes",
+          14,
+          "yes",
+          "#7"
+        ],
+        [
+          "D02",
+          "DEP-02",
+          "transitive pinned through dependency management",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#8"
+        ],
+        [
+          "D03",
+          "DEP-03",
+          "exclusion",
+          "yes",
+          "yes",
+          9,
+          "yes",
+          "#9"
+        ],
+        [
+          "D04",
+          "DEP-04, EA-03",
+          "upgrade that breaks a caller",
+          "yes",
+          "yes",
+          11,
+          "yes",
+          "#10"
+        ],
+        [
+          "D05",
+          "DEP-05",
+          "direct upgrade, newest release the runtime allows",
+          "yes",
+          "yes",
+          8,
+          "yes",
+          "#11"
+        ],
+        [
+          "D06",
+          "DEP-06",
+          "no fixed version for one advisory, handled by a mitigation",
+          "yes",
+          "yes",
+          8,
+          "yes",
+          "#12"
+        ]
+      ],
+      "source": "evidence/fixes"
     },
     "policy.mitigations": {
       "columns": [
@@ -398,6 +633,91 @@
         ]
       ],
       "source": "evidence/policy/status-2026-12-10.json"
+    },
+    "practice.table": {
+      "columns": [
+        "Group",
+        "Where",
+        "Checkers",
+        "Proven",
+        "Rescan of the answers",
+        "Answers commit"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "int",
+        "int",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "powershell",
+          "session",
+          15,
+          15,
+          "not part of this check",
+          "9b35bc6"
+        ],
+        [
+          "python",
+          "session",
+          10,
+          10,
+          "not part of this check",
+          "9b35bc6"
+        ],
+        [
+          "sql",
+          "session",
+          12,
+          12,
+          "not part of this check",
+          "9b35bc6"
+        ],
+        [
+          "java",
+          "session",
+          30,
+          30,
+          "23 of 23 found on main, gone after",
+          "25fbdb8"
+        ],
+        [
+          "powershell",
+          "Windows runner",
+          15,
+          15,
+          "not part of this check",
+          "7001440"
+        ],
+        [
+          "python",
+          "Windows runner",
+          10,
+          10,
+          "not part of this check",
+          "7001440"
+        ],
+        [
+          "sql",
+          "Windows runner",
+          12,
+          12,
+          "not part of this check",
+          "7001440"
+        ],
+        [
+          "java",
+          "Linux runner",
+          30,
+          30,
+          "23 of 23 found on main, gone after",
+          "7001440"
+        ]
+      ],
+      "source": "evidence/practice"
     },
     "priority.feeds": {
       "columns": [
@@ -657,6 +977,288 @@
         ]
       ],
       "source": "evidence/scorecard/20261210-b.json"
+    },
+    "sql.tunings": {
+      "columns": [
+        "Piece",
+        "Pattern",
+        "Where",
+        "Reads before",
+        "Reads after",
+        "Cut",
+        "Elapsed ms before",
+        "Elapsed ms after",
+        "Same result",
+        "Plan"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "int",
+        "int",
+        "pct1",
+        "float1",
+        "float1",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "S01",
+          "a predicate that cannot use an index",
+          "session container",
+          648,
+          21,
+          0.9676,
+          54.0,
+          1.0,
+          "yes",
+          "Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S02",
+          "a hidden type conversion",
+          "session container",
+          1071,
+          27,
+          0.9748,
+          100.0,
+          0.0,
+          "yes",
+          "Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort"
+        ],
+        [
+          "S03",
+          "a missing index",
+          "session container",
+          1261,
+          3,
+          0.9976,
+          19.0,
+          0.0,
+          "yes",
+          "Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S01",
+          "a predicate that cannot use an index",
+          "Linux runner container",
+          648,
+          21,
+          0.9676,
+          39.0,
+          1.0,
+          "yes",
+          "Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S02",
+          "a hidden type conversion",
+          "Linux runner container",
+          1071,
+          27,
+          0.9748,
+          68.0,
+          0.0,
+          "yes",
+          "Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort"
+        ],
+        [
+          "S03",
+          "a missing index",
+          "Linux runner container",
+          1261,
+          3,
+          0.9976,
+          14.0,
+          0.0,
+          "yes",
+          "Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S01",
+          "a predicate that cannot use an index",
+          "Windows runner LocalDB",
+          648,
+          21,
+          0.9676,
+          45.0,
+          1.0,
+          "yes",
+          "Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S02",
+          "a hidden type conversion",
+          "Windows runner LocalDB",
+          1071,
+          27,
+          0.9748,
+          90.0,
+          0.0,
+          "yes",
+          "Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort"
+        ],
+        [
+          "S03",
+          "a missing index",
+          "Windows runner LocalDB",
+          1261,
+          3,
+          0.9976,
+          15.0,
+          0.0,
+          "yes",
+          "Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ]
+      ],
+      "source": "evidence/sql/tunings.json"
+    },
+    "tasks.table": {
+      "columns": [
+        "Task",
+        "Planned",
+        "Monitor said",
+        "Cause it named",
+        "Match"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "KC-Export",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Load",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Transfer",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Cleanup",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Report",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-Sync",
+          "healthy",
+          "healthy",
+          "none",
+          "yes"
+        ],
+        [
+          "KC-F01-ZeroNoFile",
+          "silent failure",
+          "silent failure",
+          "the script returned zero and wrote no file",
+          "yes"
+        ],
+        [
+          "KC-F02-WrongStartFolder",
+          "failed",
+          "failed",
+          "the start folder C:\\kc-lab\\jobs-retired does not exist",
+          "yes"
+        ],
+        [
+          "KC-F03-RelativePath",
+          "silent failure",
+          "silent failure",
+          "a relative path sent the output to C:\\Windows\\System32\\kc-out\\relative-report-20261210.csv",
+          "yes"
+        ],
+        [
+          "KC-F04-NoBatchRight",
+          "failed",
+          "failed",
+          "the account kc_nopriv could not log on to run the task (events 101 and 104); most likely it lacks the log on as a batch job right",
+          "yes"
+        ],
+        [
+          "KC-F05-Disabled",
+          "missed",
+          "missed",
+          "the task is disabled, so it does not run at its scheduled time",
+          "yes"
+        ],
+        [
+          "KC-F06-MissedRun",
+          "missed",
+          "missed",
+          "the task has not run since it was registered; a run missed while the machine was off is not made up",
+          "yes"
+        ],
+        [
+          "KC-F07-Overlap",
+          "running too long",
+          "running too long",
+          "a new run was refused because the last one is still running (event 322)",
+          "yes"
+        ],
+        [
+          "KC-F08-TimeLimit",
+          "failed",
+          "failed",
+          "the run was stopped at its time limit",
+          "yes"
+        ],
+        [
+          "KC-F09-LateInput",
+          "silent failure",
+          "silent failure",
+          "the input file arrived after the run started, and the job exited zero without it",
+          "yes"
+        ],
+        [
+          "KC-F10-FullDisk",
+          "failed",
+          "failed",
+          "the volume that holds the output is full",
+          "yes"
+        ],
+        [
+          "KC-F11-ExecutionPolicy",
+          "failed",
+          "failed",
+          "the execution policy AllSigned refused the unsigned script",
+          "yes"
+        ],
+        [
+          "KC-F12-EmptyFile",
+          "silent failure",
+          "silent failure",
+          "the file has 0 rows, fewer than the 1 expected",
+          "yes"
+        ]
+      ],
+      "source": "evidence/ci/tasks-48476493048/task-lab/task-report.json"
     }
   }
 }

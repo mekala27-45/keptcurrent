@@ -1,0 +1,761 @@
+{
+  "proved_at": "2026-12-10T05:26:57Z",
+  "main_commit": "d238129909e69f1a4a889449ae00a966a8b22bff",
+  "answers_commit": "9b35bc60f8a10685fa04bdfcb45e8169521327ea",
+  "host": "vm",
+  "tools": {
+    "python": "3.13.18",
+    "os": "Linux 6.18.44-fc-v1478",
+    "powershell": "7.7.1 Pester 5.9.0"
+  },
+  "groups": [
+    "powershell",
+    "python",
+    "sql"
+  ],
+  "rescans": {},
+  "items": [
+    {
+      "item": "PS01",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS01"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS01"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS01"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS02",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS02"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS02"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS02"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS03",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS03"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS03"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS03"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS04",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS04"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS04"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS04"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS05",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS05"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS05"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS05"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS06",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS06"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS06"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS06"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS07",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS07"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS07"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS07"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS08",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS08"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS08"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS08"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS09",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS09"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS09"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS09"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS10",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS10"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS10"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS10"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS11",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS11"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS11"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS11"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS12",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS12"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS12"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS12"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS13",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS13"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS13"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS13"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS14",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS14"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS14"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS14"
+      },
+      "ok": true
+    },
+    {
+      "item": "PS15",
+      "group": "powershell",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS15"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PS15"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PS15"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY01",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY01"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY01"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY01"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY02",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY02"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY02"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY02"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY03",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY03"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY03"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY03"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY04",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY04"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY04"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY04"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY05",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY05"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY05"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY05"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY06",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY06"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY06"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY06"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY07",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY07"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY07"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY07"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY08",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY08"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY08"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY08"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY09",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY09"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY09"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY09"
+      },
+      "ok": true
+    },
+    {
+      "item": "PY10",
+      "group": "python",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY10"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL PY10"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS PY10"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL01",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL01"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL01"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL01"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL02",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL02"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL02"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL02"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL03",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL03"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL03"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL03"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL04",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL04"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL04"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL04"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL05",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL05"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL05"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL05"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL06",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL06"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL06"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL06"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL07",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL07"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL07"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL07"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL08",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL08"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL08"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL08"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL09",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL09"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL09"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL09"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL10",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL10"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL10"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL10"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL11",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL11"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL11"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL11"
+      },
+      "ok": true
+    },
+    {
+      "item": "SQL12",
+      "group": "sql",
+      "starter": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL12"
+      },
+      "wrong": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "first_line": "FAIL SQL12"
+      },
+      "answer": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "first_line": "PASS SQL12"
+      },
+      "ok": true
+    }
+  ],
+  "ok": 37,
+  "total": 37
+}

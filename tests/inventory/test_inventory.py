@@ -6,7 +6,11 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import pytest
 import yaml
+
+# The inventory describes main, where every planted item is still in place. The answers branch fixes them.
+pytestmark = pytest.mark.planted
 
 ROOT = Path(__file__).resolve().parents[2]
 ITEMS = yaml.safe_load((ROOT / "inventory" / "planted.yaml").read_text(encoding="utf-8"))["items"]
@@ -44,7 +48,7 @@ def test_every_code_anchor_appears_exactly_once_in_its_file() -> None:
 
 def test_every_dependency_version_is_declared_or_locked() -> None:
     for item in ITEMS:
-        if item["type"] != "dependency":
+        if item["type"] != "dependency" or item.get("state") == "fixed":
             continue
         unit = ROOT / "estate" / item["unit"]
         texts = [

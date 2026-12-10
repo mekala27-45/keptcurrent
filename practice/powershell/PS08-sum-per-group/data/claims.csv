@@ -1,0 +1,6 @@
+claim_ref,provider_id,amount
+C1,PRV0001,10.50
+C2,PRV0002,4.00
+C3,PRV0001,0.25
+C4,PRV0003,100.00
+C5,PRV0002,6.00

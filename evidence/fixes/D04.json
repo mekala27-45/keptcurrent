@@ -1,0 +1,51 @@
+{
+ "id": "D04",
+ "branch": "fix/D04-eligibility-snakeyaml",
+ "items": [
+  "DEP-04",
+  "EA-03"
+ ],
+ "test": {
+  "kind": "maven",
+  "select": "EligibilityApiTest#uploadedYamlCannotBuildArbitraryTypes"
+ },
+ "test_commit": "4cd34be48ba94a23d6fe15ad87ad6b0647492524",
+ "fix_commit": "3a938c9eafa9df89d84c14a4194230448ad18a53",
+ "test_failed_before": true,
+ "test_passed_after": true,
+ "unit_suite_after": {
+  "passed": true,
+  "tests": 11,
+  "failures": 0,
+  "runtime": "openjdk version \"17.0.21.1\" 2026-11-17"
+ },
+ "rescan": {
+  "ran": true,
+  "scanners": [
+   "gitleaks v8.30.1",
+   "grype v0.122.1",
+   "osv-scanner v2.7.1",
+   "semgrep 1.189.0",
+   "spotbugs 4.10.5 with findsecbugs 1.14.0"
+  ],
+  "items_still_reported": [],
+  "clean": true,
+  "found_by_any_scanner": [
+   "DEP-10",
+   "EA-01",
+   "EA-02",
+   "EA-04",
+   "EA-05",
+   "EA-06",
+   "EA-07",
+   "EA-08",
+   "EA-09",
+   "EA-10",
+   "EA-11",
+   "EA-12"
+  ]
+ },
+ "verified": true,
+ "verified_at": "2026-12-10T04:58:27Z",
+ "before_output_tail": " with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41287 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\n"
+}
