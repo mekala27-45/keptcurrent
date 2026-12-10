@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.view.RedirectView;
+import org.springframework.web.util.HtmlUtils;
 
 @RestController
 public class ClaimController {
@@ -46,7 +47,7 @@ public class ClaimController {
 
     @GetMapping("/claims/search")
     public List<Claim> search(@RequestParam String member) {
-        LOG.info("claim search for member " + member);
+        LOG.info("claim search for member {}", member.replaceAll("[\\r\\n]", "_"));
         return claims.findByMember(member);
     }
 
@@ -65,12 +66,13 @@ public class ClaimController {
     public void summary(@PathVariable long id, HttpServletResponse response) throws IOException {
         Claim claim = claims.findById(id);
         response.setContentType("text/html");
-        response.getWriter().write("<html><body><h1>Claim for " + claim.getMemberName()
-                + "</h1><p>Status " + claim.getStatus() + "</p></body></html>");
+        response.getWriter().write("<html><body><h1>Claim for " + HtmlUtils.htmlEscape(claim.getMemberName())
+                + "</h1><p>Status " + HtmlUtils.htmlEscape(claim.getStatus()) + "</p></body></html>");
     }
 
     @GetMapping("/claims/done")
     public RedirectView done(@RequestParam(defaultValue = "/") String next) {
-        return new RedirectView(next);
+        boolean local = next.startsWith("/") && !next.startsWith("//") && !next.contains("\\");
+        return new RedirectView(local ? next : "/");
     }
 }

@@ -1,4 +1,7 @@
-# PS09: Find the newest file matching a pattern. Replace the body; keep the name and the parameters.
-function Get-NewestFile { param([Parameter(Mandatory)] [string] $Path, [string] $Filter = '*')
-    throw 'not done yet'
+# PS09 reference answer
+function Get-NewestFile {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string] $Path, [string] $Filter = '*')
+    $f = Get-ChildItem -LiteralPath $Path -Filter $Filter -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if ($f) { $f.FullName } else { $null }
 }

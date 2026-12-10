@@ -1,4 +1,8 @@
-# PS01: Count errors per hour in a log. Replace the body; keep the name and the parameters.
-function Get-ErrorCountByHour { param([Parameter(Mandatory)] [string] $Path)
-    throw 'not done yet'
+# PS01 reference answer
+function Get-ErrorCountByHour {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string] $Path)
+    Get-Content -LiteralPath $Path | Where-Object { $_ -match '^\S+ ERROR ' } |
+        Group-Object { ([datetime]($_ -split ' ')[0]).ToString('yyyy-MM-dd HH:00') } | Sort-Object Name |
+        ForEach-Object { [pscustomobject]@{ Hour = $_.Name; Count = $_.Count } }
 }

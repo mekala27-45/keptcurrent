@@ -14,6 +14,6 @@ public class MemberLookup {
     }
 
     public List<String> plansFor(String memberId) {
-        return jdbc.queryForList("SELECT plan_code FROM member_plan WHERE member_id = '" + memberId + "'", String.class);
+        return jdbc.queryForList("SELECT plan_code FROM member_plan WHERE member_id = ?", String.class, memberId);
     }
 }

@@ -1,5 +1,12 @@
-"""PY10: Validate an argument. Replace the body; keep the name and the arguments."""
+"""PY10 reference answer."""
+
+import re
+from pathlib import Path
+
+CODE = re.compile(r"PARTNER\d{2}")
 
 
 def partner_folder(root, partner):
-    raise NotImplementedError("not done yet")
+    if not CODE.fullmatch(partner or ""):
+        raise ValueError(f"not a partner code: {partner!r}")
+    return Path(root) / partner

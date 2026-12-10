@@ -1,4 +1,6 @@
-# PS12: Read log lines since a time. Replace the body; keep the name and the parameters.
-function Get-LogLineSince { param([Parameter(Mandatory)] [string] $Path, [Parameter(Mandatory)] [datetime] $Since, [string] $Pattern = '.')
-    throw 'not done yet'
+# PS12 reference answer
+function Get-LogLineSince {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string] $Path, [Parameter(Mandatory)] [datetime] $Since, [string] $Pattern = '.')
+    Get-Content -LiteralPath $Path | Where-Object { [datetime](($_ -split ' ')[0]) -ge $Since -and $_ -match $Pattern }
 }

@@ -1,4 +1,11 @@
-# PS14: Build an SFTP batch file safely. Replace the body; keep the name and the parameters.
-function New-BatchFile { param([Parameter(Mandatory)] [string[]] $Files, [Parameter(Mandatory)] [string] $RemoteDir, [Parameter(Mandatory)] [string] $Path)
-    throw 'not done yet'
+# PS14 reference answer
+function New-BatchFile {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [string[]] $Files,
+        [Parameter(Mandatory)] [ValidatePattern('^/[A-Za-z0-9/_-]*$')] [string] $RemoteDir,
+        [Parameter(Mandatory)] [string] $Path
+    )
+    $lines = @("cd $RemoteDir") + ($Files | ForEach-Object { 'put "' + $_ + '"' }) + @('bye')
+    Set-Content -LiteralPath $Path -Value $lines -Encoding ascii
 }

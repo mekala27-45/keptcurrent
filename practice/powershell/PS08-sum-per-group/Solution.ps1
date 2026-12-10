@@ -1,4 +1,10 @@
-# PS08: Parse a CSV and sum per group. Replace the body; keep the name and the parameters.
-function Measure-PaidByProvider { param([Parameter(Mandatory)] [string] $Path)
-    throw 'not done yet'
+# PS08 reference answer
+function Measure-PaidByProvider {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string] $Path)
+    Import-Csv -LiteralPath $Path | Group-Object provider_id | Sort-Object Name | ForEach-Object {
+        $total = [decimal]0
+        foreach ($row in $_.Group) { $total += [decimal]::Parse($row.amount, [cultureinfo]::InvariantCulture) }
+        [pscustomobject]@{ Provider = $_.Name; Total = $total }
+    }
 }

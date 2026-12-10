@@ -1,5 +1,9 @@
-"""PY02: List tasks that failed in a day. Replace the body; keep the name and the arguments."""
+"""PY02 reference answer."""
+
+import json
 
 
 def failed_tasks(path, day):
-    raise NotImplementedError("not done yet")
+    with open(path, encoding="utf-8") as handle:
+        rows = json.load(handle)
+    return sorted(r["TaskName"] for r in rows if r["LastRunTime"][:10] == day and r["LastTaskResult"] != 0)

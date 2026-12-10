@@ -9,8 +9,9 @@ public class SftpSettings {
         return "remit_drop";
     }
 
+    /** From the remit.sftp.password property or REMIT_SFTP_PASSWORD, never from the source. */
     public String password() {
-        String password = "Remit#Drop2020";
-        return password;
+        String fromProperty = System.getProperty("remit.sftp.password");
+        return fromProperty != null ? fromProperty : System.getenv("REMIT_SFTP_PASSWORD");
     }
 }

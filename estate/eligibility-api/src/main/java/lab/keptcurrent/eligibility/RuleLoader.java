@@ -7,6 +7,7 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 @Component
 public class RuleLoader {
@@ -16,7 +17,7 @@ public class RuleLoader {
     }
 
     public Object loadUploaded(String yaml) {
-        return new Yaml().load(yaml);
+        return new Yaml(new SafeConstructor()).load(yaml);
     }
 
     @SuppressWarnings("unchecked")

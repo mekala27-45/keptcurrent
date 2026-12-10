@@ -13,8 +13,8 @@ public final class FileChecksum {
 
     public static String of(Path file) throws IOException {
         try {
-            MessageDigest md5 = MessageDigest.getInstance("MD5");
-            byte[] digest = md5.digest(Files.readAllBytes(file));
+            MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+            byte[] digest = sha256.digest(Files.readAllBytes(file));
             return String.format("%0" + (digest.length * 2) + "x", new BigInteger(1, digest));
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);

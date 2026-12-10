@@ -1,7 +1,13 @@
-"""PY04: Retry with a pause. Replace the body; keep the name and the arguments."""
+"""PY04 reference answer."""
 
 import time
 
 
 def with_retry(fn, attempts=3, delay=1.0, sleep=time.sleep):
-    raise NotImplementedError("not done yet")
+    for attempt in range(1, attempts + 1):
+        try:
+            return fn()
+        except Exception:
+            if attempt == attempts:
+                raise
+            sleep(delay)

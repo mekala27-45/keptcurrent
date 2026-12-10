@@ -92,8 +92,14 @@ class RemitBatchTest {
 
     @Test
     void sftpSettingsAreComplete() {
-        SftpSettings s = new SftpSettings();
-        assertTrue(!s.host().isEmpty() && !s.user().isEmpty() && !s.password().isEmpty());
+        // The password is no longer in the source; the test supplies it the way the runtime would.
+        System.setProperty("remit.sftp.password", "test-only-value");
+        try {
+            SftpSettings s = new SftpSettings();
+            assertTrue(!s.host().isEmpty() && !s.user().isEmpty() && !s.password().isEmpty());
+        } finally {
+            System.clearProperty("remit.sftp.password");
+        }
     }
 
     @Test

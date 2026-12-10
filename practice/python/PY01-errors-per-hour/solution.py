@@ -1,5 +1,14 @@
-"""PY01: Count errors per hour in a log. Replace the body; keep the name and the arguments."""
+"""PY01 reference answer."""
+
+from collections import Counter
+from datetime import datetime
 
 
 def errors_per_hour(path):
-    raise NotImplementedError("not done yet")
+    counts = Counter()
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            stamp, level = line.split(" ", 2)[:2]
+            if level == "ERROR":
+                counts[datetime.fromisoformat(stamp).strftime("%Y-%m-%d %H:00")] += 1
+    return sorted(counts.items())

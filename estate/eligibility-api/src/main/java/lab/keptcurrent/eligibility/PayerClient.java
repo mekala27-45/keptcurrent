@@ -2,11 +2,14 @@ package lab.keptcurrent.eligibility;
 
 import org.springframework.stereotype.Component;
 
+/** The payer API key comes from the payer.api.key property or PAYER_API_KEY, never from the source. */
 @Component
 public class PayerClient {
-    private static final String PAYER_API_KEY = "kc-payer-7f3a9c2e5b1d4e8f9a0b6c3d";
-
     public String authorizationHeader() {
-        return "ApiKey " + PAYER_API_KEY;
+        String key = System.getProperty("payer.api.key");
+        if (key == null) {
+            key = System.getenv().getOrDefault("PAYER_API_KEY", "");
+        }
+        return "ApiKey " + key;
     }
 }

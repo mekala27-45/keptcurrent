@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.HtmlUtils;
 
 @RestController
 public class EligibilityController {
@@ -35,7 +36,7 @@ public class EligibilityController {
     @PostMapping(value = "/eligibility", consumes = "application/xml")
     public EligibilityRequest check(@RequestBody String xml) throws Exception {
         EligibilityRequest request = reader.read(xml);
-        LOG.info("eligibility check for member " + request.memberId() + " payer " + request.payerId());
+        LOG.info("eligibility check for member {} payer {}", oneLine(request.memberId()), oneLine(request.payerId()));
         return request;
     }
 
@@ -48,16 +49,26 @@ public class EligibilityController {
     public void card(@PathVariable String memberId, @RequestParam String name, HttpServletResponse response)
             throws IOException {
         response.setContentType("text/html");
-        response.getWriter().write("<html><body><h1>Member card</h1><p>" + name + "</p></body></html>");
+        response.getWriter().write("<html><body><h1>Member card</h1><p>" + HtmlUtils.htmlEscape(name) + "</p></body></html>");
     }
 
     @GetMapping("/rules/{name}")
     public String rule(@PathVariable String name) throws IOException {
-        return Files.readString(new File(rulesDir, name).toPath());
+        File base = rulesDir.getCanonicalFile();
+        File file = new File(base, name).getCanonicalFile();
+        if (!file.toPath().startsWith(base.toPath())) {
+            throw new IllegalArgumentException("rule name leaves the rules folder");
+        }
+        return Files.readString(file.toPath());
     }
 
     @GetMapping("/eligibility/return")
     public void returnTo(@RequestParam String to, HttpServletResponse response) throws IOException {
-        response.sendRedirect(to);
+        boolean local = to.startsWith("/") && !to.startsWith("//") && !to.contains("\\");
+        response.sendRedirect(local ? to : "/");
+    }
+
+    private static String oneLine(String value) {
+        return value == null ? "" : value.replaceAll("[\\r\\n]", "_");
     }
 }

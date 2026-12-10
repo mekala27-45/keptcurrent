@@ -1,5 +1,13 @@
-"""PY08: Parse a CSV and sum per group. Replace the body; keep the name and the arguments."""
+"""PY08 reference answer."""
+
+import csv
+from collections import defaultdict
+from decimal import Decimal
 
 
 def paid_by_provider(path):
-    raise NotImplementedError("not done yet")
+    totals = defaultdict(Decimal)
+    with open(path, newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            totals[row["provider_id"]] += Decimal(row["amount"])
+    return sorted(totals.items())

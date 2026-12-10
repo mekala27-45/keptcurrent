@@ -1,3 +1,3 @@
 -- SQL07: Make a filter able to use an index
--- Write your answer below, keywords in uppercase.
-SELECT 'not done yet' AS answer;
+-- reference answer
+SELECT claim_id, claim_ref FROM dbo.claim WHERE claim_ref LIKE 'CLM-00000012%';

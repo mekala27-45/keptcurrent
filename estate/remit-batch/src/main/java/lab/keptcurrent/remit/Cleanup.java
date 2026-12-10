@@ -1,6 +1,7 @@
 package lab.keptcurrent.remit;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.Stream;
@@ -17,6 +18,7 @@ public class Cleanup {
                 }
             }
         } catch (IOException e) {
+            throw new UncheckedIOException("cannot clean up " + folder, e);
         }
         return removed;
     }
