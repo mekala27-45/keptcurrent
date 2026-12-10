@@ -57,7 +57,7 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.local_only": {
-      "value": 7,
+      "value": 6,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
@@ -67,7 +67,7 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.ran": {
-      "value": 10,
+      "value": 11,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
@@ -683,6 +683,38 @@
           30,
           "23 of 23 found on main, gone after",
           "25fbdb8"
+        ],
+        [
+          "powershell",
+          "Windows runner",
+          15,
+          15,
+          "not part of this check",
+          "7001440"
+        ],
+        [
+          "python",
+          "Windows runner",
+          10,
+          10,
+          "not part of this check",
+          "7001440"
+        ],
+        [
+          "sql",
+          "Windows runner",
+          12,
+          12,
+          "not part of this check",
+          "7001440"
+        ],
+        [
+          "java",
+          "Linux runner",
+          30,
+          30,
+          "23 of 23 found on main, gone after",
+          "7001440"
         ]
       ],
       "source": "evidence/practice"

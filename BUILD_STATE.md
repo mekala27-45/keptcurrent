@@ -18,7 +18,7 @@ Phase 1, steps 1 to 9 done or recorded as not done, on 2026-12-10:
 8. The practice folder: 15 PowerShell, 10 Python and 12 SQL drills, checks for the 30 Java practice findings, 20 scenario cards, a Windows setup page. Reference answers on the `answers` branch.
 9. The results page rendered to `site/index.html`, the ledger, the status note `records/status/2026-12-10.md`, and the tag v0.1.0.
 
-Not built in Phase 1, by the cut order or by time: CodeQL; reference fixes for the practice findings outside the Java units. The results page is built but not live: GitHub Pages must be set to deploy from GitHub Actions in the repository settings, then the pages workflow run by hand.
+Not built in Phase 1, by the cut order or by time: CodeQL; reference fixes for the practice findings outside the Java units; the practice issues, whose texts wait in `practice/ISSUES.md`. The results page is built but not live: GitHub Pages must be set to deploy from GitHub Actions in the repository settings, then the pages workflow run by hand.
 
 ## Next
 

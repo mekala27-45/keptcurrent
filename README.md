@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 10 capabilities ran, 7 ran here only, 9 are not built yet, out of 26.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 11 capabilities ran, 6 ran here only, 9 are not built yet, out of 26.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 5 | Twelve worked fixes with tests, rescans and change records | local only | session linux machine, throwaway worktrees | `evidence/fixes/pull-requests.json` |
 | 6 | Scheduled task monitor catching planted failures | ran | github actions | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
 | 7 | SQL Server tuning measured before and after | ran | github actions | `evidence/ci/sql-48475935819/run.json` |
-| 8 | Practice folder with checkers and setup page | local only | session machine, SQL Server 2022 Developer container | `evidence/practice/java-2026-12-10.json` |
+| 8 | Practice folder with checkers and setup page | ran | github actions | `evidence/ci/practice-48485951546/run.json` |
 | 8 | Reference fixes for practice findings outside the Java units | not built |  |  |
 | 9 | Results page rendered from the manifest | local only | session machine; not published, GitHub Pages is not switched on | `site/index.html` |
 | 10 | SFTP failure drills and runbook | not built |  |  |
@@ -212,6 +212,10 @@ The reference answers are on the `answers` branch and never on main. Every check
 | python | session | 10 | 10 | not part of this check | 9b35bc6 |
 | sql | session | 12 | 12 | not part of this check | 9b35bc6 |
 | java | session | 30 | 30 | 23 of 23 found on main, gone after | 25fbdb8 |
+| powershell | Windows runner | 15 | 15 | not part of this check | 7001440 |
+| python | Windows runner | 10 | 10 | not part of this check | 7001440 |
+| sql | Windows runner | 12 | 12 | not part of this check | 7001440 |
+| java | Linux runner | 30 | 30 | 23 of 23 found on main, gone after | 7001440 |
 
 ## How it was built
 
