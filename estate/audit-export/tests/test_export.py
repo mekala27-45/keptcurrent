@@ -54,6 +54,13 @@ def test_summary_lists_members():
     assert "Pat Example" in export.summary_html("PARTNER01", ROWS)
 
 
+def test_compress_passes_the_path_as_one_argument(tmp_path):
+    path = tmp_path / "claims export.csv"
+    path.write_text("claim_ref\n")
+    out = export.compress(str(path))
+    assert os.path.exists(out) and out.endswith("claims export.csv.gz")
+
+
 def installed(name):
     from importlib.metadata import version
 

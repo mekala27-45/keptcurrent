@@ -13,6 +13,8 @@ items:
   severity: very high
   kind: worked
   check: ci01
+  state: fixed
+  fixed_by: F01
 - id: CI-02
   unit: claims-intake
   type: code
@@ -43,6 +45,8 @@ items:
   severity: high
   kind: worked
   check: ci04
+  state: fixed
+  fixed_by: F02
 - id: CI-05
   unit: claims-intake
   type: code
@@ -123,6 +127,8 @@ items:
   severity: high
   kind: worked
   check: ea01
+  state: fixed
+  fixed_by: F03
 - id: EA-02
   unit: eligibility-api
   type: code
@@ -141,8 +147,11 @@ items:
   class: unsafe-deserialization
   cwe: CWE-502
   severity: very high
-  kind: practice
+  kind: worked
   check: ea03
+  state: fixed
+  fixed_by: D04
+  note: closed by the snakeyaml 2.7 upgrade, whose default loader refuses global tags; the call site was not changed
 - id: EA-04
   unit: eligibility-api
   type: code
@@ -243,6 +252,8 @@ items:
   severity: medium
   kind: worked
   check: rb01
+  state: fixed
+  fixed_by: F04
 - id: RB-02
   unit: remit-batch
   type: code
@@ -253,6 +264,8 @@ items:
   severity: very high
   kind: worked
   check: rb02
+  state: fixed
+  fixed_by: F05
 - id: RB-03
   unit: remit-batch
   type: code
@@ -373,6 +386,8 @@ items:
   severity: high
   kind: worked
   check: ae02
+  state: fixed
+  fixed_by: F06
 - id: AE-03
   unit: audit-export
   type: code
@@ -705,6 +720,8 @@ items:
   severity: very high
   kind: worked
   case: direct upgrade
+  state: fixed
+  fixed_by: D01
 - id: DEP-02
   unit: claims-intake
   type: dependency
@@ -723,6 +740,8 @@ items:
   severity: very high
   kind: worked
   case: transitive pinned through dependency management
+  state: fixed
+  fixed_by: D02
 - id: DEP-03
   unit: claims-intake
   type: dependency
@@ -740,6 +759,8 @@ items:
   severity: high
   kind: worked
   case: exclusion
+  state: fixed
+  fixed_by: D03
 - id: DEP-04
   unit: eligibility-api
   type: dependency
@@ -757,6 +778,8 @@ items:
   severity: high
   kind: worked
   case: upgrade that breaks a caller
+  state: fixed
+  fixed_by: D04
 - id: DEP-05
   unit: audit-export
   type: dependency

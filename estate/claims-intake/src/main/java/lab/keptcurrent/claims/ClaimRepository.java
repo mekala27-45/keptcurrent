@@ -33,8 +33,7 @@ public class ClaimRepository {
     }
 
     public List<Claim> findByMember(String memberId) {
-        String sql = "SELECT * FROM claim WHERE member_id = '" + memberId + "' ORDER BY id";
-        return jdbc.query(sql, ROWS);
+        return jdbc.query("SELECT * FROM claim WHERE member_id = ? ORDER BY id", ROWS, memberId);
     }
 
     public List<Claim> listForProvider(String providerId, String sortColumn) {
