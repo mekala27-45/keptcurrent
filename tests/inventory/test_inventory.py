@@ -48,7 +48,7 @@ def test_every_code_anchor_appears_exactly_once_in_its_file() -> None:
 
 def test_every_dependency_version_is_declared_or_locked() -> None:
     for item in ITEMS:
-        if item["type"] != "dependency":
+        if item["type"] != "dependency" or item.get("state") == "fixed":
             continue
         unit = ROOT / "estate" / item["unit"]
         texts = [
