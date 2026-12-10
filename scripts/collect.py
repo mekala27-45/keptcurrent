@@ -228,7 +228,37 @@ def policy(part: Part) -> None:
     )
 
 
-AREAS = {"estate": estate, "scan": scan, "policy": policy}
+def sql(part: Part) -> None:
+    sources = [("session container", ROOT / "evidence" / "sql" / "tunings.json")]
+    for label, folder in (("Linux runner container", "linux"), ("Windows runner LocalDB", "windows")):
+        found = sorted((ROOT / "evidence" / "ci").glob(f"sql-*/sql-{folder}/tunings.json"))
+        if found:
+            sources.append((label, found[-1]))
+    rows: list[list[Any]] = []
+    for label, path in sources:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for r in data["tunings"]:
+            b, a = r["before"], r["after"]
+            rows.append([r["id"], r["pattern"], label, b["reads"], a["reads"], r["cut"], b["elapsed_ms"], a["elapsed_ms"],
+                         "yes" if r["kept_result"] else "no",
+                         ", ".join(b["operators"]) + " to " + ", ".join(a["operators"])])
+        if label == "session container":
+            server = data["server"]
+            part.value("sql.server", server["version"], "text", rel(path))
+            part.value("sql.claims", server["claims"], "int", rel(path))
+            part.value("sql.payments", server["payments"], "int", rel(path))
+            part.value("sql.worked", len(data["tunings"]), "int", rel(path))
+    part.table(
+        "sql.tunings",
+        ["Piece", "Pattern", "Where", "Reads before", "Reads after", "Cut", "Elapsed ms before", "Elapsed ms after",
+         "Same result", "Plan"],
+        ["text", "text", "text", "int", "int", "pct1", "float1", "float1", "text", "text"],
+        rows,
+        rel(sources[0][1]),
+    )
+
+
+AREAS = {"estate": estate, "scan": scan, "policy": policy, "sql": sql}
 
 
 def main(argv: list[str]) -> int:

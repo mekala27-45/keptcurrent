@@ -47,12 +47,12 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.local_only": {
-      "value": 4,
+      "value": 5,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.not_built": {
-      "value": 13,
+      "value": 12,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
@@ -125,6 +125,26 @@
       "value": "AE-06, CI-06, CI-11, DP-03, EA-03, MP-02, MP-03, PS-03, PS-05, RB-06, RB-08, RB-09, RB-10, RE-03, RE-04, RE-05, RE-06, RS-01, RS-02, RS-03",
       "format": "text",
       "source": "evidence/scorecard/20261210-b.json"
+    },
+    "sql.claims": {
+      "value": 400000,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.payments": {
+      "value": 350000,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.server": {
+      "value": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) ",
+      "format": "text",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.worked": {
+      "value": 3,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
     }
   },
   "tables": {
@@ -657,6 +677,71 @@
         ]
       ],
       "source": "evidence/scorecard/20261210-b.json"
+    },
+    "sql.tunings": {
+      "columns": [
+        "Piece",
+        "Pattern",
+        "Where",
+        "Reads before",
+        "Reads after",
+        "Cut",
+        "Elapsed ms before",
+        "Elapsed ms after",
+        "Same result",
+        "Plan"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "int",
+        "int",
+        "pct1",
+        "float1",
+        "float1",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "S01",
+          "a predicate that cannot use an index",
+          "session container",
+          648,
+          21,
+          0.9676,
+          54.0,
+          1.0,
+          "yes",
+          "Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S02",
+          "a hidden type conversion",
+          "session container",
+          1071,
+          27,
+          0.9748,
+          100.0,
+          0.0,
+          "yes",
+          "Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort"
+        ],
+        [
+          "S03",
+          "a missing index",
+          "session container",
+          1261,
+          3,
+          0.9976,
+          19.0,
+          0.0,
+          "yes",
+          "Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ]
+      ],
+      "source": "evidence/sql/tunings.json"
     }
   }
 }

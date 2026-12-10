@@ -109,7 +109,11 @@ capabilities:
     step: 6
   sql_tuning:
     capability: SQL Server tuning measured before and after
-    status: not built
+    status: local only
+    date: "2026-12-10"
+    where: session machine, SQL Server 2022 Developer container
+    evidence: evidence/sql/tunings.json
+    note: "Three worked tunings measured with plans; the seven practice pieces were checked against reference answers that live only on the answers branch."
     step: 7
   practice:
     capability: Practice folder with checkers and setup page

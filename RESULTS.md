@@ -20,7 +20,7 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 4 | Known exploited list and exploit prediction scores | local only | 2026-12-10 | `evidence/feeds/feeds.lock.json` |
 | 5 | Twelve worked fixes with tests, rescans and change records | not done |  |  |
 | 6 | Scheduled task monitor catching planted failures | not done |  |  |
-| 7 | SQL Server tuning measured before and after | not done |  |  |
+| 7 | SQL Server tuning measured before and after | local only | 2026-12-10 | `evidence/sql/tunings.json` |
 | 8 | Practice folder with checkers and setup page | not done |  |  |
 | 9 | Public results page | not done |  |  |
 | 10 | SFTP failure drills and runbook | not done |  |  |
@@ -39,3 +39,4 @@ Notes:
 - A scan that did not run fails the job: Seven tests pin it: missing SARIF, SARIF with no runs, a missing scanner, an unexpected exit code, an empty Grype database, a changed rule pack, and the scan command exiting non zero. They run in the ci workflow on every push.
 - One findings store from SARIF, with stable fingerprints: Two local scans kept every finding id (evidence/scans/20261210-a.json and 20261210-b.json); the runner ingested its own scan into a fresh store.
 - Scanner scorecard against the inventory, as sets: The runner and the session machine found the same 73 of 93 planted items and missed the same 20.
+- SQL Server tuning measured before and after: Three worked tunings measured with plans; the seven practice pieces were checked against reference answers that live only on the answers branch.

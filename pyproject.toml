@@ -11,6 +11,7 @@ dependencies = [
 ]
 
 [dependency-groups]
+sql = ["pyodbc>=5.2"]
 dev = [
   "mypy>=1.13",
   "pytest>=8.3",
@@ -33,13 +34,13 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-packages = ["core", "scripts", "scan", "policy"]
+packages = ["core", "scripts", "scan", "policy", "ops.sqltools"]
 mypy_path = "."
 explicit_package_bases = true
 exclude = ["estate/", "dashboard/", "scan/tools/", "scan/work/"]
 
 [[tool.mypy.overrides]]
-module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*"]
+module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*", "pyodbc"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

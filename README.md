@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 8 capabilities ran, 4 ran here only, 13 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 8 capabilities ran, 5 ran here only, 12 are not built yet, out of 25.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
 | 5 | Twelve worked fixes with tests, rescans and change records | not built |  |  |
 | 6 | Scheduled task monitor catching planted failures | not built |  |  |
-| 7 | SQL Server tuning measured before and after | not built |  |  |
+| 7 | SQL Server tuning measured before and after | local only | session machine, SQL Server 2022 Developer container | `evidence/sql/tunings.json` |
 | 8 | Practice folder with checkers and setup page | not built |  |  |
 | 9 | Public results page | not built |  |  |
 | 10 | SFTP failure drills and runbook | not built |  |  |
@@ -139,6 +139,16 @@ The feeds behind the priority, locked by digest:
 | kev.json.gz | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json | 1,821 | 2026-12-10T04:27:44Z | 7228122a57127d8b |
 | osv-records.json.gz | https://api.osv.dev/v1/vulns/<id> | 1,270 | 2026-12-10T04:27:44Z | 011f5c5e5f169e1a |
 
+## SQL Server tuning
+
+A schema of claims, members, providers and payments with 400,000 generated claims and 350,000 payments, on Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) . Ten slow or wrong pieces sit in `ops/sql/slow/`; 3 are tuned here and the rest are practice. Each tuning runs once to warm the cache and five times measured; reads are from the last run, times are medians, and the result must be the same before and after. Plans are kept as `.sqlplan` files beside the numbers.
+
+| Piece | Pattern | Where | Reads before | Reads after | Cut | Elapsed ms before | Elapsed ms after | Same result | Plan |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| S01 | a predicate that cannot use an index | session container | 648 | 21 | 96.8% | 54.0 | 1.0 | yes | Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S02 | a hidden type conversion | session container | 1,071 | 27 | 97.5% | 100.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
+| S03 | a missing index | session container | 1,261 | 3 | 99.8% | 19.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
@@ -158,7 +168,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 - Twelve worked fixes with tests, rescans and change records
 - Scheduled task monitor catching planted failures
-- SQL Server tuning measured before and after
 - Practice folder with checkers and setup page
 - Public results page
 - SFTP failure drills and runbook

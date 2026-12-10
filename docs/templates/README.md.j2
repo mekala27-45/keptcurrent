@@ -66,6 +66,14 @@ The feeds behind the priority, locked by digest:
 {{ table('priority.feeds') }}
 
 {% endif %}
+{% if has('sql.tunings') %}
+## SQL Server tuning
+
+A schema of claims, members, providers and payments with {{ v('sql.claims') }} generated claims and {{ v('sql.payments') }} payments, on {{ v('sql.server') }}. Ten slow or wrong pieces sit in `ops/sql/slow/`; {{ v('sql.worked') }} are tuned here and the rest are practice. Each tuning runs once to warm the cache and five times measured; reads are from the last run, times are medians, and the result must be the same before and after. Plans are kept as `.sqlplan` files beside the numbers.
+
+{{ table('sql.tunings') }}
+
+{% endif %}
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
