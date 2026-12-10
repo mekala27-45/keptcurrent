@@ -1,0 +1,7 @@
+# gates run locally, 2026-12-10T03:17:18Z, commit before step 1
+pass  claims: 2 documents match the manifest and the ledger
+pass  dashes: 32 files, no em or en dash
+pass  statement: present on 9 surfaces
+pass  company: 32 files, named only in the statement
+pass  identifiers: 32 files, no real identifier
+pass  pins: 3 pins, all by hash or digest and listed

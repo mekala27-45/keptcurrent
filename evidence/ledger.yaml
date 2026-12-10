@@ -1,0 +1,107 @@
+# One entry per capability. status: ran, local only, not built.
+# ran or local only needs a date and an evidence file that exists.
+# ran on github actions also needs the workflow run.
+capabilities:
+  gates:
+    capability: Commit gates (dashes, statement, company, identifiers, pins, claims)
+    status: local only
+    step: 1
+    date: "2026-12-10"
+    where: session linux machine
+    evidence: evidence/gates/local-step1.txt
+  ci_linux:
+    capability: Continuous integration on the Linux runner
+    status: not built
+    step: 1
+  ci_windows:
+    capability: Continuous integration on the Windows runner
+    status: not built
+    step: 1
+  estate:
+    capability: Ten estate units that build and pass their tests
+    status: not built
+    step: 2
+  inventory:
+    capability: Planted inventory, the truth scans are scored against
+    status: not built
+    step: 2
+  scanners_pinned:
+    capability: Scanners pinned to versions and verified by checksum
+    status: not built
+    step: 3
+  failed_scan_fails:
+    capability: A scan that did not run fails the job
+    status: not built
+    step: 3
+  findings_store:
+    capability: One findings store from SARIF, with stable fingerprints
+    status: not built
+    step: 3
+  scorecard:
+    capability: Scanner scorecard against the inventory, as sets
+    status: not built
+    step: 3
+  policy_status:
+    capability: Policy, statuses per unit and grace periods
+    status: not built
+    step: 4
+  mitigations:
+    capability: Written mitigations with approver and expiry
+    status: not built
+    step: 4
+  priority_feeds:
+    capability: Known exploited list and exploit prediction scores
+    status: not built
+    step: 4
+  worked_fixes:
+    capability: Twelve worked fixes with tests, rescans and change records
+    status: not built
+    step: 5
+  tasks_monitor:
+    capability: Scheduled task monitor catching planted failures
+    status: not built
+    step: 6
+  sql_tuning:
+    capability: SQL Server tuning measured before and after
+    status: not built
+    step: 7
+  practice:
+    capability: Practice folder with checkers and setup page
+    status: not built
+    step: 8
+  results_page:
+    capability: Public results page
+    status: not built
+    step: 9
+  transfers:
+    capability: SFTP failure drills and runbook
+    status: not built
+    step: 10
+  migrations:
+    capability: Three migrations with parity test and records
+    status: not built
+    step: 11
+  assist:
+    capability: Assisted remediation with guardrails, measured
+    status: not built
+    step: 12
+  nightly:
+    capability: Nightly scan job with one issue per changed unit
+    status: not built
+    step: 13
+  owner_labs:
+    capability: Owner lab guides and starter files
+    status: not built
+    step: 14
+  records:
+    capability: Runbooks, contacts and the term map
+    status: not built
+    step: 15
+  dashboard:
+    capability: Dashboard from the manifest
+    status: not built
+    step: 16
+  video:
+    capability: Demo video
+    status: not built
+    step: 18

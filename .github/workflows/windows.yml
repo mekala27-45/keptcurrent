@@ -1,0 +1,36 @@
+name: windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: tests on windows
+        run: uv run pytest
+      - name: gates on windows
+        run: uv run python scripts/gates.py
+      - name: runner facts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence/windows | Out-Null
+          $facts = [ordered]@{
+            os = (Get-CimInstance Win32_OperatingSystem).Caption
+            powershell = $PSVersionTable.PSVersion.ToString()
+            pester = (Get-Module -ListAvailable Pester | Sort-Object Version -Descending | Select-Object -First 1).Version.ToString()
+            psscriptanalyzer = ((Get-Module -ListAvailable PSScriptAnalyzer | Select-Object -First 1).Version | Out-String).Trim()
+            openssh_server = [bool](Get-Service sshd -ErrorAction SilentlyContinue)
+          }
+          $facts | ConvertTo-Json | Tee-Object evidence/windows/runner-facts.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows-evidence
+          path: evidence/windows/

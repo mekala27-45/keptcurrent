@@ -1,0 +1,33 @@
+# Results
+
+> Keptcurrent is a personal practice project. I built it to prepare for a compliance engineering role at Structure Health, formerly Cotiviti. It is not affiliated with or endorsed by that company and holds none of its data or code. The estate is deliberately out of date and insecure. Do not deploy it. All data is generated.
+
+Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
+
+| Step | Capability | Done | Date | Evidence |
+| ---: | --- | --- | --- | --- |
+| 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | local only | 2026-12-10 | `evidence/gates/local-step1.txt` |
+| 1 | Continuous integration on the Linux runner | not done |  |  |
+| 1 | Continuous integration on the Windows runner | not done |  |  |
+| 2 | Ten estate units that build and pass their tests | not done |  |  |
+| 2 | Planted inventory, the truth scans are scored against | not done |  |  |
+| 3 | Scanners pinned to versions and verified by checksum | not done |  |  |
+| 3 | A scan that did not run fails the job | not done |  |  |
+| 3 | One findings store from SARIF, with stable fingerprints | not done |  |  |
+| 3 | Scanner scorecard against the inventory, as sets | not done |  |  |
+| 4 | Policy, statuses per unit and grace periods | not done |  |  |
+| 4 | Written mitigations with approver and expiry | not done |  |  |
+| 4 | Known exploited list and exploit prediction scores | not done |  |  |
+| 5 | Twelve worked fixes with tests, rescans and change records | not done |  |  |
+| 6 | Scheduled task monitor catching planted failures | not done |  |  |
+| 7 | SQL Server tuning measured before and after | not done |  |  |
+| 8 | Practice folder with checkers and setup page | not done |  |  |
+| 9 | Public results page | not done |  |  |
+| 10 | SFTP failure drills and runbook | not done |  |  |
+| 11 | Three migrations with parity test and records | not done |  |  |
+| 12 | Assisted remediation with guardrails, measured | not done |  |  |
+| 13 | Nightly scan job with one issue per changed unit | not done |  |  |
+| 14 | Owner lab guides and starter files | not done |  |  |
+| 15 | Runbooks, contacts and the term map | not done |  |  |
+| 16 | Dashboard from the manifest | not done |  |  |
+| 18 | Demo video | not done |  |  |

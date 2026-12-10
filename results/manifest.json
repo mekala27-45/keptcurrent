@@ -1,0 +1,26 @@
+{
+  "generated": "2026-12-10",
+  "values": {
+    "ledger.capabilities": {
+      "value": 25,
+      "format": "int",
+      "source": "evidence/ledger.yaml"
+    },
+    "ledger.local_only": {
+      "value": 1,
+      "format": "int",
+      "source": "evidence/ledger.yaml"
+    },
+    "ledger.not_built": {
+      "value": 24,
+      "format": "int",
+      "source": "evidence/ledger.yaml"
+    },
+    "ledger.ran": {
+      "value": 0,
+      "format": "int",
+      "source": "evidence/ledger.yaml"
+    }
+  },
+  "tables": {}
+}

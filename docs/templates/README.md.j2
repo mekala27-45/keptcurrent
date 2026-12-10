@@ -1,0 +1,58 @@
+# Keptcurrent
+
+{{ statement() }}
+
+A compliance engineering lab. A small estate of deliberately old applications and nightly jobs, plus the scans, fixes, scripts, checks and records that keep it secure, supportable and current.
+
+## What it is
+
+I built this to practice the whole working loop on real tools: scan, read the finding, find the exact line, fix it, prove the fix, record the change. Most findings are left open on purpose. They are mine to fix by hand, and the checkers in `practice/` tell me when I am right.
+
+Five rules hold it together:
+
+- Real or not claimed. Every capability either ran and left an evidence file, or the ledger below says local only or not built.
+- Proof before closed. A finding closes only by a rescan and a passing test, or by a written mitigation a person approved.
+- Pin what you trust. Every scanner, action, image and tool is pinned and checked. A scan that did not run is a failure.
+- Leave the repetitions. Worked examples are few and labeled. Practice findings stay open on `main`.
+- Nothing sensitive. All data is generated. The insecure code is a training target and is labeled so.
+
+## Results
+
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on {{ generated }}. {{ v('ledger.ran') }} capabilities ran, {{ v('ledger.local_only') }} ran here only, {{ v('ledger.not_built') }} are not built yet, out of {{ v('ledger.capabilities') }}.
+
+| Step | Capability | Status | Where | Evidence |
+| ---: | --- | --- | --- | --- |
+{% for e in ledger.entries %}
+| {{ e.step }} | {{ e.capability }} | {{ e.status }} | {{ e.where or "" }} | {{ ("`" ~ e.evidence ~ "`") if e.evidence else "" }} |
+{% endfor %}
+
+{% if has('estate.units') %}
+## The estate
+
+{{ table('estate.units') }}
+
+{% endif %}
+## Using the practice folder
+
+Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+
+## How it was built
+
+I wrote the build prompt (`docs/SPEC.md`) and an AI coding agent (Claude) did most of the typing in two sessions. Every commit it wrote names it as co author. What I checked and how:
+
+- Every number on a page is rendered from the manifest, and the claim gate fails a document that drifts from its template.
+- Every capability marked ran names its evidence file, and the ledger gate fails a missing file.
+- Every advisory id in the estate was read in the open source vulnerability database on the day it was used.
+- Worked fixes carry a test that fails before and passes after, and a rescan.
+
+Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUILD_STATE.md`.
+
+## What is not built
+
+{% for e in ledger.entries if e.status == "not built" %}
+- {{ e.capability }}
+{% endfor %}
+
+## Licence
+
+MIT for my code. Borrowed files keep their own licence; see `docs/borrowed.md`.

@@ -1,0 +1,19 @@
+# Results
+
+{{ statement() }}
+
+Done or not done, rendered from `evidence/ledger.yaml` on {{ generated }}.
+
+| Step | Capability | Done | Date | Evidence |
+| ---: | --- | --- | --- | --- |
+{% for e in ledger.entries %}
+| {{ e.step }} | {{ e.capability }} | {{ "done" if e.status == "ran" else ("local only" if e.status == "local only" else "not done") }} | {{ e.date or "" }} | {{ ("`" ~ e.evidence ~ "`") if e.evidence else "" }} |
+{% endfor %}
+{% for e in ledger.entries if e.note %}
+{% if loop.first %}
+
+Notes:
+
+{% endif %}
+- {{ e.capability }}: {{ e.note }}
+{% endfor %}

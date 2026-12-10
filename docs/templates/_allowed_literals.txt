@@ -1,0 +1,1 @@
+# Literals that may appear in a template outside an expression.
