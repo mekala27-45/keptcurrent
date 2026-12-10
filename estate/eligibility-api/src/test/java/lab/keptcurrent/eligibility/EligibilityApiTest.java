@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
@@ -31,6 +32,13 @@ class EligibilityApiTest {
     @Autowired RuleLoader rules;
     @Autowired TokenService tokens;
     @Autowired PayerClient payer;
+    @Autowired EligibilityXmlReader reader;
+
+    static String outsideFile(String name) throws Exception {
+        Path file = Files.createTempFile(name, ".txt");
+        Files.writeString(file, "outside-file-content", StandardCharsets.UTF_8);
+        return file.toUri().toString();
+    }
 
     @Test
     void eligibilityXmlIsReadIntoARequest() throws Exception {
@@ -92,5 +100,18 @@ class EligibilityApiTest {
     @Test
     void payerHeaderCarriesAKey() {
         assertThat(payer.authorizationHeader()).startsWith("ApiKey ");
+    }
+
+    @Test
+    void requestXmlDoesNotResolveExternalEntities() throws Exception {
+        String xml = "<?xml version=\"1.0\"?><!DOCTYPE r [<!ENTITY ext SYSTEM \"" + outsideFile("ea01") + "\">]>"
+                + "<eligibilityRequest><memberId>M1</memberId><memberName>&ext;</memberName></eligibilityRequest>";
+        String name;
+        try {
+            name = reader.read(xml).memberName();
+        } catch (Exception refused) {
+            return;
+        }
+        assertThat(name).doesNotContain("outside-file-content");
     }
 }
