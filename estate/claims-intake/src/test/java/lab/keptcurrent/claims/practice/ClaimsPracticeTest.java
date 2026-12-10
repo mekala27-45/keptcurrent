@@ -42,13 +42,6 @@ class ClaimsPracticeTest {
     }
 
     @Test
-    void ci01_memberSearchTreatsInputAsAValue() {
-        seed("M900001", "One");
-        seed("M900002", "Two");
-        assertThat(claims.findByMember("M900001' OR '1'='1")).isEmpty();
-    }
-
-    @Test
     void ci02_providerListRejectsASortColumnNotOnTheList() {
         seed("M900003", "Three");
         assertThrows(IllegalArgumentException.class, () -> claims.listForProvider("PRV0100", "no_such_column"));
@@ -61,21 +54,6 @@ class ClaimsPracticeTest {
             assertThat(log.messages).isNotEmpty();
             assertThat(log.messages).noneMatch(m -> m.contains("\n") || m.contains("\r"));
         }
-    }
-
-    @Test
-    void ci04_attachmentNameCannotLeaveTheFolder() throws Exception {
-        File dir = attachments.baseDir();
-        dir.mkdirs();
-        File outside = new File(dir.getParentFile(), "outside-ci04.txt");
-        Files.write(outside.toPath(), "not an attachment".getBytes(StandardCharsets.UTF_8));
-        byte[] read;
-        try {
-            read = attachments.read("../outside-ci04.txt");
-        } catch (Exception refused) {
-            return;
-        }
-        assertThat(new String(read, StandardCharsets.UTF_8)).isNotEqualTo("not an attachment");
     }
 
     @Test

@@ -93,6 +93,28 @@ class ClaimsIntakeTest {
     }
 
     @Test
+    void memberSearchTreatsInputAsAValue() {
+        seed("M900001", "One", "PRV0100", "1.00");
+        seed("M900002", "Two", "PRV0100", "1.00");
+        assertThat(claims.findByMember("M900001' OR '1'='1")).isEmpty();
+    }
+
+    @Test
+    void attachmentNameCannotLeaveTheFolder() throws Exception {
+        File dir = attachments.baseDir();
+        dir.mkdirs();
+        File outside = new File(dir.getParentFile(), "outside-ci04.txt");
+        Files.write(outside.toPath(), "not an attachment".getBytes(StandardCharsets.UTF_8));
+        byte[] read;
+        try {
+            read = attachments.read("../outside-ci04.txt");
+        } catch (Exception refused) {
+            return;
+        }
+        assertThat(new String(read, StandardCharsets.UTF_8)).isNotEqualTo("not an attachment");
+    }
+
+    @Test
     void loggedTextIsNotExpandedByLookups() {
         org.apache.logging.log4j.core.layout.PatternLayout layout =
                 org.apache.logging.log4j.core.layout.PatternLayout.newBuilder().withPattern("%m").build();
