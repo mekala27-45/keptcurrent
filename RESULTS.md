@@ -9,8 +9,8 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | local only | 2026-12-10 | `evidence/gates/local-step1.txt` |
 | 1 | Continuous integration on the Linux runner | not done |  |  |
 | 1 | Continuous integration on the Windows runner | not done |  |  |
-| 2 | Ten estate units that build and pass their tests | not done |  |  |
-| 2 | Planted inventory, the truth scans are scored against | not done |  |  |
+| 2 | Ten estate units that build and pass their tests | local only | 2026-12-10 | `evidence/estate` |
+| 2 | Planted inventory, the truth scans are scored against | local only | 2026-12-10 | `evidence/advisories/osv-2026-12-10.json` |
 | 3 | Scanners pinned to versions and verified by checksum | not done |  |  |
 | 3 | A scan that did not run fails the job | not done |  |  |
 | 3 | One findings store from SARIF, with stable fingerprints | not done |  |  |

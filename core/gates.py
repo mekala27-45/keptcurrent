@@ -236,6 +236,8 @@ FULL_SHA = re.compile(r"@[0-9a-f]{40}$")
 IMAGE_LINE = re.compile(r"^\s*(?:-\s*)?(?:image|container):\s*['\"]?([^\s'\"#]+)", re.M)
 FROM_LINE = re.compile(r"^\s*FROM\s+(?:--platform=\S+\s+)?(\S+)", re.M | re.I)
 DIGEST = re.compile(r"@sha256:[0-9a-f]{64}$")
+# Images built from this repository and never pushed are named keptcurrent/<unit>.
+BUILT_HERE = "keptcurrent/"
 
 
 def find_unpinned(root: Path) -> tuple[list[str], set[str]]:
@@ -278,6 +280,8 @@ def find_unpinned(root: Path) -> tuple[list[str], set[str]]:
         elif rel.startswith(("deploy/", "estate/deploy/", "ops/")) and path.suffix in {".yaml", ".yml"}:
             for m in IMAGE_LINE.finditer(text):
                 image = m.group(1)
+                if image.startswith(BUILT_HERE):
+                    continue
                 if not DIGEST.search(image):
                     problems.append(f"{rel}: image not pinned by digest: {image}")
                 else:

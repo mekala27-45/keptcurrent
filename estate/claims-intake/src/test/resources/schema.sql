@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS claim (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  claim_ref VARCHAR(20) NOT NULL,
+  member_id VARCHAR(20) NOT NULL,
+  member_name VARCHAR(100) NOT NULL,
+  provider_id VARCHAR(20) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  status VARCHAR(20) NOT NULL
+);

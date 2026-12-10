@@ -1,0 +1,579 @@
+{
+  "read_at": "2026-12-10T03:35:19Z",
+  "source": "https://api.osv.dev/v1",
+  "confirmed": [
+    {
+      "item": "DEP-01",
+      "id": "GHSA-jfh8-c2jp-5v3q",
+      "aliases": [
+        "CVE-2021-44228"
+      ],
+      "summary": "Remote code injection in Log4j",
+      "published": "2021-12-10T00:40:56Z",
+      "modified": "2025-10-22T19:37:02.616807Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-01",
+      "id": "GHSA-7rjr-3q55-vv33",
+      "aliases": [
+        "CVE-2021-45046"
+      ],
+      "summary": "Incomplete fix for Apache Log4j vulnerability",
+      "published": "2021-12-14T18:01:28Z",
+      "modified": "2026-10-02T20:30:05.438504645Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-01",
+      "id": "GHSA-p6xc-xr62-6r2g",
+      "aliases": [
+        "CVE-2021-45105"
+      ],
+      "summary": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion",
+      "published": "2021-12-18T18:00:07Z",
+      "modified": "2026-06-09T10:30:14.432177927Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-01",
+      "id": "GHSA-8489-44mv-ggj8",
+      "aliases": [
+        "CVE-2021-44832"
+      ],
+      "summary": "Improper Input Validation and Injection in Apache Log4j2",
+      "published": "2022-01-04T16:14:20Z",
+      "modified": "2026-06-09T10:45:14.253296471Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-02",
+      "id": "GHSA-jfh8-c2jp-5v3q",
+      "aliases": [
+        "CVE-2021-44228"
+      ],
+      "summary": "Remote code injection in Log4j",
+      "published": "2021-12-10T00:40:56Z",
+      "modified": "2025-10-22T19:37:02.616807Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-02",
+      "id": "GHSA-7rjr-3q55-vv33",
+      "aliases": [
+        "CVE-2021-45046"
+      ],
+      "summary": "Incomplete fix for Apache Log4j vulnerability",
+      "published": "2021-12-14T18:01:28Z",
+      "modified": "2026-10-02T20:30:05.438504645Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-02",
+      "id": "GHSA-p6xc-xr62-6r2g",
+      "aliases": [
+        "CVE-2021-45105"
+      ],
+      "summary": "Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled Recursion",
+      "published": "2021-12-18T18:00:07Z",
+      "modified": "2026-06-09T10:30:14.432177927Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-02",
+      "id": "GHSA-8489-44mv-ggj8",
+      "aliases": [
+        "CVE-2021-44832"
+      ],
+      "summary": "Improper Input Validation and Injection in Apache Log4j2",
+      "published": "2022-01-04T16:14:20Z",
+      "modified": "2026-06-09T10:45:14.253296471Z",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "ecosystem": "Maven",
+      "version": "2.14.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-03",
+      "id": "GHSA-mjmj-j48q-9wg2",
+      "aliases": [
+        "CVE-2022-1471"
+      ],
+      "summary": "SnakeYaml Constructor Deserialization Remote Code Execution",
+      "published": "2022-12-12T21:19:47Z",
+      "modified": "2026-09-10T03:49:50.365884036Z",
+      "package": "org.yaml:snakeyaml",
+      "ecosystem": "Maven",
+      "version": "1.28",
+      "affecting_count": 7
+    },
+    {
+      "item": "DEP-03",
+      "id": "GHSA-9w3m-gqgf-c4p9",
+      "aliases": [
+        "CVE-2022-38752"
+      ],
+      "summary": "snakeYAML before 1.32 vulnerable to Denial of Service due to Out-of-bounds Write",
+      "published": "2022-09-06T00:00:27Z",
+      "modified": "2026-09-10T03:49:45.319354474Z",
+      "package": "org.yaml:snakeyaml",
+      "ecosystem": "Maven",
+      "version": "1.28",
+      "affecting_count": 7
+    },
+    {
+      "item": "DEP-03",
+      "id": "GHSA-w37g-rhq8-7m4j",
+      "aliases": [
+        "CVE-2022-41854"
+      ],
+      "summary": "Snakeyaml vulnerable to Stack overflow leading to denial of service",
+      "published": "2022-11-11T19:00:31Z",
+      "modified": "2026-09-10T03:50:07.647199817Z",
+      "package": "org.yaml:snakeyaml",
+      "ecosystem": "Maven",
+      "version": "1.28",
+      "affecting_count": 7
+    },
+    {
+      "item": "DEP-04",
+      "id": "GHSA-mjmj-j48q-9wg2",
+      "aliases": [
+        "CVE-2022-1471"
+      ],
+      "summary": "SnakeYaml Constructor Deserialization Remote Code Execution",
+      "published": "2022-12-12T21:19:47Z",
+      "modified": "2026-09-10T03:49:50.365884036Z",
+      "package": "org.yaml:snakeyaml",
+      "ecosystem": "Maven",
+      "version": "1.30",
+      "affecting_count": 7
+    },
+    {
+      "item": "DEP-04",
+      "id": "GHSA-9w3m-gqgf-c4p9",
+      "aliases": [
+        "CVE-2022-38752"
+      ],
+      "summary": "snakeYAML before 1.32 vulnerable to Denial of Service due to Out-of-bounds Write",
+      "published": "2022-09-06T00:00:27Z",
+      "modified": "2026-09-10T03:49:45.319354474Z",
+      "package": "org.yaml:snakeyaml",
+      "ecosystem": "Maven",
+      "version": "1.30",
+      "affecting_count": 7
+    },
+    {
+      "item": "DEP-04",
+      "id": "GHSA-w37g-rhq8-7m4j",
+      "aliases": [
+        "CVE-2022-41854"
+      ],
+      "summary": "Snakeyaml vulnerable to Stack overflow leading to denial of service",
+      "published": "2022-11-11T19:00:31Z",
+      "modified": "2026-09-10T03:50:07.647199817Z",
+      "package": "org.yaml:snakeyaml",
+      "ecosystem": "Maven",
+      "version": "1.30",
+      "affecting_count": 7
+    },
+    {
+      "item": "DEP-05",
+      "id": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681",
+        "PYSEC-2023-74"
+      ],
+      "summary": "Unintended leak of Proxy-Authorization header in requests",
+      "published": "2023-05-22T20:36:32Z",
+      "modified": "2026-09-10T03:50:01.756149727Z",
+      "package": "requests",
+      "ecosystem": "PyPI",
+      "version": "2.25.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-05",
+      "id": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195",
+        "PYSEC-2026-1873"
+      ],
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "published": "2024-05-20T20:15:00Z",
+      "modified": "2026-09-10T03:50:13.740879755Z",
+      "package": "requests",
+      "ecosystem": "PyPI",
+      "version": "2.25.1",
+      "affecting_count": 8
+    },
+    {
+      "item": "DEP-06",
+      "id": "GHSA-wj6h-64fc-37mp",
+      "aliases": [
+        "CVE-2024-23342",
+        "PYSEC-2026-1325"
+      ],
+      "summary": "Minerva timing attack on P-256 in python-ecdsa",
+      "published": "2024-01-22T21:35:27Z",
+      "modified": "2026-09-10T03:50:09.447249599Z",
+      "package": "ecdsa",
+      "ecosystem": "PyPI",
+      "version": "0.18.0",
+      "affecting_count": 4
+    },
+    {
+      "item": "DEP-07",
+      "id": "GHSA-599f-7c49-w659",
+      "aliases": [
+        "CVE-2022-42889"
+      ],
+      "summary": "Arbitrary code execution in Apache Commons Text",
+      "published": "2022-10-13T19:00:17Z",
+      "modified": "2024-02-16T08:09:06.872889Z",
+      "package": "org.apache.commons:commons-text",
+      "ecosystem": "Maven",
+      "version": "1.9",
+      "affecting_count": 1
+    },
+    {
+      "item": "DEP-08",
+      "id": "GHSA-36p3-wjmg-h94x",
+      "aliases": [
+        "CVE-2022-22965"
+      ],
+      "summary": "Remote Code Execution in Spring Framework",
+      "published": "2022-03-31T18:30:50Z",
+      "modified": "2025-10-22T19:34:48.935927Z",
+      "package": "org.springframework:spring-beans",
+      "ecosystem": "Maven",
+      "version": "5.3.12",
+      "affecting_count": 2
+    },
+    {
+      "item": "DEP-09",
+      "id": "GHSA-h376-j262-vhq6",
+      "aliases": [
+        "CVE-2021-42392"
+      ],
+      "summary": "RCE in H2 Console",
+      "published": "2022-01-06T23:55:09Z",
+      "modified": "2026-07-08T06:29:10.179422215Z",
+      "package": "com.h2database:h2",
+      "ecosystem": "Maven",
+      "version": "1.4.200",
+      "affecting_count": 4
+    },
+    {
+      "item": "DEP-09",
+      "id": "GHSA-45hx-wfhj-473x",
+      "aliases": [
+        "CVE-2022-23221"
+      ],
+      "summary": "Arbitrary code execution in H2 Console",
+      "published": "2022-01-21T23:07:39Z",
+      "modified": "2024-02-16T08:14:35.882108Z",
+      "package": "com.h2database:h2",
+      "ecosystem": "Maven",
+      "version": "1.4.200",
+      "affecting_count": 4
+    },
+    {
+      "item": "DEP-10",
+      "id": "GHSA-jjjh-jjxp-wpff",
+      "aliases": [
+        "CVE-2022-42003"
+      ],
+      "summary": "Uncontrolled Resource Consumption in Jackson-databind",
+      "published": "2022-10-03T00:00:31Z",
+      "modified": "2026-09-10T03:49:49.858752198Z",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "ecosystem": "Maven",
+      "version": "2.13.3",
+      "affecting_count": 13
+    },
+    {
+      "item": "DEP-10",
+      "id": "GHSA-rgv9-q543-rqg4",
+      "aliases": [
+        "CVE-2022-42004"
+      ],
+      "summary": "Uncontrolled Resource Consumption in FasterXML jackson-databind",
+      "published": "2022-10-03T00:00:31Z",
+      "modified": "2026-09-10T03:49:46.655422609Z",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "ecosystem": "Maven",
+      "version": "2.13.3",
+      "affecting_count": 13
+    },
+    {
+      "item": "DEP-11",
+      "id": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343",
+        "PYSEC-2021-142"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "published": "2021-03-25T21:26:26Z",
+      "modified": "2026-02-04T03:33:10.792778Z",
+      "package": "pyyaml",
+      "ecosystem": "PyPI",
+      "version": "5.3.1",
+      "affecting_count": 2
+    },
+    {
+      "item": "DEP-12",
+      "id": "GHSA-g3rq-g295-4j3m",
+      "aliases": [
+        "CVE-2020-28493",
+        "PYSEC-2021-66",
+        "SNYK-PYTHON-JINJA2-1012994"
+      ],
+      "summary": "Regular Expression Denial of Service (ReDoS) in Jinja2",
+      "published": "2021-03-19T21:28:05Z",
+      "modified": "2025-02-14T05:26:14.565160Z",
+      "package": "jinja2",
+      "ecosystem": "PyPI",
+      "version": "2.11.2",
+      "affecting_count": 10
+    },
+    {
+      "item": "DEP-12",
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195",
+        "PYSEC-2026-1473"
+      ],
+      "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+      "published": "2024-01-11T15:20:48Z",
+      "modified": "2026-09-10T03:50:00.236017440Z",
+      "package": "jinja2",
+      "ecosystem": "PyPI",
+      "version": "2.11.2",
+      "affecting_count": 10
+    },
+    {
+      "item": "DEP-13",
+      "id": "GHSA-v845-jxx5-vc9f",
+      "aliases": [
+        "CVE-2023-43804",
+        "PYSEC-2023-192"
+      ],
+      "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects",
+      "published": "2023-10-02T23:27:05Z",
+      "modified": "2026-09-10T03:49:24.753610811Z",
+      "package": "urllib3",
+      "ecosystem": "PyPI",
+      "version": "1.26.4",
+      "affecting_count": 22
+    },
+    {
+      "item": "DEP-13",
+      "id": "GHSA-g4mx-q9vg-27p4",
+      "aliases": [
+        "CVE-2023-45803",
+        "PYSEC-2023-212"
+      ],
+      "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET",
+      "published": "2023-10-17T20:15:25Z",
+      "modified": "2026-09-10T03:50:03.706889410Z",
+      "package": "urllib3",
+      "ecosystem": "PyPI",
+      "version": "1.26.4",
+      "affecting_count": 22
+    },
+    {
+      "item": "DEP-14",
+      "id": "GHSA-p6mc-m468-83gw",
+      "aliases": [
+        "CVE-2020-8203"
+      ],
+      "summary": "Prototype Pollution in lodash",
+      "published": "2020-07-15T19:15:48Z",
+      "modified": "2025-08-12T21:56:17.174859Z",
+      "package": "lodash",
+      "ecosystem": "npm",
+      "version": "4.17.15",
+      "affecting_count": 5
+    },
+    {
+      "item": "DEP-14",
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "aliases": [
+        "CVE-2021-23337"
+      ],
+      "summary": "Command Injection in lodash",
+      "published": "2021-05-06T16:05:51Z",
+      "modified": "2026-10-17T02:55:38.085813876Z",
+      "package": "lodash",
+      "ecosystem": "npm",
+      "version": "4.17.15",
+      "affecting_count": 5
+    },
+    {
+      "item": "DEP-15",
+      "id": "GHSA-cph5-m8f7-6c5x",
+      "aliases": [
+        "CVE-2021-3749"
+      ],
+      "summary": "axios Inefficient Regular Expression Complexity vulnerability",
+      "published": "2021-09-01T18:23:02Z",
+      "modified": "2026-09-10T03:49:08.788547249Z",
+      "package": "axios",
+      "ecosystem": "npm",
+      "version": "0.21.1",
+      "affecting_count": 24
+    },
+    {
+      "item": "DEP-15",
+      "id": "GHSA-43fc-jf86-j433",
+      "aliases": [
+        "CVE-2026-25639"
+      ],
+      "summary": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig",
+      "published": "2026-02-09T17:46:14Z",
+      "modified": "2026-09-10T03:50:34.100599628Z",
+      "package": "axios",
+      "ecosystem": "npm",
+      "version": "0.21.1",
+      "affecting_count": 24
+    },
+    {
+      "item": "DEP-16",
+      "id": "GHSA-mvjj-gqq2-p4hw",
+      "aliases": [
+        "CVE-2018-6341"
+      ],
+      "summary": "Cross-Site Scripting in react-dom",
+      "published": "2019-01-04T19:05:35Z",
+      "modified": "2023-11-08T04:00:21.209483Z",
+      "package": "react-dom",
+      "ecosystem": "npm",
+      "version": "16.4.0",
+      "affecting_count": 1
+    },
+    {
+      "item": "DEP-17",
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "aliases": [
+        "CVE-2024-21907"
+      ],
+      "summary": "Improper Handling of Exceptional Conditions in Newtonsoft.Json",
+      "published": "2022-06-22T15:08:47Z",
+      "modified": "2026-07-08T06:53:11.583483075Z",
+      "package": "Newtonsoft.Json",
+      "ecosystem": "NuGet",
+      "version": "12.0.3",
+      "affecting_count": 1
+    },
+    {
+      "item": "DEP-18",
+      "id": "GHSA-329j-jfvr-rhr6",
+      "aliases": [
+        "BIT-spark-2023-22946",
+        "CVE-2023-22946",
+        "PYSEC-2023-44"
+      ],
+      "summary": "Apache Spark vulnerable to Improper Privilege Management",
+      "published": "2023-04-17T09:30:23Z",
+      "modified": "2024-10-15T18:49:31.436249Z",
+      "package": "pyspark",
+      "ecosystem": "PyPI",
+      "version": "3.1.1",
+      "affecting_count": 14
+    },
+    {
+      "item": "DEP-19",
+      "id": "GHSA-2jcm-hq8r-84wx",
+      "aliases": [
+        "CVE-2026-10143",
+        "PYSEC-2026-2191"
+      ],
+      "summary": "kafka-python vulnerable to denial of service through an unbounded SCRAM iteration count",
+      "published": "2026-06-11T00:32:04Z",
+      "modified": "2026-09-10T03:50:55.358295626Z",
+      "package": "kafka-python",
+      "ecosystem": "PyPI",
+      "version": "2.0.2",
+      "affecting_count": 4
+    },
+    {
+      "item": "DEP-20",
+      "id": "GHSA-57j2-w4cx-62h2",
+      "aliases": [
+        "CVE-2020-36518"
+      ],
+      "summary": "Deeply nested json in jackson-databind",
+      "published": "2022-03-12T00:00:36Z",
+      "modified": "2026-09-10T03:49:13.050028320Z",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "ecosystem": "Maven",
+      "version": "2.12.5",
+      "affecting_count": 15
+    },
+    {
+      "item": "DEP-20",
+      "id": "GHSA-jjjh-jjxp-wpff",
+      "aliases": [
+        "CVE-2022-42003"
+      ],
+      "summary": "Uncontrolled Resource Consumption in Jackson-databind",
+      "published": "2022-10-03T00:00:31Z",
+      "modified": "2026-09-10T03:49:49.858752198Z",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "ecosystem": "Maven",
+      "version": "2.12.5",
+      "affecting_count": 15
+    },
+    {
+      "item": "DEP-20",
+      "id": "GHSA-rgv9-q543-rqg4",
+      "aliases": [
+        "CVE-2022-42004"
+      ],
+      "summary": "Uncontrolled Resource Consumption in FasterXML jackson-databind",
+      "published": "2022-10-03T00:00:31Z",
+      "modified": "2026-09-10T03:49:46.655422609Z",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "ecosystem": "Maven",
+      "version": "2.12.5",
+      "affecting_count": 15
+    },
+    {
+      "item": "DEP-21",
+      "id": "GHSA-4wrc-f8pq-fpqp",
+      "aliases": [
+        "CVE-2016-1000027"
+      ],
+      "summary": "Pivotal Spring Framework contains unsafe Java deserialization methods",
+      "published": "2022-05-24T17:05:30Z",
+      "modified": "2026-09-10T03:49:19.715346399Z",
+      "package": "org.springframework:spring-web",
+      "ecosystem": "Maven",
+      "version": "5.3.12",
+      "affecting_count": 7
+    }
+  ],
+  "problems": []
+}

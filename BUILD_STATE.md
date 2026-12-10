@@ -6,11 +6,11 @@ Updated at the end of every step.
 
 ## Where the build is
 
-Phase 1, step 1 done: scaffold, gates, CI on Linux and Windows, state files.
+Phase 1, steps 1 and 2 done: scaffold, gates, CI on Linux and Windows, state files; the estate of ten units with the planted inventory.
 
 ## Next
 
-Step 2: the estate, ten units that build, with the planted inventory.
+Step 3: pinned scanners, SARIF parsers, the findings store, the scorecard, and the test that a failed scan fails.
 
 ## Skills and plugins
 

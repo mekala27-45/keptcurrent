@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS member_plan (member_id VARCHAR(20) NOT NULL, plan_code VARCHAR(20) NOT NULL);
+DELETE FROM member_plan;
+INSERT INTO member_plan VALUES ('M100001', 'PLAN-GOLD');
+INSERT INTO member_plan VALUES ('M100002', 'PLAN-SILVER');

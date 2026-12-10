@@ -19,12 +19,18 @@ capabilities:
     step: 1
   estate:
     capability: Ten estate units that build and pass their tests
-    status: not built
+    status: local only
     step: 2
+    date: "2026-12-10"
+    where: session linux machine
+    evidence: evidence/estate
   inventory:
     capability: Planted inventory, the truth scans are scored against
-    status: not built
+    status: local only
     step: 2
+    date: "2026-12-10"
+    where: session linux machine
+    evidence: evidence/advisories/osv-2026-12-10.json
   scanners_pinned:
     capability: Scanners pinned to versions and verified by checksum
     status: not built

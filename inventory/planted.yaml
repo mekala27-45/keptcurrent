@@ -1,0 +1,1049 @@
+# The truth. Every planted finding: where it is, what it is, and whether it is a worked
+# example or practice. Scanner results are scored against this file: found, missed, and
+# reported but not planted. An anchor is the exact code text the finding sits on, so the
+# item keeps its place when lines move. Practice items stay open on main.
+items:
+- id: CI-01
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimRepository.java
+  anchor: String sql = "SELECT * FROM claim WHERE member_id = '" + memberId
+  class: sql-injection
+  cwe: CWE-89
+  severity: very high
+  kind: worked
+  check: ci01
+- id: CI-02
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimRepository.java
+  anchor: ORDER BY " + sortColumn
+  class: sql-injection
+  cwe: CWE-89
+  severity: high
+  kind: practice
+  check: ci02
+- id: CI-03
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java
+  anchor: LOG.info("claim search for member " + member)
+  class: log-injection
+  cwe: CWE-117
+  severity: medium
+  kind: practice
+  check: ci03
+- id: CI-04
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/AttachmentStore.java
+  anchor: File file = new File(baseDir, name);
+  class: path-traversal
+  cwe: CWE-22
+  severity: high
+  kind: worked
+  check: ci04
+- id: CI-05
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/AttachmentStore.java
+  anchor: InputStream in = new FileInputStream(file);
+  class: resource-leak
+  cwe: CWE-772
+  severity: low
+  kind: practice
+  check: ci05
+- id: CI-06
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/DbSettings.java
+  anchor: private static final String DB_PASSWORD =
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: ci06
+- id: CI-07
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimReference.java
+  anchor: private final Random random = new Random();
+  class: weak-random
+  cwe: CWE-330
+  severity: medium
+  kind: practice
+  check: ci07
+- id: CI-08
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/MemberKey.java
+  anchor: MessageDigest.getInstance("MD5")
+  class: weak-hash
+  cwe: CWE-328
+  severity: medium
+  kind: practice
+  check: ci08
+- id: CI-09
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/ErrorHandler.java
+  anchor: '.body("Request failed: " + e + "\n" + trace);'
+  class: error-leak
+  cwe: CWE-209
+  severity: medium
+  kind: practice
+  check: ci09
+- id: CI-10
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java
+  anchor: response.getWriter().write("<html><body><h1>Claim for " + claim.getMemberName()
+  class: xss
+  cwe: CWE-79
+  severity: high
+  kind: practice
+  check: ci10
+- id: CI-11
+  unit: claims-intake
+  type: code
+  file: estate/claims-intake/src/main/java/lab/keptcurrent/claims/ClaimController.java
+  anchor: return new RedirectView(next);
+  class: open-redirect
+  cwe: CWE-601
+  severity: medium
+  kind: practice
+  check: ci11
+- id: EA-01
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityXmlReader.java
+  anchor: DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+  class: xxe
+  cwe: CWE-611
+  severity: high
+  kind: worked
+  check: ea01
+- id: EA-02
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/CoverageFeedReader.java
+  anchor: SAXParserFactory factory = SAXParserFactory.newInstance();
+  class: xxe
+  cwe: CWE-611
+  severity: high
+  kind: practice
+  check: ea02
+- id: EA-03
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/RuleLoader.java
+  anchor: return new Yaml().load(yaml);
+  class: unsafe-deserialization
+  cwe: CWE-502
+  severity: very high
+  kind: practice
+  check: ea03
+- id: EA-04
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java
+  anchor: response.getWriter().write("<html><body><h1>Member card</h1><p>" + name
+  class: xss
+  cwe: CWE-79
+  severity: high
+  kind: practice
+  check: ea04
+- id: EA-05
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java
+  anchor: response.sendRedirect(to);
+  class: open-redirect
+  cwe: CWE-601
+  severity: medium
+  kind: practice
+  check: ea05
+- id: EA-06
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java
+  anchor: LOG.info("eligibility check for member " + request.memberId()
+  class: log-injection
+  cwe: CWE-117
+  severity: medium
+  kind: practice
+  check: ea06
+- id: EA-07
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/ErrorHandler.java
+  anchor: 'e.getClass().getName() + ": " + e.getMessage()'
+  class: error-leak
+  cwe: CWE-209
+  severity: medium
+  kind: practice
+  check: ea07
+- id: EA-08
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/EligibilityController.java
+  anchor: return Files.readString(new File(rulesDir, name).toPath());
+  class: path-traversal
+  cwe: CWE-22
+  severity: high
+  kind: practice
+  check: ea08
+- id: EA-09
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/TokenService.java
+  anchor: MessageDigest.getInstance("SHA-1")
+  class: weak-hash
+  cwe: CWE-328
+  severity: medium
+  kind: practice
+  check: ea09
+- id: EA-10
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/TokenService.java
+  anchor: Double.doubleToLongBits(Math.random())
+  class: weak-random
+  cwe: CWE-330
+  severity: low
+  kind: practice
+  check: ea10
+- id: EA-11
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/PayerClient.java
+  anchor: private static final String PAYER_API_KEY =
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: ea11
+- id: EA-12
+  unit: eligibility-api
+  type: code
+  file: estate/eligibility-api/src/main/java/lab/keptcurrent/eligibility/MemberLookup.java
+  anchor: '"SELECT plan_code FROM member_plan WHERE member_id = ''" + memberId'
+  class: sql-injection
+  cwe: CWE-89
+  severity: very high
+  kind: practice
+  check: ea12
+- id: RB-01
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitParser.java
+  anchor: 'LOG.info("skipping line: " + line);'
+  class: log-injection
+  cwe: CWE-117
+  severity: medium
+  kind: worked
+  check: rb01
+- id: RB-02
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/Checkpoint.java
+  anchor: return (Checkpoint) in.readObject();
+  class: unsafe-deserialization
+  cwe: CWE-502
+  severity: very high
+  kind: worked
+  check: rb02
+- id: RB-03
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/RemitParser.java
+  anchor: "public String header(Path file, String key) throws IOException {\n        BufferedReader reader = new BufferedReader(new FileReader(file.toFile()));"
+  class: resource-leak
+  cwe: CWE-772
+  severity: low
+  kind: practice
+  check: rb03
+- id: RB-04
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/FileChecksum.java
+  anchor: MessageDigest.getInstance("MD5")
+  class: weak-hash
+  cwe: CWE-328
+  severity: medium
+  kind: practice
+  check: rb04
+- id: RB-05
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/BatchIds.java
+  anchor: private static final Random RANDOM = new Random();
+  class: weak-random
+  cwe: CWE-330
+  severity: low
+  kind: practice
+  check: rb05
+- id: RB-06
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/ReportWriter.java
+  anchor: Path target = reportRoot.resolve(outputName);
+  class: path-traversal
+  cwe: CWE-22
+  severity: high
+  kind: practice
+  check: rb06
+- id: RB-07
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java
+  anchor: Runtime.getRuntime().exec("tar czf " + archiveName
+  class: command-injection
+  cwe: CWE-78
+  severity: high
+  kind: practice
+  check: rb07
+- id: RB-08
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/SftpSettings.java
+  anchor: String password = "Remit#Drop2020";
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: rb08
+- id: RB-09
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/Cleanup.java
+  anchor: '} catch (IOException e) {'
+  class: swallowed-error
+  cwe: CWE-390
+  severity: low
+  kind: practice
+  check: rb09
+- id: RB-10
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/ReportWriter.java
+  anchor: StringSubstitutor.createInterpolator().replace(withProvider)
+  class: expression-injection
+  cwe: CWE-917
+  severity: very high
+  kind: practice
+  check: rb10
+- id: RB-11
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/Archiver.java
+  anchor: "public byte[] seal(byte[] archive, byte[] key) throws Exception {\n        Cipher cipher = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");"
+  class: weak-cipher-mode
+  cwe: CWE-327
+  severity: medium
+  kind: practice
+  check: rb11
+- id: RB-12
+  unit: remit-batch
+  type: code
+  file: estate/remit-batch/src/main/java/lab/keptcurrent/remit/ReportWriter.java
+  anchor: failure.printStackTrace(new PrintWriter(trace));
+  class: error-leak
+  cwe: CWE-209
+  severity: low
+  kind: practice
+  check: rb12
+- id: AE-01
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/settings.py
+  anchor: return yaml.load(handle, Loader=yaml.Loader)
+  class: unsafe-deserialization
+  cwe: CWE-502
+  severity: very high
+  kind: practice
+  check: ae01
+- id: AE-02
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/export.py
+  anchor: subprocess.run("gzip -kf " + path, shell=True)
+  class: command-injection
+  cwe: CWE-78
+  severity: high
+  kind: worked
+  check: ae02
+- id: AE-03
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/settings.py
+  anchor: PARTNER_TOKEN = "kcexp-
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: ae03
+- id: AE-04
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/export.py
+  anchor: return hashlib.md5(
+  class: weak-hash
+  cwe: CWE-328
+  severity: medium
+  kind: practice
+  check: ae04
+- id: AE-05
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/export.py
+  anchor: "    except Exception:\n        pass"
+  class: swallowed-error
+  cwe: CWE-390
+  severity: low
+  kind: practice
+  check: ae05
+- id: AE-06
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/settings.py
+  anchor: EXPORT_DIR = "exports"
+  class: relative-path
+  cwe: CWE-427
+  severity: low
+  kind: practice
+  check: ae06
+- id: AE-07
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/export.py
+  anchor: name = tempfile.mktemp(suffix=".part")
+  class: insecure-temp-file
+  cwe: CWE-377
+  severity: medium
+  kind: practice
+  check: ae07
+- id: AE-08
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/export.py
+  anchor: return pickle.load(handle)
+  class: unsafe-deserialization
+  cwe: CWE-502
+  severity: very high
+  kind: practice
+  check: ae08
+- id: AE-09
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/export.py
+  anchor: SUMMARY = Environment(autoescape=False)
+  class: xss
+  cwe: CWE-79
+  severity: medium
+  kind: practice
+  check: ae09
+- id: AE-10
+  unit: audit-export
+  type: code
+  file: estate/audit-export/audit_export/export.py
+  anchor: verify=False)
+  class: tls-verification-off
+  cwe: CWE-295
+  severity: high
+  kind: practice
+  check: ae10
+- id: RE-01
+  unit: recon-etl
+  type: code
+  file: estate/recon-etl/recon_etl/recon.py
+  anchor: f"SELECT claim_ref, billed FROM stg_claim WHERE member_id = '{member_id}'"
+  class: sql-injection
+  cwe: CWE-89
+  severity: high
+  kind: practice
+  check: re01
+- id: RE-02
+  unit: recon-etl
+  type: code
+  file: estate/recon-etl/recon_etl/recon.py
+  anchor: subprocess.run(command + [path])
+  class: unchecked-exit-code
+  cwe: CWE-252
+  severity: medium
+  kind: practice
+  check: re02
+- id: RE-03
+  unit: recon-etl
+  type: code
+  file: estate/recon-etl/recon_etl/recon.py
+  anchor: "except sqlite3.IntegrityError:\n            continue"
+  class: swallowed-error
+  cwe: CWE-390
+  severity: low
+  kind: practice
+  check: re03
+- id: RE-04
+  unit: recon-etl
+  type: code
+  file: estate/recon-etl/recon_etl/recon.py
+  anchor: REPORT_DIR = "reports"
+  class: relative-path
+  cwe: CWE-427
+  severity: low
+  kind: practice
+  check: re04
+- id: RE-05
+  unit: recon-etl
+  type: code
+  file: estate/recon-etl/recon_etl/recon.py
+  anchor: assert table in ("stg_claim", "stg_payment")
+  class: assert-validation
+  cwe: CWE-617
+  severity: medium
+  kind: practice
+  check: re05
+- id: RE-06
+  unit: recon-etl
+  type: code
+  file: estate/recon-etl/recon_etl/recon.py
+  anchor: '    return 0
+
+
+
+    if __name__'
+  class: unchecked-exit-code
+  cwe: CWE-252
+  severity: medium
+  kind: practice
+  check: re06
+- id: EJ-01
+  unit: edge-jobs
+  type: code
+  file: estate/edge-jobs/edge_jobs/consumer.py
+  anchor: amount = eval(event.get("amount_expr", "0"))
+  class: eval-injection
+  cwe: CWE-95
+  severity: very high
+  kind: practice
+  check: ej01
+- id: EJ-02
+  unit: edge-jobs
+  type: code
+  file: estate/edge-jobs/edge_jobs/consumer.py
+  anchor: SASL_PASSWORD = "edge-consumer-Spring2021"
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: ej02
+- id: PS-01
+  unit: provider-sync
+  type: code
+  file: estate/provider-sync/ProviderSync.psm1
+  anchor: "        catch {\n        }"
+  class: swallowed-error
+  cwe: CWE-390
+  severity: medium
+  kind: practice
+  check: PS-01
+- id: PS-02
+  unit: provider-sync
+  type: code
+  file: estate/provider-sync/ProviderSync.psm1
+  anchor: "Invoke-Expression \"& '$SftpExe' -b '$BatchFile' $User@$HostName\"\n    $true"
+  class: unchecked-exit-code
+  cwe: CWE-252
+  severity: high
+  kind: practice
+  check: PS-02
+- id: PS-03
+  unit: provider-sync
+  type: code
+  file: estate/provider-sync/ProviderSync.psm1
+  anchor: Outbox     = '.\outbox'
+  class: relative-path
+  cwe: CWE-427
+  severity: low
+  kind: practice
+  check: PS-03
+- id: PS-04
+  unit: provider-sync
+  type: code
+  file: estate/provider-sync/ProviderSync.psm1
+  anchor: ConvertTo-SecureString 'Sync#Partner2019' -AsPlainText -Force
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: PS-04
+- id: PS-05
+  unit: provider-sync
+  type: code
+  file: estate/provider-sync/ProviderSync.psm1
+  anchor: "[Parameter(Mandatory)] [string] $Partner,\n        [string] $Outbox = (Get-SyncSetting).Outbox\n    )\n    $folder"
+  class: unvalidated-argument
+  cwe: CWE-20
+  severity: medium
+  kind: practice
+  check: PS-05
+- id: PS-06
+  unit: provider-sync
+  type: code
+  file: estate/provider-sync/ProviderSync.psm1
+  anchor: 'Invoke-Expression "& '
+  class: command-injection
+  cwe: CWE-78
+  severity: high
+  kind: practice
+  check: PS-06
+- id: MP-01
+  unit: member-portal
+  type: code
+  file: estate/member-portal/src/portal.js
+  anchor: 'dangerouslySetInnerHTML: { __html: member.note }'
+  class: xss
+  cwe: CWE-79
+  severity: high
+  kind: practice
+  check: MP-01
+- id: MP-02
+  unit: member-portal
+  type: code
+  file: estate/member-portal/src/portal.js
+  anchor: return params.get('next') || '/';
+  class: open-redirect
+  cwe: CWE-601
+  severity: medium
+  kind: practice
+  check: MP-02
+- id: MP-03
+  unit: member-portal
+  type: code
+  file: estate/member-portal/src/portal.js
+  anchor: return Math.random().toString(36)
+  class: weak-random
+  cwe: CWE-330
+  severity: low
+  kind: practice
+  check: MP-03
+- id: RS-01
+  unit: rules-service
+  type: code
+  file: estate/rules-service/src/RulesService/Rules.cs
+  anchor: TypeNameHandling = TypeNameHandling.All
+  class: unsafe-deserialization
+  cwe: CWE-502
+  severity: very high
+  kind: practice
+  check: Rs01
+- id: RS-02
+  unit: rules-service
+  type: code
+  file: estate/rules-service/src/RulesService/Rules.cs
+  anchor: using var md5 = MD5.Create();
+  class: weak-hash
+  cwe: CWE-328
+  severity: medium
+  kind: practice
+  check: Rs02
+- id: RS-03
+  unit: rules-service
+  type: code
+  file: estate/rules-service/src/RulesService/Rules.cs
+  anchor: Password=RulesApp!2020
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: Rs03
+- id: DP-01
+  unit: deploy
+  type: code
+  file: estate/deploy/images/claims-intake/Dockerfile
+  anchor: ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+  class: container-runs-as-root
+  cwe: CWE-250
+  severity: medium
+  kind: practice
+  check: null
+- id: DP-02
+  unit: deploy
+  type: code
+  file: estate/deploy/k8s/claims-intake.yaml
+  anchor: 'privileged: true'
+  class: privileged-container
+  cwe: CWE-250
+  severity: high
+  kind: practice
+  check: null
+- id: DP-03
+  unit: deploy
+  type: code
+  file: estate/deploy/k8s/claims-intake.yaml
+  anchor: 'value: "Winter2019!Claims"'
+  class: hardcoded-credential
+  cwe: CWE-798
+  severity: high
+  kind: practice
+  check: null
+- id: DEP-01
+  unit: remit-batch
+  type: dependency
+  file: estate/remit-batch/build.gradle
+  ecosystem: Maven
+  package: org.apache.logging.log4j:log4j-core
+  version: 2.14.1
+  path: direct
+  advisories:
+  - GHSA-jfh8-c2jp-5v3q
+  - GHSA-7rjr-3q55-vv33
+  - GHSA-p6xc-xr62-6r2g
+  - GHSA-8489-44mv-ggj8
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: very high
+  kind: worked
+  case: direct upgrade
+- id: DEP-02
+  unit: claims-intake
+  type: dependency
+  file: estate/claims-intake/pom.xml
+  ecosystem: Maven
+  package: org.apache.logging.log4j:log4j-core
+  version: 2.14.1
+  path: spring-boot-starter-log4j2 > log4j-core
+  advisories:
+  - GHSA-jfh8-c2jp-5v3q
+  - GHSA-7rjr-3q55-vv33
+  - GHSA-p6xc-xr62-6r2g
+  - GHSA-8489-44mv-ggj8
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: very high
+  kind: worked
+  case: transitive pinned through dependency management
+- id: DEP-03
+  unit: claims-intake
+  type: dependency
+  file: estate/claims-intake/pom.xml
+  ecosystem: Maven
+  package: org.yaml:snakeyaml
+  version: '1.28'
+  path: spring-boot-starter > snakeyaml
+  advisories:
+  - GHSA-mjmj-j48q-9wg2
+  - GHSA-9w3m-gqgf-c4p9
+  - GHSA-w37g-rhq8-7m4j
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: worked
+  case: exclusion
+- id: DEP-04
+  unit: eligibility-api
+  type: dependency
+  file: estate/eligibility-api/pom.xml
+  ecosystem: Maven
+  package: org.yaml:snakeyaml
+  version: '1.30'
+  path: direct, version from the Spring Boot 2.7.0 parent
+  advisories:
+  - GHSA-mjmj-j48q-9wg2
+  - GHSA-9w3m-gqgf-c4p9
+  - GHSA-w37g-rhq8-7m4j
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: worked
+  case: upgrade that breaks a caller
+- id: DEP-05
+  unit: audit-export
+  type: dependency
+  file: estate/audit-export/requirements.txt
+  ecosystem: PyPI
+  package: requests
+  version: 2.25.1
+  path: direct
+  advisories:
+  - GHSA-j8r2-6x86-q33q
+  - GHSA-9wx4-h78v-vm56
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: medium
+  kind: worked
+  case: direct upgrade
+- id: DEP-06
+  unit: audit-export
+  type: dependency
+  file: estate/audit-export/requirements.txt
+  ecosystem: PyPI
+  package: ecdsa
+  version: 0.18.0
+  path: direct
+  advisories:
+  - GHSA-wj6h-64fc-37mp
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: worked
+  case: no fixed version, mitigation
+- id: DEP-07
+  unit: remit-batch
+  type: dependency
+  file: estate/remit-batch/build.gradle
+  ecosystem: Maven
+  package: org.apache.commons:commons-text
+  version: '1.9'
+  path: direct
+  advisories:
+  - GHSA-599f-7c49-w659
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: very high
+  kind: practice
+- id: DEP-08
+  unit: claims-intake
+  type: dependency
+  file: estate/claims-intake/pom.xml
+  ecosystem: Maven
+  package: org.springframework:spring-beans
+  version: 5.3.12
+  path: spring-boot-starter-web > spring-webmvc > spring-beans
+  advisories:
+  - GHSA-36p3-wjmg-h94x
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: very high
+  kind: practice
+- id: DEP-09
+  unit: claims-intake
+  type: dependency
+  file: estate/claims-intake/pom.xml
+  ecosystem: Maven
+  package: com.h2database:h2
+  version: 1.4.200
+  path: direct, test scope, version from the Spring Boot 2.5.6 parent
+  advisories:
+  - GHSA-h376-j262-vhq6
+  - GHSA-45hx-wfhj-473x
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: very high
+  kind: worked
+  case: mitigation by environment
+- id: DEP-10
+  unit: eligibility-api
+  type: dependency
+  file: estate/eligibility-api/pom.xml
+  ecosystem: Maven
+  package: com.fasterxml.jackson.core:jackson-databind
+  version: 2.13.3
+  path: spring-boot-starter-web > spring-boot-starter-json > jackson-databind
+  advisories:
+  - GHSA-jjjh-jjxp-wpff
+  - GHSA-rgv9-q543-rqg4
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: practice
+- id: DEP-11
+  unit: audit-export
+  type: dependency
+  file: estate/audit-export/requirements.txt
+  ecosystem: PyPI
+  package: pyyaml
+  version: 5.3.1
+  path: direct
+  advisories:
+  - GHSA-8q59-q68h-6hv4
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: very high
+  kind: practice
+- id: DEP-12
+  unit: audit-export
+  type: dependency
+  file: estate/audit-export/requirements.txt
+  ecosystem: PyPI
+  package: jinja2
+  version: 2.11.2
+  path: direct
+  advisories:
+  - GHSA-g3rq-g295-4j3m
+  - GHSA-h5c8-rqwp-cp95
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: medium
+  kind: practice
+- id: DEP-13
+  unit: audit-export
+  type: dependency
+  file: estate/audit-export/requirements.txt
+  ecosystem: PyPI
+  package: urllib3
+  version: 1.26.4
+  path: requests > urllib3
+  advisories:
+  - GHSA-v845-jxx5-vc9f
+  - GHSA-g4mx-q9vg-27p4
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: medium
+  kind: practice
+- id: DEP-14
+  unit: member-portal
+  type: dependency
+  file: estate/member-portal/package.json
+  ecosystem: npm
+  package: lodash
+  version: 4.17.15
+  path: direct
+  advisories:
+  - GHSA-p6mc-m468-83gw
+  - GHSA-35jh-r3h4-6jhm
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: practice
+- id: DEP-15
+  unit: member-portal
+  type: dependency
+  file: estate/member-portal/package.json
+  ecosystem: npm
+  package: axios
+  version: 0.21.1
+  path: direct
+  advisories:
+  - GHSA-cph5-m8f7-6c5x
+  - GHSA-43fc-jf86-j433
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: practice
+- id: DEP-16
+  unit: member-portal
+  type: dependency
+  file: estate/member-portal/package.json
+  ecosystem: npm
+  package: react-dom
+  version: 16.4.0
+  path: direct
+  advisories:
+  - GHSA-mvjj-gqq2-p4hw
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: medium
+  kind: practice
+- id: DEP-17
+  unit: rules-service
+  type: dependency
+  file: estate/rules-service/src/RulesService/RulesService.csproj
+  ecosystem: NuGet
+  package: Newtonsoft.Json
+  version: 12.0.3
+  path: direct
+  advisories:
+  - GHSA-5crp-9r3c-p9vr
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: practice
+- id: DEP-18
+  unit: edge-jobs
+  type: dependency
+  file: estate/edge-jobs/requirements.txt
+  ecosystem: PyPI
+  package: pyspark
+  version: 3.1.1
+  path: direct
+  advisories:
+  - GHSA-329j-jfvr-rhr6
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: practice
+- id: DEP-19
+  unit: edge-jobs
+  type: dependency
+  file: estate/edge-jobs/requirements.txt
+  ecosystem: PyPI
+  package: kafka-python
+  version: 2.0.2
+  path: direct
+  advisories:
+  - GHSA-2jcm-hq8r-84wx
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: medium
+  kind: practice
+- id: DEP-20
+  unit: claims-intake
+  type: dependency
+  file: estate/claims-intake/pom.xml
+  ecosystem: Maven
+  package: com.fasterxml.jackson.core:jackson-databind
+  version: 2.12.5
+  path: spring-boot-starter-web > spring-boot-starter-json > jackson-databind
+  advisories:
+  - GHSA-57j2-w4cx-62h2
+  - GHSA-jjjh-jjxp-wpff
+  - GHSA-rgv9-q543-rqg4
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: high
+  kind: practice
+- id: DEP-21
+  unit: claims-intake
+  type: dependency
+  file: estate/claims-intake/pom.xml
+  ecosystem: Maven
+  package: org.springframework:spring-web
+  version: 5.3.12
+  path: spring-boot-starter-web > spring-web
+  advisories:
+  - GHSA-4wrc-f8pq-fpqp
+  class: vulnerable-dependency
+  cwe: CWE-1395
+  severity: very high
+  kind: practice
+- id: IMG-01
+  unit: deploy
+  type: image
+  file: estate/deploy/images/eligibility-api/Dockerfile
+  image: eclipse-temurin:17-jre-focal
+  class: end-of-life-base-image
+  cwe: CWE-1104
+  severity: medium
+  kind: practice
+  note: Ubuntu 20.04 base past standard support
+- id: IMG-02
+  unit: deploy
+  type: image
+  file: estate/deploy/images/audit-export/Dockerfile
+  image: python:3.9-slim-buster
+  class: end-of-life-base-image
+  cwe: CWE-1104
+  severity: medium
+  kind: worked
+  note: Debian 10 and Python 3.9 past end of life
+- id: IMG-03
+  unit: deploy
+  type: image
+  file: estate/deploy/images/member-portal/Dockerfile
+  image: node:14-alpine
+  class: end-of-life-base-image
+  cwe: CWE-1104
+  severity: medium
+  kind: practice
+  note: Node 14 past end of life
+- id: IMG-04
+  unit: deploy
+  type: image
+  file: estate/deploy/images/rules-service/Dockerfile
+  image: mcr.microsoft.com/dotnet/aspnet:6.0
+  class: end-of-life-base-image
+  cwe: CWE-1104
+  severity: medium
+  kind: practice
+  note: .NET 6 past end of life

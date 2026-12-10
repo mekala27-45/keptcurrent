@@ -1,0 +1,2 @@
+# recon-etl has no third party runtime dependencies. It uses the standard library sqlite3 driver here
+# and sqlcmd against SQL Server in the lab.

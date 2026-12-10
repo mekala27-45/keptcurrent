@@ -1,0 +1,3 @@
+partner: PARTNER01
+columns: [claim_ref, member_id, provider_id, amount, status]
+upload_url: https://partner.keptcurrent.example/upload

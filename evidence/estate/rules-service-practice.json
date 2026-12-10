@@ -1,0 +1,11 @@
+{
+  "unit": "rules-service",
+  "suite": "practice",
+  "runtime": "dotnet 8.0.134",
+  "command": "dotnet test tests/RulesService.Tests --filter Category=Practice",
+  "tests": 3,
+  "failures": 3,
+  "exit_code": 1,
+  "finished": "2026-12-10T03:38:41Z",
+  "host": "Linux 6.18.44-fc-v1478"
+}

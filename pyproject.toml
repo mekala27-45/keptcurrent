@@ -43,6 +43,6 @@ module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "estate/deploy/tests"]
 pythonpath = ["."]
 addopts = "-q"

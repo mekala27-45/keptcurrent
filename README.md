@@ -18,15 +18,15 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 0 capabilities ran, 1 ran here only, 24 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 0 capabilities ran, 3 ran here only, 22 are not built yet, out of 25.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
 | 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | local only | session linux machine | `evidence/gates/local-step1.txt` |
 | 1 | Continuous integration on the Linux runner | not built |  |  |
 | 1 | Continuous integration on the Windows runner | not built |  |  |
-| 2 | Ten estate units that build and pass their tests | not built |  |  |
-| 2 | Planted inventory, the truth scans are scored against | not built |  |  |
+| 2 | Ten estate units that build and pass their tests | local only | session linux machine | `evidence/estate` |
+| 2 | Planted inventory, the truth scans are scored against | local only | session linux machine | `evidence/advisories/osv-2026-12-10.json` |
 | 3 | Scanners pinned to versions and verified by checksum | not built |  |  |
 | 3 | A scan that did not run fails the job | not built |  |  |
 | 3 | One findings store from SARIF, with stable fingerprints | not built |  |  |
@@ -48,6 +48,21 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 16 | Dashboard from the manifest | not built |  |  |
 | 18 | Demo video | not built |  |  |
 
+## The estate
+
+| Unit | Stack | Runtime that ran the tests | Unit tests | Practice checks | Planted items |
+| --- | --- | --- | ---: | ---: | ---: |
+| claims-intake | Java 8, Spring Boot 2.5, Maven | openjdk version 1.8.0_514 | 8 | 11 | 17 |
+| eligibility-api | Java 17, Spring Boot 2.7, Maven | openjdk version 17.0.21.1 2026-11-17 | 10 | 12 | 14 |
+| remit-batch | Java 11, Gradle | openjdk version 11.0.33.1 2026-11-17 | 13 | 10 | 14 |
+| audit-export | Python 3.9 | Python 3.9.25 | 7 | 10 | 15 |
+| recon-etl | Python 3.9 and SQL | Python 3.9.25 | 5 | 6 | 6 |
+| edge-jobs | PySpark and Kafka, Python 3.9 | Python 3.9.25 | 2 | 2 | 4 |
+| provider-sync | PowerShell 7 | PowerShell 7.7.1 | 4 | 6 | 6 |
+| member-portal | React 16, Node | v22.23.5 | 4 | 3 | 6 |
+| rules-service | .NET 8 | dotnet 8.0.134 | 3 | 3 | 4 |
+| deploy | Dockerfiles and manifests | Python 3.13.18 | 3 | 0 | 7 |
+
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
@@ -67,8 +82,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 - Continuous integration on the Linux runner
 - Continuous integration on the Windows runner
-- Ten estate units that build and pass their tests
-- Planted inventory, the truth scans are scored against
 - Scanners pinned to versions and verified by checksum
 - A scan that did not run fails the job
 - One findings store from SARIF, with stable fingerprints

@@ -1,0 +1,147 @@
+{
+  "values": {
+    "estate.unit_tests": {
+      "value": 59,
+      "format": "int",
+      "source": "evidence/estate"
+    },
+    "estate.practice_checks": {
+      "value": 63,
+      "format": "int",
+      "source": "evidence/estate"
+    },
+    "inventory.items": {
+      "value": 93,
+      "format": "int",
+      "source": "inventory/planted.yaml"
+    },
+    "inventory.worked": {
+      "value": 14,
+      "format": "int",
+      "source": "inventory/planted.yaml"
+    },
+    "inventory.practice": {
+      "value": 79,
+      "format": "int",
+      "source": "inventory/planted.yaml"
+    },
+    "inventory.code": {
+      "value": 68,
+      "format": "int",
+      "source": "inventory/planted.yaml"
+    },
+    "inventory.dependencies": {
+      "value": 21,
+      "format": "int",
+      "source": "inventory/planted.yaml"
+    },
+    "inventory.advisories_read": {
+      "value": 40,
+      "format": "int",
+      "source": "evidence/advisories/osv-2026-12-10.json"
+    }
+  },
+  "tables": {
+    "estate.units": {
+      "columns": [
+        "Unit",
+        "Stack",
+        "Runtime that ran the tests",
+        "Unit tests",
+        "Practice checks",
+        "Planted items"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "int",
+        "int",
+        "int"
+      ],
+      "rows": [
+        [
+          "claims-intake",
+          "Java 8, Spring Boot 2.5, Maven",
+          "openjdk version 1.8.0_514",
+          8,
+          11,
+          17
+        ],
+        [
+          "eligibility-api",
+          "Java 17, Spring Boot 2.7, Maven",
+          "openjdk version 17.0.21.1 2026-11-17",
+          10,
+          12,
+          14
+        ],
+        [
+          "remit-batch",
+          "Java 11, Gradle",
+          "openjdk version 11.0.33.1 2026-11-17",
+          13,
+          10,
+          14
+        ],
+        [
+          "audit-export",
+          "Python 3.9",
+          "Python 3.9.25",
+          7,
+          10,
+          15
+        ],
+        [
+          "recon-etl",
+          "Python 3.9 and SQL",
+          "Python 3.9.25",
+          5,
+          6,
+          6
+        ],
+        [
+          "edge-jobs",
+          "PySpark and Kafka, Python 3.9",
+          "Python 3.9.25",
+          2,
+          2,
+          4
+        ],
+        [
+          "provider-sync",
+          "PowerShell 7",
+          "PowerShell 7.7.1",
+          4,
+          6,
+          6
+        ],
+        [
+          "member-portal",
+          "React 16, Node",
+          "v22.23.5",
+          4,
+          3,
+          6
+        ],
+        [
+          "rules-service",
+          ".NET 8",
+          "dotnet 8.0.134",
+          3,
+          3,
+          4
+        ],
+        [
+          "deploy",
+          "Dockerfiles and manifests",
+          "Python 3.13.18",
+          3,
+          0,
+          7
+        ]
+      ],
+      "source": "evidence/estate"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eligibility-api
+  labels: {app: eligibility-api}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: eligibility-api}
+  template:
+    metadata:
+      labels: {app: eligibility-api}
+    spec:
+      containers:
+        - name: eligibility-api
+          image: keptcurrent/eligibility-api:2.2.0
+          ports: [{containerPort: 8080}]
+          resources:
+            limits: {cpu: "1", memory: 768Mi}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false

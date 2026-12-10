@@ -1,0 +1,11 @@
+{
+  "unit": "eligibility-api",
+  "suite": "practice",
+  "runtime": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "command": "mvn -B -q test -Dpractice",
+  "tests": 12,
+  "failures": 12,
+  "exit_code": 1,
+  "finished": "2026-12-10T03:38:24Z",
+  "host": "Linux 6.18.44-fc-v1478"
+}
