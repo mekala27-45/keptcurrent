@@ -723,6 +723,8 @@ items:
   severity: very high
   kind: worked
   case: transitive pinned through dependency management
+  state: fixed
+  fixed_by: D02
 - id: DEP-03
   unit: claims-intake
   type: dependency
