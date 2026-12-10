@@ -1,0 +1,79 @@
+# Each slow or wrong piece, how to measure it, and whether it is a worked example or practice.
+# setup runs unmeasured before a side; measure is timed with STATISTICS IO, TIME and XML on;
+# rollback wraps the measured call in a transaction that is rolled back; check returns ok and detail.
+# A practice piece's after side is the file Ajay writes under practice/sql-tuning/<id>/.
+tunings:
+  S01:
+    title: claims in a month
+    pattern: a predicate that cannot use an index
+    kind: worked
+    before: {measure: slow/S01-month-filter.sql}
+    after: {measure: tuning/S01/after.sql}
+  S02:
+    title: claims for one member
+    pattern: a hidden type conversion
+    kind: worked
+    before: {setup: [slow/S02-claims-for-member.sql], measure: tuning/S02/exec.sql}
+    after: {setup: [tuning/S02/after-proc.sql], measure: tuning/S02/exec.sql}
+    teardown: [slow/S02-claims-for-member.sql]
+  S03:
+    title: payments for one claim
+    pattern: a missing index
+    kind: worked
+    before: {setup: [tuning/S03/drop-index.sql], measure: slow/S03-payments-for-claim.sql}
+    after: {setup: [tuning/S03/create-index.sql], measure: slow/S03-payments-for-claim.sql}
+    teardown: [tuning/S03/drop-index.sql]
+  S04:
+    title: claims for one provider with dates and amounts
+    pattern: a key lookup
+    kind: practice
+    before: {measure: slow/S04-provider-lookup.sql}
+    after: {setup: [practice/sql-tuning/S04/setup.sql], measure: practice/sql-tuning/S04/query.sql}
+    teardown: [practice/sql-tuning/S04/undo.sql]
+    min_cut: 0.3
+  S05:
+    title: net amount function in a filter
+    pattern: a scalar function in a filter
+    kind: practice
+    before: {setup: [slow/S05-net-amount-function.sql], measure: tuning/S05/query.sql}
+    after: {setup: [practice/sql-tuning/S05/setup.sql], measure: practice/sql-tuning/S05/query.sql}
+    metric: cpu
+    min_cut: 0.3
+  S06:
+    title: close old denied claims
+    pattern: a cursor that should be one statement
+    kind: practice
+    before: {setup: [slow/S06-close-old-denied.sql], measure: tuning/S06/exec.sql, result: tuning/S06/result.sql, rollback: true}
+    after: {setup: [practice/sql-tuning/S06/procedure.sql], measure: tuning/S06/exec.sql, result: tuning/S06/result.sql, rollback: true}
+    teardown: [slow/S06-close-old-denied.sql]
+    min_cut: 0.3
+  S07:
+    title: claims for a provider after a small provider cached the plan
+    pattern: a procedure hurt by a cached plan
+    kind: practice
+    before: {setup: [slow/S07-claims-for-provider.sql, tuning/S07/warm-small.sql], measure: tuning/S07/exec.sql}
+    after: {setup: [practice/sql-tuning/S07/procedure.sql, tuning/S07/warm-small.sql], measure: tuning/S07/exec.sql}
+    teardown: [slow/S07-claims-for-provider.sql]
+    min_cut: 0.3
+  S08:
+    title: audit of claim status changes
+    pattern: a trigger that assumes one row
+    kind: practice
+    before: {setup: [slow/S08-status-audit-trigger.sql], check: tuning/S08/check.sql}
+    after: {setup: [practice/sql-tuning/S08/trigger.sql], check: tuning/S08/check.sql}
+    teardown: [slow/S08-status-audit-trigger.sql]
+  S09:
+    title: claims of one late batch day
+    pattern: stale statistics
+    kind: practice
+    before: {setup: [tuning/S09/load-late-day.sql], measure: slow/S09-late-day.sql}
+    after: {setup: [tuning/S09/load-late-day.sql, practice/sql-tuning/S09/fix.sql], measure: slow/S09-late-day.sql}
+    teardown: [tuning/S09/teardown.sql]
+    min_cut: 0.3
+  S10:
+    title: post a payment
+    pattern: a transaction left open on error
+    kind: practice
+    before: {setup: [slow/S10-post-payment.sql], check: tuning/S10/check.sql}
+    after: {setup: [practice/sql-tuning/S10/procedure.sql], check: tuning/S10/check.sql}
+    teardown: [slow/S10-post-payment.sql]

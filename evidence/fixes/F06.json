@@ -1,0 +1,51 @@
+{
+ "id": "F06",
+ "branch": "fix/F06-export-compress",
+ "items": [
+  "AE-02"
+ ],
+ "test": {
+  "kind": "pytest",
+  "select": "tests/test_export.py::test_compress_passes_the_path_as_one_argument"
+ },
+ "test_commit": "492d072390647b4a2b52ec027d9cceb4296385b4",
+ "fix_commit": "11143fc8ec8a208f2186d7646627d19c5c9666d2",
+ "test_failed_before": true,
+ "test_passed_after": true,
+ "unit_suite_after": {
+  "passed": true,
+  "tests": 8,
+  "failures": 0,
+  "runtime": "Python 3.9.25"
+ },
+ "rescan": {
+  "ran": true,
+  "scanners": [
+   "bandit 1.9.4",
+   "gitleaks v8.30.1",
+   "grype v0.122.1",
+   "osv-scanner v2.7.1",
+   "semgrep 1.189.0"
+  ],
+  "items_still_reported": [],
+  "clean": true,
+  "found_by_any_scanner": [
+   "AE-01",
+   "AE-03",
+   "AE-04",
+   "AE-05",
+   "AE-07",
+   "AE-08",
+   "AE-09",
+   "AE-10",
+   "DEP-05",
+   "DEP-06",
+   "DEP-11",
+   "DEP-12",
+   "DEP-13"
+  ]
+ },
+ "verified": true,
+ "verified_at": "2026-12-10T04:54:37Z",
+ "before_output_tail": " test_compress_passes_the_path_as_one_argument(tmp_path):\n        path = tmp_path / \"claims export.csv\"\n        path.write_text(\"claim_ref\\n\")\n        out = export.compress(str(path))\n>       assert os.path.exists(out) and out.endswith(\"claims export.csv.gz\")\nE       AssertionError: assert (False)\nE        +  where False = <function exists at 0x7eff8a22aa60>('/tmp/pytest-of-root/pytest-36/test_compress_passes_the_path_0/claims export.csv.gz')\nE        +    where <function exists at 0x7eff8a22aa60> = <module 'posixpath' from '/root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/posixpath.py'>.exists\nE        +      where <module 'posixpath' from '/root/.local/share/uv/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/posixpath.py'> = os.path\n\ntests/test_export.py:61: AssertionError\n----------------------------- Captured stderr call -----------------------------\ngzip: /tmp/pytest-of-root/pytest-36/test_compress_passes_the_path_0/claims: No such file or directory\ngzip: export.csv: No such file or directory\n=========================== short test summary info ============================\nFAILED tests/test_export.py::test_compress_passes_the_path_as_one_argument - ...\n"
+}

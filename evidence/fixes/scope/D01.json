@@ -1,0 +1,88 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "overlap": [
+        "batch",
+        "remit"
+      ],
+      "path": "estate/remit-batch/build.gradle",
+      "reasons": [
+        "intent/path overlap: batch, remit"
+      ],
+      "relatedness": 0.5,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 21,
+      "deletions": 4,
+      "overlap": [
+        "batch",
+        "remit"
+      ],
+      "path": "estate/remit-batch/gradle.lockfile",
+      "reasons": [
+        "intent/path overlap: batch, remit"
+      ],
+      "relatedness": 0.5,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "overlap": [
+        "batch",
+        "remit"
+      ],
+      "path": "estate/remit-batch/src/test/java/lab/keptcurrent/remit/RemitBatchTest.java",
+      "reasons": [
+        "intent/path overlap: batch, remit"
+      ],
+      "relatedness": 0.5,
+      "signals": [],
+      "subsystem": "estate"
+    }
+  ],
+  "intent": "upgrade log4j in remit-batch to 2.26.1",
+  "likely_creep": [
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 34,
+    "deletions": 6,
+    "files_touched": 4,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 3,
+      "inventory": 1
+    }
+  }
+}
