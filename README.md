@@ -18,27 +18,28 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 8 capabilities ran, 4 ran here only, 13 are not built yet, out of 25.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 11 capabilities ran, 6 ran here only, 9 are not built yet, out of 26.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
-| 1 | Commit gates (dashes, statement, company, identifiers, pins, claims) | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
-| 1 | Continuous integration on the Linux runner | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
-| 1 | Continuous integration on the Windows runner | ran | github actions | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
-| 2 | Ten estate units that build and pass their tests | ran | github actions | `evidence/ci/estate-48466029766/run.json` |
+| 1 | Commit gates on every push | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Tests on the Linux runner | ran | github actions | `evidence/ci/ci-48466030201/run.json` |
+| 1 | Tests on the Windows runner | ran | github actions | `evidence/ci/windows-48463257703/windows-evidence/runner-facts.json` |
+| 2 | Ten estate units build and pass | ran | github actions | `evidence/ci/estate-48466029766/run.json` |
 | 2 | Planted inventory, the truth scans are scored against | local only | session linux machine | `evidence/advisories/osv-2026-12-10.json` |
-| 3 | Scanners pinned to versions and verified by checksum | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
-| 3 | A scan that did not run fails the job | ran | github actions | `tests/scan/test_scan.py` |
-| 3 | One findings store from SARIF, with stable fingerprints | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
-| 3 | Scanner scorecard against the inventory, as sets | ran | github actions | `evidence/ci/scan-48469363306/scorecard.json` |
+| 3 | Scanners pinned and checksum verified | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | A scan that did not run fails | ran | github actions | `tests/scan/test_scan.py` |
+| 3 | One findings store with stable fingerprints | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
+| 3 | Scorecard against the planted inventory | ran | github actions | `evidence/ci/scan-48469363306/scorecard.json` |
 | 4 | Policy, statuses per unit and grace periods | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Written mitigations with approver and expiry | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
-| 5 | Twelve worked fixes with tests, rescans and change records | not built |  |  |
-| 6 | Scheduled task monitor catching planted failures | not built |  |  |
-| 7 | SQL Server tuning measured before and after | not built |  |  |
-| 8 | Practice folder with checkers and setup page | not built |  |  |
-| 9 | Public results page | not built |  |  |
+| 5 | Twelve worked fixes with tests, rescans and change records | local only | session linux machine, throwaway worktrees | `evidence/fixes/pull-requests.json` |
+| 6 | Scheduled task monitor catching planted failures | ran | github actions | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
+| 7 | SQL Server tuning measured before and after | ran | github actions | `evidence/ci/sql-48475935819/run.json` |
+| 8 | Practice folder with checkers and setup page | ran | github actions | `evidence/ci/practice-48485951546/run.json` |
+| 8 | Reference fixes for practice findings outside the Java units | not built |  |  |
+| 9 | Results page rendered from the manifest | local only | session machine; not published, GitHub Pages is not switched on | `site/index.html` |
 | 10 | SFTP failure drills and runbook | not built |  |  |
 | 11 | Three migrations with parity test and records | not built |  |  |
 | 12 | Assisted remediation with guardrails, measured | not built |  |  |
@@ -91,6 +92,25 @@ Scored against `inventory/planted.yaml` as sets of item ids. 73 of 93 planted it
 
 A second scan of the same code kept every finding: 441 new in the first scan, 441 open and 0 new in the second.
 
+## Worked fixes
+
+12 worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; 12 of 12 passed all four. The pull requests wait for me to review and merge; nothing merges itself.
+
+| Fix | Items | Case | Test fails before | Passes after | Unit tests after | Rescan clean | Pull request |
+| --- | --- | --- | --- | --- | ---: | --- | --- |
+| F01 | CI-01 | code | yes | yes | 9 | yes | #1 |
+| F02 | CI-04 | code | yes | yes | 9 | yes | #2 |
+| F03 | EA-01 | code | yes | yes | 11 | yes | #3 |
+| F04 | RB-01 | code | yes | yes | 14 | yes | #4 |
+| F05 | RB-02 | code | yes | yes | 14 | yes | #5 |
+| F06 | AE-02 | code | yes | yes | 8 | yes | #6 |
+| D01 | DEP-01 | direct upgrade | yes | yes | 14 | yes | #7 |
+| D02 | DEP-02 | transitive pinned through dependency management | yes | yes | 9 | yes | #8 |
+| D03 | DEP-03 | exclusion | yes | yes | 9 | yes | #9 |
+| D04 | DEP-04, EA-03 | upgrade that breaks a caller | yes | yes | 11 | yes | #10 |
+| D05 | DEP-05 | direct upgrade, newest release the runtime allows | yes | yes | 8 | yes | #11 |
+| D06 | DEP-06 | no fixed version for one advisory, handled by a mitigation | yes | yes | 8 | yes | #12 |
+
 ## Policy and status
 
 The lab policy is `policy/policy.yaml`, an example written for practice: very high and high findings may not stay open past their grace period, a finding on the known exploited list gets the shortest grace, and a unit must be scanned at least weekly. Status is pass, conditional while every such finding is inside its grace period, or did not pass. The second status column shows the same findings a month on, with no fix and no rescan.
@@ -139,9 +159,63 @@ The feeds behind the priority, locked by digest:
 | kev.json.gz | https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json | 1,821 | 2026-12-10T04:27:44Z | 7228122a57127d8b |
 | osv-records.json.gz | https://api.osv.dev/v1/vulns/<id> | 1,270 | 2026-12-10T04:27:44Z | 011f5c5e5f169e1a |
 
+## Scheduled task monitor
+
+`ops/tasks` registers 18 tasks on a Windows runner: six healthy jobs and 12 with a planted failure (zero exit with no file, a missing start folder, a relative path, an account without the batch logon right, a disabled task, a missed run, an overlap, a time limit, late input, a full disk, an unsigned script under AllSigned, an empty file). The monitor reads each task's state, its last result, the operational log events and the output it promised, and names a status and a cause. It caught 12 of 12 planted failures and classified 18 of 18 tasks as planned.
+
+| Task | Planned | Monitor said | Cause it named | Match |
+| --- | --- | --- | --- | --- |
+| KC-Export | healthy | healthy | none | yes |
+| KC-Load | healthy | healthy | none | yes |
+| KC-Transfer | healthy | healthy | none | yes |
+| KC-Cleanup | healthy | healthy | none | yes |
+| KC-Report | healthy | healthy | none | yes |
+| KC-Sync | healthy | healthy | none | yes |
+| KC-F01-ZeroNoFile | silent failure | silent failure | the script returned zero and wrote no file | yes |
+| KC-F02-WrongStartFolder | failed | failed | the start folder C:\kc-lab\jobs-retired does not exist | yes |
+| KC-F03-RelativePath | silent failure | silent failure | a relative path sent the output to C:\Windows\System32\kc-out\relative-report-20261210.csv | yes |
+| KC-F04-NoBatchRight | failed | failed | the account kc_nopriv could not log on to run the task (events 101 and 104); most likely it lacks the log on as a batch job right | yes |
+| KC-F05-Disabled | missed | missed | the task is disabled, so it does not run at its scheduled time | yes |
+| KC-F06-MissedRun | missed | missed | the task has not run since it was registered; a run missed while the machine was off is not made up | yes |
+| KC-F07-Overlap | running too long | running too long | a new run was refused because the last one is still running (event 322) | yes |
+| KC-F08-TimeLimit | failed | failed | the run was stopped at its time limit | yes |
+| KC-F09-LateInput | silent failure | silent failure | the input file arrived after the run started, and the job exited zero without it | yes |
+| KC-F10-FullDisk | failed | failed | the volume that holds the output is full | yes |
+| KC-F11-ExecutionPolicy | failed | failed | the execution policy AllSigned refused the unsigned script | yes |
+| KC-F12-EmptyFile | silent failure | silent failure | the file has 0 rows, fewer than the 1 expected | yes |
+
+## SQL Server tuning
+
+A schema of claims, members, providers and payments with 400,000 generated claims and 350,000 payments, on Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) . Ten slow or wrong pieces sit in `ops/sql/slow/`; 3 are tuned here and the rest are practice. Each tuning runs once to warm the cache and five times measured; reads are from the last run, times are medians, and the result must be the same before and after. Plans are kept as `.sqlplan` files beside the numbers.
+
+| Piece | Pattern | Where | Reads before | Reads after | Cut | Elapsed ms before | Elapsed ms after | Same result | Plan |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| S01 | a predicate that cannot use an index | session container | 648 | 21 | 96.8% | 54.0 | 1.0 | yes | Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S02 | a hidden type conversion | session container | 1,071 | 27 | 97.5% | 100.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
+| S03 | a missing index | session container | 1,261 | 3 | 99.8% | 19.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S01 | a predicate that cannot use an index | Linux runner container | 648 | 21 | 96.8% | 39.0 | 1.0 | yes | Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S02 | a hidden type conversion | Linux runner container | 1,071 | 27 | 97.5% | 68.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
+| S03 | a missing index | Linux runner container | 1,261 | 3 | 99.8% | 14.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S01 | a predicate that cannot use an index | Windows runner LocalDB | 648 | 21 | 96.8% | 45.0 | 1.0 | yes | Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+| S02 | a hidden type conversion | Windows runner LocalDB | 1,071 | 27 | 97.5% | 90.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
+| S03 | a missing index | Windows runner LocalDB | 1,261 | 3 | 99.8% | 15.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
+
 ## Using the practice folder
 
-Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+Start with `practice/SETUP.md` on a Windows computer, then `practice/README.md`. There are fifteen PowerShell drills, ten Python drills, twelve SQL drills, the Java practice findings in three units, and twenty scenario cards. Each drill states the time a prepared person needs. Run its checker with `uv run python practice/check.py <id>`; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+
+The reference answers are on the `answers` branch and never on main. Every checker was run three ways: on the starter, on a plausible wrong answer, and on the reference answer. A checker counts as proven when it fails the first two and passes the third; for a Java finding the wrong answer is main itself, and the answers tree is rescanned afterwards.
+
+| Group | Where | Checkers | Proven | Rescan of the answers | Answers commit |
+| --- | --- | ---: | ---: | --- | --- |
+| powershell | session | 15 | 15 | not part of this check | 9b35bc6 |
+| python | session | 10 | 10 | not part of this check | 9b35bc6 |
+| sql | session | 12 | 12 | not part of this check | 9b35bc6 |
+| java | session | 30 | 30 | 23 of 23 found on main, gone after | 25fbdb8 |
+| powershell | Windows runner | 15 | 15 | not part of this check | 7001440 |
+| python | Windows runner | 10 | 10 | not part of this check | 7001440 |
+| sql | Windows runner | 12 | 12 | not part of this check | 7001440 |
+| java | Linux runner | 30 | 30 | 23 of 23 found on main, gone after | 7001440 |
 
 ## How it was built
 
@@ -156,11 +230,7 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 ## What is not built
 
-- Twelve worked fixes with tests, rescans and change records
-- Scheduled task monitor catching planted failures
-- SQL Server tuning measured before and after
-- Practice folder with checkers and setup page
-- Public results page
+- Reference fixes for practice findings outside the Java units
 - SFTP failure drills and runbook
 - Three migrations with parity test and records
 - Assisted remediation with guardrails, measured

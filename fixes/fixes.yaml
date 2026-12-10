@@ -1,0 +1,148 @@
+# The twelve worked fixes. Each branch has two commits: the test (which fails) and the fix.
+# fixes/verify.py proves each one and writes evidence/fixes/<id>.json.
+fixes:
+- id: F01
+  branch: fix/F01-member-search-sql
+  unit: claims-intake
+  items:
+  - CI-01
+  type: code
+  case: bind the member id in member search
+  test:
+    kind: maven
+    select: ClaimsIntakeTest#memberSearchTreatsInputAsAValue
+  test_commit: df53702ea266eb9d44484c33cab198f5ab8ef2d9
+  fix_commit: b6504b52acc45d2704d38aa449b1200bbfe77dad
+- id: F02
+  branch: fix/F02-attachment-path
+  unit: claims-intake
+  items:
+  - CI-04
+  type: code
+  case: keep attachment reads inside the attachment folder
+  test:
+    kind: maven
+    select: ClaimsIntakeTest#attachmentNameCannotLeaveTheFolder
+  test_commit: 9a517c0371759ee3d3c667db2e24b30a1a9adf40
+  fix_commit: 0134e39e9ad39c1782ea183b3a4ffdef9ad5a8e6
+- id: F03
+  branch: fix/F03-eligibility-xxe
+  unit: eligibility-api
+  items:
+  - EA-01
+  type: code
+  case: refuse a DTD in eligibility requests
+  test:
+    kind: maven
+    select: EligibilityApiTest#requestXmlDoesNotResolveExternalEntities
+  test_commit: 8707a77c39d5d821f51ec11873c0faaa4e79f0eb
+  fix_commit: b31a549b4cc2d0e43d6d8b2c0ddcdaa824cbdeba
+- id: F04
+  branch: fix/F04-remit-log-line
+  unit: remit-batch
+  items:
+  - RB-01
+  type: code
+  case: log skipped remittance lines as printable text
+  test:
+    kind: gradle
+    select: lab.keptcurrent.remit.RemitBatchTest.skippedLinesAreLoggedWithoutLineBreaksOrControlCharacters
+  test_commit: 0286024a2b7d3119da988ac0f1418ab17a5b0d7f
+  fix_commit: 7c656bee858fdfb5990ca3d1d91acfa716927ddc
+- id: F05
+  branch: fix/F05-checkpoint-filter
+  unit: remit-batch
+  items:
+  - RB-02
+  type: code
+  case: filter what the checkpoint reader accepts
+  test:
+    kind: gradle
+    select: lab.keptcurrent.remit.RemitBatchTest.checkpointRefusesATypeItNeverWrites
+  test_commit: 5cf8c5a3fd84254625933e860e10b5620eb2f948
+  fix_commit: ccbb5770c3a8d649dcfef5dcbf99e8348437bbd5
+- id: F06
+  branch: fix/F06-export-compress
+  unit: audit-export
+  items:
+  - AE-02
+  type: code
+  case: run gzip with an argument list and check its exit code
+  test:
+    kind: pytest
+    select: tests/test_export.py::test_compress_passes_the_path_as_one_argument
+  test_commit: 492d072390647b4a2b52ec027d9cceb4296385b4
+  fix_commit: 11143fc8ec8a208f2186d7646627d19c5c9666d2
+- id: D01
+  branch: fix/D01-remit-log4j
+  unit: remit-batch
+  items:
+  - DEP-01
+  type: dependency
+  case: direct upgrade
+  test:
+    kind: gradle
+    select: lab.keptcurrent.remit.RemitBatchTest.loggedTextIsNotExpandedByLookups
+  test_commit: f4bfe722100f3c54f44420a1e748244a101f73f6
+  fix_commit: d63c63f9a4d5540c5341bb263f6bb22d490508ab
+- id: D02
+  branch: fix/D02-claims-log4j-managed
+  unit: claims-intake
+  items:
+  - DEP-02
+  type: dependency
+  case: transitive pinned through dependency management
+  test:
+    kind: maven
+    select: ClaimsIntakeTest#loggedTextIsNotExpandedByLookups
+  test_commit: a6b9ad3519b3da5eb333b7c65fd023511056f58b
+  fix_commit: 4bdf88bb7385c430ba59d50a4ab2370894cd5c61
+- id: D03
+  branch: fix/D03-claims-drop-snakeyaml
+  unit: claims-intake
+  items:
+  - DEP-03
+  type: dependency
+  case: exclusion
+  test:
+    kind: maven
+    select: ClaimsIntakeTest#snakeyamlIsNotOnTheClasspath
+  test_commit: fb47ebc61535b3566205afafd7c823a9840f689a
+  fix_commit: cb75e74456e748d1e06bc611568cfe0755b7152f
+- id: D04
+  branch: fix/D04-eligibility-snakeyaml
+  unit: eligibility-api
+  items:
+  - DEP-04
+  - EA-03
+  type: dependency
+  case: upgrade that breaks a caller
+  test:
+    kind: maven
+    select: EligibilityApiTest#uploadedYamlCannotBuildArbitraryTypes
+  test_commit: 4cd34be48ba94a23d6fe15ad87ad6b0647492524
+  fix_commit: 3a938c9eafa9df89d84c14a4194230448ad18a53
+- id: D05
+  branch: fix/D05-export-requests
+  unit: audit-export
+  items:
+  - DEP-05
+  type: dependency
+  case: direct upgrade, newest release the runtime allows
+  test:
+    kind: pytest
+    select: tests/test_export.py::test_requests_is_at_or_past_its_fixed_versions
+  test_commit: 3616a86b17674d2655536127715b642cedbd6341
+  fix_commit: e921ea35becbaf2bb283361d0f984f0235f436d6
+- id: D06
+  branch: fix/D06-export-ecdsa
+  unit: audit-export
+  items:
+  - DEP-06
+  type: dependency
+  case: no fixed version for one advisory, handled by a mitigation
+  test:
+    kind: pytest
+    select: tests/test_export.py::test_ecdsa_is_at_or_past_the_fix_for_the_der_length_advisory
+  test_commit: e46a1bf47a782150866914b48a1bb5c4bd53ce66
+  fix_commit: b2b3a4c2be863c71e26ebaed61089747f98d0aea

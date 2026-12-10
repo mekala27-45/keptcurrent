@@ -1,0 +1,196 @@
+{% set repo = "https://github.com/mekala27-45/keptcurrent" %}
+{% set blob = repo ~ "/blob/main/" %}
+{% set ran = ledger.entries | selectattr("status", "equalto", "ran") | list %}
+{% set local = ledger.entries | selectattr("status", "equalto", "local only") | list %}
+{% set later = ledger.entries | selectattr("status", "equalto", "not built") | list %}
+{% set group_name = {"powershell": "PowerShell drill", "python": "Python drill", "sql": "SQL drill", "java": "Java practice finding"} %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keptcurrent: results</title>
+<meta name="description" content="Results of a compliance engineering practice lab, each number read from a recorded run.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="#top">Keptcurrent</a>
+    <nav aria-label="Sections">
+      <a href="#record">The record</a>
+      <a href="#readings">Readings</a>
+      <a href="#practice">Practice</a>
+      <a href="{{ repo }}">Repository</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Every number here came from a run.</h1>
+        <p class="lead">An old estate on purpose, scanned, fixed and recorded on GitHub runners.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="{{ repo }}">Open the repository</a>
+          <a class="btn" href="{{ blob }}evidence/ledger.yaml">Read the ledger</a>
+        </div>
+      </div>
+      <figure class="reading-panel" aria-labelledby="reading-caption">
+        <div class="reading-panel__head">
+          <span>Scorecard, second scan</span>
+          <a class="measured" href="{{ blob }}evidence/scorecard/20261210-b.json">20261210-b.json</a>
+        </div>
+        <div class="reading-panel__body">
+          <p class="reading">{{ v('scorecard.found_any') }} of {{ v('scorecard.in_scope') }}</p>
+          <p id="reading-caption" class="reading-panel__what">planted weaknesses found by at least one pinned scanner</p>
+        </div>
+        <dl class="reading-panel__facts">
+          <div><dt>Missed by every scanner</dt><dd class="measured cool">{{ v('scorecard.missed_all') }}</dd></div>
+          <div><dt>Findings open after the second scan</dt><dd class="measured cool">{{ v('scan.second.open') }}</dd></div>
+          <div><dt>New in the second scan</dt><dd class="measured cool">{{ v('scan.second.new') }}</dd></div>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="What this is">
+    <div class="container">
+      <p class="statement__text">{{ statement_text }}</p>
+      <p class="statement__note">A gate fails any page or document in the repository without these lines.</p>
+    </div>
+  </section>
+
+  <section class="record" id="record">
+    <div class="container">
+      <div class="head-split">
+        <h2>The record, by capability</h2>
+        <p class="lead">{{ v('ledger.ran') }} capabilities ran on GitHub runners, {{ v('ledger.local_only') }} ran in the build session only, and {{ v('ledger.not_built') }} are not built yet.</p>
+      </div>
+      <div class="switcher" data-switcher>
+        <div class="switcher__tabs" role="tablist" aria-label="Status">
+          <button type="button" role="tab" id="tab-ran" aria-controls="panel-ran" aria-selected="true">Ran on runners</button>
+          <button type="button" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="false" tabindex="-1">Ran in the session</button>
+          <button type="button" role="tab" id="tab-later" aria-controls="panel-later" aria-selected="false" tabindex="-1">Not built yet</button>
+        </div>
+        <div class="panels" role="tabpanel" id="panel-ran" aria-labelledby="tab-ran">
+          <table class="trail">
+            <thead><tr><th scope="col">Capability, linked to its run</th></tr></thead>
+            <tbody>
+{% for e in ran %}
+              <tr><td><a href="{{ (e.workflow_run or (blob ~ e.evidence)) }}">{{ e.capability }}</a></td></tr>
+{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="panels" role="tabpanel" id="panel-local" aria-labelledby="tab-local" hidden>
+          <table class="trail">
+            <thead><tr><th scope="col">Capability, linked to its evidence file</th></tr></thead>
+            <tbody>
+{% for e in local %}
+              <tr><td><a href="{{ blob }}{{ e.evidence }}">{{ e.capability }}</a></td></tr>
+{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="panels" role="tabpanel" id="panel-later" aria-labelledby="tab-later" hidden>
+          <table class="trail">
+            <thead><tr><th scope="col">Capability</th></tr></thead>
+            <tbody>
+{% for e in later %}
+              <tr><td>{{ e.capability }}</td></tr>
+{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="readings" id="readings">
+    <div class="container">
+      <h2>Four readings</h2>
+      <div class="bento panels">
+        <article class="tile tile--lead">
+          <h3>Worked fixes</h3>
+          <p class="reading reading--s">{{ v('fixes.verified') }} of {{ v('fixes.count') }}</p>
+          <p>verified by a failing then passing test and a clean rescan. A person merges each one.</p>
+          <a class="measured" href="{{ repo }}/pulls">open pull requests</a>
+        </article>
+        <article class="tile">
+          <h3>Scheduled tasks</h3>
+          <p class="reading reading--s">{{ v('tasks.caught') }} of {{ v('tasks.planted') }}</p>
+          <p>planted task failures named by the monitor on Windows.</p>
+          <a class="measured" href="{{ blob }}{{ ledger.entries | selectattr('key', 'equalto', 'tasks_monitor') | map(attribute='evidence') | first }}">task-report.json</a>
+        </article>
+        <article class="tile">
+          <h3>Known exploited</h3>
+          <p class="reading reading--s">{{ v('priority.known_exploited') }}</p>
+          <p>dependency findings on the CISA known exploited list.</p>
+          <a class="measured" href="{{ blob }}evidence/feeds/feeds.lock.json">feeds.lock.json</a>
+        </article>
+        <article class="tile tile--wide">
+          <h3>Planted, and what is practice</h3>
+          <p class="reading reading--s">{{ v('inventory.items') }}</p>
+          <p>planted weaknesses: {{ v('inventory.worked') }} worked, {{ v('inventory.practice') }} left open for practice.</p>
+          <a class="measured" href="{{ blob }}inventory/planted.yaml">planted.yaml</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="diffs">
+    <div class="container">
+      <div class="head-split">
+        <h2>Reads before and after</h2>
+        <p class="lead">SQL Server on the Linux runner. Both sides must return the same rows.</p>
+      </div>
+      <div class="panels">
+        <table class="diff">
+          <thead><tr><th scope="col">Piece</th><th scope="col">Pattern</th><th scope="col" class="num">Logical reads before</th><th scope="col" class="num">After</th><th scope="col">Same result</th></tr></thead>
+          <tbody>
+{% for r in rows('sql.tunings') if r[2] == 'Linux runner container' %}
+            <tr><td class="measured">{{ r[0] }}</td><td>{{ r[1] }}</td><td class="measured num minus"><s>{{ "{:,}".format(r[3]) }}</s></td><td class="measured num plus">{{ "{:,}".format(r[4]) }}</td><td>{{ r[8] }}</td></tr>
+{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="practice">
+    <div class="container practice__grid">
+      <div>
+        <h2>Left open for practice</h2>
+        <p class="lead">Each checker says pass or fail and why, never the answer.</p>
+        <a class="btn" href="{{ repo }}/tree/main/practice">Open the practice folder</a>
+      </div>
+{% if has('practice.table') %}
+      <ul class="practice__rows" role="list">
+{% for r in rows('practice.table') if r[1] == 'session' %}
+        <li><span class="measured reading--row">{{ r[3] }} of {{ r[2] }}</span><span>{{ group_name[r[0]] }} checkers proven</span></li>
+{% endfor %}
+      </ul>
+{% endif %}
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mark">Keptcurrent</p>
+    <ul class="footer__links" role="list">
+      <li><a href="{{ repo }}">Repository</a></li>
+      <li><a href="{{ blob }}README.md">Readme</a></li>
+      <li><a href="{{ blob }}evidence/ledger.yaml">Ledger</a></li>
+      <li><a href="{{ blob }}DECISIONS.md">Decisions</a></li>
+      <li><a href="{{ blob }}docs/SPEC.md">Build prompt</a></li>
+      <li><a href="{{ blob }}LICENSE">Licence</a></li>
+    </ul>
+    <p class="footer__legal">Code under the MIT licence. All data is generated. Rendered from results/manifest.json and evidence/ledger.yaml on {{ generated }}.</p>
+  </div>
+</footer>
+<script src="switcher.js" defer></script>
+</body>
+</html>

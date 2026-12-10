@@ -1,0 +1,163 @@
+{
+  "values": {
+    "sql.server": {
+      "value": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) ",
+      "format": "text",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.claims": {
+      "value": 400000,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.payments": {
+      "value": 350000,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    },
+    "sql.worked": {
+      "value": 3,
+      "format": "int",
+      "source": "evidence/sql/tunings.json"
+    }
+  },
+  "tables": {
+    "sql.tunings": {
+      "columns": [
+        "Piece",
+        "Pattern",
+        "Where",
+        "Reads before",
+        "Reads after",
+        "Cut",
+        "Elapsed ms before",
+        "Elapsed ms after",
+        "Same result",
+        "Plan"
+      ],
+      "formats": [
+        "text",
+        "text",
+        "text",
+        "int",
+        "int",
+        "pct1",
+        "float1",
+        "float1",
+        "text",
+        "text"
+      ],
+      "rows": [
+        [
+          "S01",
+          "a predicate that cannot use an index",
+          "session container",
+          648,
+          21,
+          0.9676,
+          54.0,
+          1.0,
+          "yes",
+          "Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S02",
+          "a hidden type conversion",
+          "session container",
+          1071,
+          27,
+          0.9748,
+          100.0,
+          0.0,
+          "yes",
+          "Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort"
+        ],
+        [
+          "S03",
+          "a missing index",
+          "session container",
+          1261,
+          3,
+          0.9976,
+          19.0,
+          0.0,
+          "yes",
+          "Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S01",
+          "a predicate that cannot use an index",
+          "Linux runner container",
+          648,
+          21,
+          0.9676,
+          39.0,
+          1.0,
+          "yes",
+          "Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S02",
+          "a hidden type conversion",
+          "Linux runner container",
+          1071,
+          27,
+          0.9748,
+          68.0,
+          0.0,
+          "yes",
+          "Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort"
+        ],
+        [
+          "S03",
+          "a missing index",
+          "Linux runner container",
+          1261,
+          3,
+          0.9976,
+          14.0,
+          0.0,
+          "yes",
+          "Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S01",
+          "a predicate that cannot use an index",
+          "Windows runner LocalDB",
+          648,
+          21,
+          0.9676,
+          45.0,
+          1.0,
+          "yes",
+          "Compute Scalar, Index Scan, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ],
+        [
+          "S02",
+          "a hidden type conversion",
+          "Windows runner LocalDB",
+          1071,
+          27,
+          0.9748,
+          90.0,
+          0.0,
+          "yes",
+          "Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort"
+        ],
+        [
+          "S03",
+          "a missing index",
+          "Windows runner LocalDB",
+          1261,
+          3,
+          0.9976,
+          15.0,
+          0.0,
+          "yes",
+          "Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate"
+        ]
+      ],
+      "source": "evidence/sql/tunings.json"
+    }
+  }
+}

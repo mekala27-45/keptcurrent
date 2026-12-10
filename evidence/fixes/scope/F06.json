@@ -1,0 +1,78 @@
+{
+  "api_renames": [],
+  "config_edits": [
+    {
+      "churn": 2,
+      "kind": "config",
+      "path": "inventory/planted.yaml"
+    }
+  ],
+  "in_scope": [],
+  "intent": "run gzip with an argument list and check its exit code",
+  "likely_creep": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "overlap": [],
+      "path": "estate/audit-export/audit_export/export.py",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 0,
+      "deletions": 6,
+      "overlap": [],
+      "path": "estate/audit-export/tests/practice/test_practice.py",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 7,
+      "deletions": 0,
+      "overlap": [],
+      "path": "estate/audit-export/tests/test_export.py",
+      "reasons": [
+        "no intent/path keyword overlap"
+      ],
+      "relatedness": 0.0,
+      "signals": [],
+      "subsystem": "estate"
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "overlap": [],
+      "path": "inventory/planted.yaml",
+      "reasons": [
+        "no intent/path keyword overlap",
+        "config edit"
+      ],
+      "relatedness": 0.0,
+      "signals": [
+        "config_edit"
+      ],
+      "subsystem": "inventory"
+    }
+  ],
+  "new_deps": [],
+  "stats": {
+    "additions": 10,
+    "deletions": 7,
+    "files_touched": 4,
+    "formatting_only_files": [],
+    "hunk_threshold": 80,
+    "oversized_hunks": [],
+    "subsystems": {
+      "estate": 3,
+      "inventory": 1
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# D04: the version bump alone, snakeyaml 1.30 to 2.7, before touching any caller (2026-12-10T04:35:28Z)
+# mvn -B compile reported BUILD SUCCESS: target/classes was up to date, so RuleLoader was not recompiled.
+# mvn -B clean compile:
+[ERROR] COMPILATION ERROR : 
+[ERROR] src/main/java/lab/keptcurrent/eligibility/RuleLoader.java:[14,63] incompatible types: java.lang.Class<lab.keptcurrent.eligibility.EligibilityRule> cannot be converted to org.yaml.snakeyaml.LoaderOptions
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.10.1:compile (default-compile) on project eligibility-api: Compilation failure
+[ERROR] src/main/java/lab/keptcurrent/eligibility/RuleLoader.java:[14,63] incompatible types: java.lang.Class<lab.keptcurrent.eligibility.EligibilityRule> cannot be converted to org.yaml.snakeyaml.LoaderOptions
