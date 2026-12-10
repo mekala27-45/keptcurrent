@@ -3,7 +3,7 @@
 # ran on github actions also needs the workflow run.
 capabilities:
   gates:
-    capability: Commit gates (dashes, statement, company, identifiers, pins, claims)
+    capability: Commit gates on every push
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -11,7 +11,7 @@ capabilities:
     evidence: evidence/ci/ci-48466030201/run.json
     step: 1
   ci_linux:
-    capability: Continuous integration on the Linux runner
+    capability: Tests on the Linux runner
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -19,7 +19,7 @@ capabilities:
     evidence: evidence/ci/ci-48466030201/run.json
     step: 1
   ci_windows:
-    capability: Continuous integration on the Windows runner
+    capability: Tests on the Windows runner
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -27,7 +27,7 @@ capabilities:
     evidence: evidence/ci/windows-48463257703/windows-evidence/runner-facts.json
     step: 1
   estate:
-    capability: Ten estate units that build and pass their tests
+    capability: Ten estate units build and pass
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -43,7 +43,7 @@ capabilities:
     where: session linux machine
     evidence: evidence/advisories/osv-2026-12-10.json
   scanners_pinned:
-    capability: Scanners pinned to versions and verified by checksum
+    capability: Scanners pinned and checksum verified
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -52,7 +52,7 @@ capabilities:
     note: "The runner installed every scanner through scan/tools/install.sh with its checksum checks, then scanned all ten units. Pins are listed in docs/pins.md."
     step: 3
   failed_scan_fails:
-    capability: A scan that did not run fails the job
+    capability: A scan that did not run fails
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -61,7 +61,7 @@ capabilities:
     note: "Seven tests pin it: missing SARIF, SARIF with no runs, a missing scanner, an unexpected exit code, an empty Grype database, a changed rule pack, and the scan command exiting non zero. They run in the ci workflow on every push."
     step: 3
   findings_store:
-    capability: One findings store from SARIF, with stable fingerprints
+    capability: One findings store with stable fingerprints
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -70,7 +70,7 @@ capabilities:
     note: "Two local scans kept every finding id (evidence/scans/20261210-a.json and 20261210-b.json); the runner ingested its own scan into a fresh store."
     step: 3
   scorecard:
-    capability: Scanner scorecard against the inventory, as sets
+    capability: Scorecard against the planted inventory
     status: ran
     date: "2026-12-10"
     where: github actions
@@ -127,11 +127,22 @@ capabilities:
     step: 7
   practice:
     capability: Practice folder with checkers and setup page
+    status: local only
+    date: "2026-12-10"
+    where: session machine, SQL Server 2022 Developer container
+    evidence: evidence/practice/java-2026-12-10.json
+    note: "Every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch (evidence/practice/drills-2026-12-10.json). Every Java finding check failed on main, passed on the answers tree, and the rescan of the answers tree no longer reported the finding where a scanner had found it."
+    step: 8
+  practice_answers_other_units:
+    capability: Reference fixes for practice findings outside the Java units
     status: not built
     step: 8
   results_page:
-    capability: Public results page
-    status: not built
+    capability: Results page rendered from the manifest
+    status: local only
+    date: "2026-12-10"
+    where: session machine; not published, GitHub Pages is not switched on
+    evidence: site/index.html
     step: 9
   transfers:
     capability: SFTP failure drills and runbook

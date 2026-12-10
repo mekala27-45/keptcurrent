@@ -354,7 +354,59 @@ def tasks(part: Part) -> None:
     )
 
 
-AREAS = {"estate": estate, "scan": scan, "policy": policy, "sql": sql, "fixes": fixes, "tasks": tasks}
+def practice(part: Part) -> None:
+    """Checker proofs: the latest local file per kind, and the latest CI files if fetched."""
+    sources: list[tuple[str, Path]] = []
+    for kind in ("drills", "java"):
+        local = sorted((ROOT / "evidence" / "practice").glob(f"{kind}-*.json"))
+        if local:
+            sources.append(("session", local[-1]))
+    for name, label in (("drills-windows.json", "Windows runner"), ("java-linux.json", "Linux runner")):
+        found = sorted((ROOT / "evidence" / "ci").glob(f"practice-*/*/{name}"))
+        if found:
+            sources.append((label, found[-1]))
+    if not sources:
+        return
+    rows: list[list[Any]] = []
+    for label, path in sources:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        groups: dict[str, list[dict[str, Any]]] = {}
+        for item in data["items"]:
+            groups.setdefault(item["group"], []).append(item)
+        for group, items in groups.items():
+            found = [i for i in items if i.get("found_on_main_scan") and i.get("rescan_clean") is not None]
+            gone = [i for i in found if i["rescan_clean"]]
+            rows.append(
+                [
+                    group,
+                    label,
+                    len(items),
+                    sum(1 for i in items if i["ok"]),
+                    f"{len(gone)} of {len(found)} found on main, gone after" if found else "not part of this check",
+                    data["answers_commit"][:7],
+                ]
+            )
+            if label == "session":
+                part.value(f"practice.{group}.items", len(items), "int", rel(path))
+                part.value(f"practice.{group}.ok", sum(1 for i in items if i["ok"]), "int", rel(path))
+    part.table(
+        "practice.table",
+        ["Group", "Where", "Checkers", "Proven", "Rescan of the answers", "Answers commit"],
+        ["text", "text", "int", "int", "text", "text"],
+        rows,
+        "evidence/practice",
+    )
+
+
+AREAS = {
+    "estate": estate,
+    "scan": scan,
+    "policy": policy,
+    "sql": sql,
+    "fixes": fixes,
+    "tasks": tasks,
+    "practice": practice,
+}
 
 
 def main(argv: list[str]) -> int:

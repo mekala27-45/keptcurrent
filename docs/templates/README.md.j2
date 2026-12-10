@@ -92,7 +92,13 @@ A schema of claims, members, providers and payments with {{ v('sql.claims') }} g
 {% endif %}
 ## Using the practice folder
 
-Start with `practice/SETUP.md` on a Windows computer. Each drill states the time a prepared person needs. Run its checker; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+Start with `practice/SETUP.md` on a Windows computer, then `practice/README.md`. There are fifteen PowerShell drills, ten Python drills, twelve SQL drills, the Java practice findings in three units, and twenty scenario cards. Each drill states the time a prepared person needs. Run its checker with `uv run python practice/check.py <id>`; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
+
+The reference answers are on the `answers` branch and never on main. Every checker was run three ways: on the starter, on a plausible wrong answer, and on the reference answer. A checker counts as proven when it fails the first two and passes the third; for a Java finding the wrong answer is main itself, and the answers tree is rescanned afterwards.
+{% if has('practice.table') %}
+
+{{ table('practice.table') }}
+{% endif %}
 
 ## How it was built
 
