@@ -22,7 +22,10 @@ public class AttachmentStore {
     }
 
     public byte[] read(String name) throws IOException {
-        File file = new File(baseDir, name);
+        File file = new File(baseDir, name).getCanonicalFile();
+        if (!file.toPath().startsWith(baseDir.getCanonicalFile().toPath())) {
+            throw new IllegalArgumentException("attachment name leaves the attachment folder");
+        }
         InputStream in = new FileInputStream(file);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buffer = new byte[4096];

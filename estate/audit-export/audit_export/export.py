@@ -45,7 +45,7 @@ def sign(path, key=None):
 
 
 def compress(path):
-    subprocess.run("gzip -kf " + path, shell=True)
+    subprocess.run(["gzip", "-kf", "--", path], check=True)
     return path + ".gz"
 
 

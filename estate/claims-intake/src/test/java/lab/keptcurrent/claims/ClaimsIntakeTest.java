@@ -91,4 +91,41 @@ class ClaimsIntakeTest {
     void referencesLookLikeClaimReferences() {
         assertThat(references.next()).matches("CLM-[A-Z2-9]{10}");
     }
+
+    @Test
+    void memberSearchTreatsInputAsAValue() {
+        seed("M900001", "One", "PRV0100", "1.00");
+        seed("M900002", "Two", "PRV0100", "1.00");
+        assertThat(claims.findByMember("M900001' OR '1'='1")).isEmpty();
+    }
+
+    @Test
+    void attachmentNameCannotLeaveTheFolder() throws Exception {
+        File dir = attachments.baseDir();
+        dir.mkdirs();
+        File outside = new File(dir.getParentFile(), "outside-ci04.txt");
+        Files.write(outside.toPath(), "not an attachment".getBytes(StandardCharsets.UTF_8));
+        byte[] read;
+        try {
+            read = attachments.read("../outside-ci04.txt");
+        } catch (Exception refused) {
+            return;
+        }
+        assertThat(new String(read, StandardCharsets.UTF_8)).isNotEqualTo("not an attachment");
+    }
+
+    @Test
+    void loggedTextIsNotExpandedByLookups() {
+        org.apache.logging.log4j.core.layout.PatternLayout layout =
+                org.apache.logging.log4j.core.layout.PatternLayout.newBuilder().withPattern("%m").build();
+        org.apache.logging.log4j.core.LogEvent event = org.apache.logging.log4j.core.impl.Log4jLogEvent.newBuilder()
+                .setMessage(new org.apache.logging.log4j.message.SimpleMessage("ref ${java:version}")).build();
+        assertThat(layout.toSerializable(event)).isEqualTo("ref ${java:version}");
+    }
+
+    @Test
+    void snakeyamlIsNotOnTheClasspath() {
+        org.junit.jupiter.api.Assertions.assertThrows(ClassNotFoundException.class,
+                () -> Class.forName("org.yaml.snakeyaml.Yaml"));
+    }
 }
