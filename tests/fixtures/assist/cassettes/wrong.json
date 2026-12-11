@@ -1,0 +1,6 @@
+{
+  "recorded": "2026-12-11",
+  "note": "Recorded patch for the assist tests. Generated lab code.",
+  "rationale": "Parse with json, which has no tags.",
+  "diff": "diff --git a/loader.py b/loader.py\nindex 85936b9..27dc04a 100644\n--- a/loader.py\n+++ b/loader.py\n@@ -1,7 +1,9 @@\n \"\"\"Generated lab code for the assist tests. Reads a rule file sent by a partner.\"\"\"\n \n+import json\n+\n import yaml\n \n \n def load_rules(text):\n-    return yaml.load(text, Loader=yaml.Loader)\n+    return json.loads(text)\ndiff --git a/test_loader.py b/test_loader.py\nindex 9d88b42..268f1b2 100644\n--- a/test_loader.py\n+++ b/test_loader.py\n@@ -3,3 +3,11 @@ from loader import load_rules\n \n def test_reads_a_rule_file():\n     assert load_rules(\"limit: 3\\nnames: [a, b]\\n\") == {\"limit\": 3, \"names\": [\"a\", \"b\"]}\n+\n+\n+def test_tags_cannot_build_objects():\n+    import pytest\n+    import yaml\n+\n+    with pytest.raises(yaml.YAMLError):\n+        load_rules(\"!!python/object/apply:os.getcwd []\")\n"
+}

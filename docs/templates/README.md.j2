@@ -49,7 +49,7 @@ A second scan of the same code kept every finding: {{ v('scan.first.new') }} new
 {% if has('fixes.table') %}
 ## Worked fixes
 
-{{ v('fixes.count') }} worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; {{ v('fixes.verified') }} of {{ v('fixes.count') }} passed all four. The pull requests wait for me to review and merge; nothing merges itself.
+{{ v('fixes.count') }} worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; {{ v('fixes.verified') }} of {{ v('fixes.count') }} passed all four. I reviewed and merged the pull requests on main; nothing merges itself.
 
 {{ table('fixes.table') }}
 
@@ -90,6 +90,15 @@ A schema of claims, members, providers and payments with {{ v('sql.claims') }} g
 {{ table('sql.tunings') }}
 
 {% endif %}
+## Transfers, a migration and assisted fixes
+
+The first slice of the second phase, built to run end to end from a clean clone:
+
+- **Transfers** (`ops/transfers`): a real OpenSSH server with two partner accounts, each locked to its own folder. A Python client and a PowerShell client upload under a temporary name, check size and checksum against a manifest, then rename. Ten failure drills, from a name that does not resolve to a wrong clock, each produced by a test that checks the client stops at the right layer with plain words. `ops/transfers/RUNBOOK.md` walks the layers in order.
+- **Migration** (`ops/migrate`, change record in `records/changes`): the nightly report moves from a Windows scheduled task to a Linux timer. The port matches the PowerShell job byte for byte on the same input, on Linux and on Windows. The record lists what differed: case folding, number text, line endings and the time zone. Cutover refuses to start without passing parity and backs up the original files first. Rollback writes those bytes back, including unit files that were already there, and checks every hash. A cutover that stopped half way resumes from its first backup.
+- **Assisted fixes** (`assist`, `docs/assist-guardrails.md`): propose, dry run, approve and apply are four separate steps. Secrets and identifiers are scanned out before anything leaves, a named person approves one passing dry run of one patch on one base commit, a later dry run withdraws that approval, apply makes a local branch and never merges, and every step writes to a hash chained audit log. The chain cannot see a change to its own last line, so a checkpoint kept outside the log covers that. It runs on recorded answers; live model calls are not built.
+- **Demo** (`scripts/demo.sh`): clone, install from the lock file, run the gates, one transfer failure and its recovery, the parity and rollback, the assist flow, and every test.
+
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer, then `practice/README.md`. There are fifteen PowerShell drills, ten Python drills, twelve SQL drills, the Java practice findings in three units, and twenty scenario cards. Each drill states the time a prepared person needs. Run its checker with `uv run python practice/check.py <id>`; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.

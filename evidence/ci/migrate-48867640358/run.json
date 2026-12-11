@@ -1,0 +1,22 @@
+{
+  "run_id": 48867640358,
+  "workflow": "migrate",
+  "event": "pull_request",
+  "head_sha": "b2c7ae6dfbd973c9fa78b7fd5002cc42d284cf32",
+  "conclusion": "success",
+  "created_at": "2026-12-11T20:19:49Z",
+  "updated_at": "2026-12-11T20:20:23Z",
+  "html_url": "https://github.com/mekala27-45/keptcurrent/actions/runs/48867640358",
+  "jobs": [
+    {
+      "name": "parity (windows-2025)",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000007154"
+    },
+    {
+      "name": "parity (ubuntu-24.04)",
+      "conclusion": "success",
+      "runner": "GitHub Actions 1000007155"
+    }
+  ]
+}

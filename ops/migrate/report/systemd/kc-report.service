@@ -1,0 +1,11 @@
+# Lab only. Port of the Windows task KC-Report (ops/tasks/definitions/50-report.psd1).
+[Unit]
+Description=Keptcurrent lab nightly report (generated data)
+
+[Service]
+Type=oneshot
+User=kc-jobs
+WorkingDirectory=/opt/keptcurrent
+ExecStart=/opt/keptcurrent/.venv/bin/python -m ops.migrate.report.daily_report --root /var/lib/keptcurrent
+# The Windows task stopped the job after 30 minutes.
+TimeoutStartSec=30min

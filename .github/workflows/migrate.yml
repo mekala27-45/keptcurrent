@@ -1,0 +1,32 @@
+name: migrate
+on:
+  push:
+    paths: ["ops/migrate/**", "ops/tasks/jobs/**", "tests/migrate/**", ".github/workflows/migrate.yml", "pyproject.toml", "uv.lock"]
+  pull_request:
+    paths: ["ops/migrate/**", "ops/tasks/jobs/**", "tests/migrate/**", ".github/workflows/migrate.yml", "pyproject.toml", "uv.lock"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: PowerShell job and Linux port on the same input, byte for byte
+        run: uv run python -m ops.migrate.report.parity results/migrate/parity-${{ runner.os }}.json
+      - name: migration tests
+        env:
+          KC_REQUIRE_PWSH: "1"
+        run: uv run pytest tests/migrate -v
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: parity-${{ runner.os }}
+          path: results/migrate/

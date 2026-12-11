@@ -2,7 +2,7 @@
 
 > Keptcurrent is a personal practice project. I built it to prepare for a compliance engineering role at Structure Health, formerly Cotiviti. It is not affiliated with or endorsed by that company and holds none of its data or code. The estate is deliberately out of date and insecure. Do not deploy it. All data is generated.
 
-Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
+Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-11.
 
 | Step | Capability | Done | Date | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -23,10 +23,14 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-10.
 | 7 | SQL Server tuning measured before and after | done | 2026-12-10 | `evidence/ci/sql-48475935819/run.json` |
 | 8 | Practice folder with checkers and setup page | done | 2026-12-10 | `evidence/ci/practice-48485951546/run.json` |
 | 8 | Reference fixes for practice findings outside the Java units | not done |  |  |
-| 9 | Results page rendered from the manifest | local only | 2026-12-10 | `site/index.html` |
-| 10 | SFTP failure drills and runbook | not done |  |  |
-| 11 | Three migrations with parity test and records | not done |  |  |
-| 12 | Assisted remediation with guardrails, measured | not done |  |  |
+| 9 | Results page rendered from the manifest | done | 2026-12-10 | `evidence/ci/pages-48655180222/run.json` |
+| 10 | SFTP failure drills and runbook | done | 2026-12-11 | `evidence/ci/transfers-48848076115/run.json` |
+| 11 | Report job moved to a Linux timer, parity and rollback | done | 2026-12-11 | `evidence/ci/migrate-48867640358/parity-lines.txt` |
+| 11 | claims-intake to a supported Java and Spring Boot | not done |  |  |
+| 11 | One base image moved off an end of life release | not done |  |  |
+| 12 | Assist flow with guardrails, on recorded answers | done | 2026-12-11 | `evidence/ci/ci-48867640457/run.json` |
+| 12 | Assist measured on twenty practice findings with live calls | not done |  |  |
+| 18 | Clean checkout demo of the slice | done | 2026-12-11 | `evidence/ci/demo-48867640299/demo-log.txt` |
 | 13 | Nightly scan job with one issue per changed unit | not done |  |  |
 | 14 | Owner lab guides and starter files | not done |  |  |
 | 15 | Runbooks, contacts and the term map | not done |  |  |
@@ -40,7 +44,12 @@ Notes:
 - A scan that did not run fails: Seven tests pin it: missing SARIF, SARIF with no runs, a missing scanner, an unexpected exit code, an empty Grype database, a changed rule pack, and the scan command exiting non zero. They run in the ci workflow on every push.
 - One findings store with stable fingerprints: Two local scans kept every finding id (evidence/scans/20261210-a.json and 20261210-b.json); the runner ingested its own scan into a fresh store.
 - Scorecard against the planted inventory: The runner and the session machine found the same 73 of 93 planted items and missed the same 20.
-- Twelve worked fixes with tests, rescans and change records: Verified by fixes/verify.py; one JSON per fix in evidence/fixes. The pull requests are open and wait for Ajay to merge.
+- Twelve worked fixes with tests, rescans and change records: Verified by fixes/verify.py; one JSON per fix in evidence/fixes. Ajay reviewed and merged pull requests 1 to 12 on 2026-12-10. CI and the estate passed on the merged main (runs 48655109962 and 48655110526, evidence/ci).
 - Scheduled task monitor catching planted failures: Six healthy tasks and twelve planted failures registered on the Windows runner; all eighteen classified as planned. The first run (48475877558) classified the logon failure wrongly until an event rule was added.
 - SQL Server tuning measured before and after: Three worked tunings measured with plans in a SQL Server 2022 container on the Linux runner and on LocalDB on the Windows runner, and in the session container (evidence/sql/tunings.json). The seven practice pieces were checked against reference answers that live only on the answers branch.
 - Practice folder with checkers and setup page: On the Windows runner every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch. On the Linux runner every Java finding check failed on main and passed on the answers tree, and the rescan of the answers tree no longer reported the findings a scanner had found. The session ran the same proof first (evidence/practice).
+- Results page rendered from the manifest: The pages workflow deployed site/index.html from main after the merges. The session cannot open github.io to look at the live page.
+- SFTP failure drills and runbook: A real OpenSSH server with two chrooted accounts; ten drills plus the PowerShell client, 19 tests, required to run (KC_REQUIRE_LAB). The server runs as a process, not a container; see DECISIONS.md 2026-12-11.
+- Report job moved to a Linux timer, parity and rollback: Byte for byte on four inputs on Linux (LF) and Windows (CRLF). Cutover refuses without parity and backs up the original files first; rollback restores those bytes, including unit files that were already there and after a cutover that stopped half way. Record M01.
+- Assist flow with guardrails, on recorded answers: Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch, the base commit and the passing dry run, an approval withdrawn by any later dry run, idempotent steps, and a hash chained audit log with a checkpoint kept elsewhere for the last line. Fifteen cassette tests. No live model call.
+- Clean checkout demo of the slice: Clones into an empty folder, installs from uv.lock, runs the gates, one transfer failure and recovery, the parity and rollback, the assist flow, and the full suite.

@@ -12,17 +12,24 @@ Phase 1, steps 1 to 9 done or recorded as not done, on 2026-12-10:
 2. The estate of ten units and the planted inventory.
 3. Pinned scanners, the findings store and the scorecard.
 4. Policy, statuses, mitigations, the known exploited list and exploit scores.
-5. Twelve worked fixes on their own branches, pull requests 1 to 12, all verified and none merged.
+5. Twelve worked fixes on their own branches, pull requests 1 to 12, all verified. Ajay merged all twelve on 2026-12-10.
 6. The Task Scheduler lab and monitor on the Windows runner.
 7. The SQL Server lab, three worked tunings measured on three servers, seven left as practice.
 8. The practice folder: 15 PowerShell, 10 Python and 12 SQL drills, checks for the 30 Java practice findings, 20 scenario cards, a Windows setup page. Reference answers on the `answers` branch.
 9. The results page rendered to `site/index.html`, the ledger and the status note `records/status/2026-12-10.md`. The tag v0.1.0 exists in the session on commit c75b61f, but the session git proxy refused the tag push (HTTP 403); Ajay creates it on that commit.
 
-Not built in Phase 1, by the cut order or by time: CodeQL; reference fixes for the practice findings outside the Java units; the practice issues, whose texts wait in `practice/ISSUES.md`. The results page is built but not live: GitHub Pages must be set to deploy from GitHub Actions in the repository settings, then the pages workflow run by hand.
+Not built in Phase 1, by the cut order or by time: CodeQL; reference fixes for the practice findings outside the Java units. The practice issues are open (13 to 18). The results page deployed through the pages workflow on 2026-12-10 (run 48655180222).
+
+Phase 2, first slice, on 2026-12-11, in draft pull request 19 (branch `phase-2-slice`):
+
+10. Transfers lab: OpenSSH server with two chrooted accounts, Python and PowerShell clients, ten drills, runbook.
+11. Migration of the nightly report to a Linux timer with byte for byte parity and rollback (record M01). The Java and image migrations are not built.
+12. Assist flow with guardrails on recorded answers. Live calls and the measurement are not built.
+18 (part). Clean checkout demo, `scripts/demo.sh`, run by the demo workflow.
 
 ## Next
 
-Phase 2 starts at step 10, the transfers lab with ten failure drills and a runbook, in a separate session. Read this file, `DECISIONS.md` and `docs/SPEC.md` sections 10 onwards first. The answers branch must be kept current with main when Phase 2 changes a practice item.
+After pull request 19 merges: step 13, the nightly job; then the Java migration, owner labs, runbooks and the skills map. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
 
 ## Skills and plugins
 
@@ -44,4 +51,5 @@ Phase 2 starts at step 10, the transfers lab with ten failure drills and a runbo
 
 - Session machine: Ubuntu 24.04, two cores. JDK 8, 11, 17 and 21, Maven, Gradle, Python 3.12 and 3.9 (through uv), Go 1.24, Node 22, PowerShell 7 and .NET 8 installed from the Ubuntu and Microsoft package feeds.
 - Docker client present, no daemon. Containers run on the GitHub Linux runner.
+- 2026-12-11 session: Ubuntu 24.04 as root. JDK 8, 11, 17 and 21 and .NET 8 from the Ubuntu archive; PowerShell 7.4.6 as a .NET global tool; OpenSSH server 9.6 from the Ubuntu archive. JDK 8 needs `-XX:-UseBASE64Intrinsics` removed from JAVA_TOOL_OPTIONS. The session cannot download workflow artifacts (blob storage is refused), so CI evidence is the run metadata and the job log lines.
 - GitHub release downloads and the API for repositories not attached to the session are refused by the session proxy. Scanners are installed from Go modules, PyPI and Maven Central instead, each with its own checksum check.
