@@ -1,0 +1,29 @@
+name: transfers
+on:
+  push:
+    paths: ["ops/transfers/**", "tests/transfers/**", ".github/workflows/transfers.yml"]
+  pull_request:
+    paths: ["ops/transfers/**", "tests/transfers/**", ".github/workflows/transfers.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drills:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - name: OpenSSH server from the Ubuntu archive
+        run: sudo apt-get update -q && sudo apt-get install -y -q openssh-server && sshd -V 2>&1 || true
+      - run: uv sync --frozen
+      - name: ten drills, Python and PowerShell clients
+        env:
+          KC_REQUIRE_LAB: "1"
+        run: uv run pytest tests/transfers -v --junitxml=transfers-junit.xml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: transfers-junit
+          path: transfers-junit.xml
