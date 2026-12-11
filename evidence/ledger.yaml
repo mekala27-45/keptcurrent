@@ -161,8 +161,8 @@ capabilities:
     status: ran
     date: "2026-12-11"
     where: github actions
-    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076063
-    evidence: evidence/ci/migrate-48848076063/parity-lines.txt
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48867640358
+    evidence: evidence/ci/migrate-48867640358/parity-lines.txt
     note: "Byte for byte on four inputs on Linux (LF) and Windows (CRLF). Cutover refuses without parity and backs up the original files first; rollback restores those bytes, including unit files that were already there and after a cutover that stopped half way. Record M01."
     step: 11
   migration_java:
@@ -178,8 +178,8 @@ capabilities:
     status: ran
     date: "2026-12-11"
     where: github actions
-    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076202
-    evidence: evidence/ci/ci-48848076202/run.json
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48867640457
+    evidence: evidence/ci/ci-48867640457/run.json
     note: "Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch, the base commit and the passing dry run, an approval withdrawn by any later dry run, idempotent steps, and a hash chained audit log with a checkpoint kept elsewhere for the last line. Fifteen cassette tests. No live model call."
     step: 12
   assist_measured:
@@ -191,8 +191,8 @@ capabilities:
     status: ran
     date: "2026-12-11"
     where: github actions
-    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848075986
-    evidence: evidence/ci/demo-48848075986/demo-log.txt
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48867640299
+    evidence: evidence/ci/demo-48867640299/demo-log.txt
     step: 18
     note: "Clones into an empty folder, installs from uv.lock, runs the gates, one transfer failure and recovery, the parity and rollback, the assist flow, and the full suite."
   nightly:

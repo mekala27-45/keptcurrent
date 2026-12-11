@@ -25,12 +25,12 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-11.
 | 8 | Reference fixes for practice findings outside the Java units | not done |  |  |
 | 9 | Results page rendered from the manifest | done | 2026-12-10 | `evidence/ci/pages-48655180222/run.json` |
 | 10 | SFTP failure drills and runbook | done | 2026-12-11 | `evidence/ci/transfers-48848076115/run.json` |
-| 11 | Report job moved to a Linux timer, parity and rollback | done | 2026-12-11 | `evidence/ci/migrate-48848076063/parity-lines.txt` |
+| 11 | Report job moved to a Linux timer, parity and rollback | done | 2026-12-11 | `evidence/ci/migrate-48867640358/parity-lines.txt` |
 | 11 | claims-intake to a supported Java and Spring Boot | not done |  |  |
 | 11 | One base image moved off an end of life release | not done |  |  |
-| 12 | Assist flow with guardrails, on recorded answers | done | 2026-12-11 | `evidence/ci/ci-48848076202/run.json` |
+| 12 | Assist flow with guardrails, on recorded answers | done | 2026-12-11 | `evidence/ci/ci-48867640457/run.json` |
 | 12 | Assist measured on twenty practice findings with live calls | not done |  |  |
-| 18 | Clean checkout demo of the slice | done | 2026-12-11 | `evidence/ci/demo-48848075986/demo-log.txt` |
+| 18 | Clean checkout demo of the slice | done | 2026-12-11 | `evidence/ci/demo-48867640299/demo-log.txt` |
 | 13 | Nightly scan job with one issue per changed unit | not done |  |  |
 | 14 | Owner lab guides and starter files | not done |  |  |
 | 15 | Runbooks, contacts and the term map | not done |  |  |

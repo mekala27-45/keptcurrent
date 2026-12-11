@@ -41,12 +41,12 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-11. 
 | 8 | Reference fixes for practice findings outside the Java units | not built |  |  |
 | 9 | Results page rendered from the manifest | ran | github actions | `evidence/ci/pages-48655180222/run.json` |
 | 10 | SFTP failure drills and runbook | ran | github actions | `evidence/ci/transfers-48848076115/run.json` |
-| 11 | Report job moved to a Linux timer, parity and rollback | ran | github actions | `evidence/ci/migrate-48848076063/parity-lines.txt` |
+| 11 | Report job moved to a Linux timer, parity and rollback | ran | github actions | `evidence/ci/migrate-48867640358/parity-lines.txt` |
 | 11 | claims-intake to a supported Java and Spring Boot | not built |  |  |
 | 11 | One base image moved off an end of life release | not built |  |  |
-| 12 | Assist flow with guardrails, on recorded answers | ran | github actions | `evidence/ci/ci-48848076202/run.json` |
+| 12 | Assist flow with guardrails, on recorded answers | ran | github actions | `evidence/ci/ci-48867640457/run.json` |
 | 12 | Assist measured on twenty practice findings with live calls | not built |  |  |
-| 18 | Clean checkout demo of the slice | ran | github actions | `evidence/ci/demo-48848075986/demo-log.txt` |
+| 18 | Clean checkout demo of the slice | ran | github actions | `evidence/ci/demo-48867640299/demo-log.txt` |
 | 13 | Nightly scan job with one issue per changed unit | not built |  |  |
 | 14 | Owner lab guides and starter files | not built |  |  |
 | 15 | Runbooks, contacts and the term map | not built |  |  |
