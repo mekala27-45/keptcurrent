@@ -1,0 +1,34 @@
+[
+  {
+    "case": "generated, 50 rows",
+    "rows": 27,
+    "powershell_job_sha256": "4eaf823bc37bea76916596eb1f1f9306e84b973bce5d40ec6c850f3723534a49",
+    "python_port_sha256": "4eaf823bc37bea76916596eb1f1f9306e84b973bce5d40ec6c850f3723534a49",
+    "same": true,
+    "newline": "lf"
+  },
+  {
+    "case": "generated, 2000 rows",
+    "rows": 39,
+    "powershell_job_sha256": "0a996f1e809be1048e798d8fc92a98d4a97e98b0139249a3d52cfba08f17a12c",
+    "python_port_sha256": "0a996f1e809be1048e798d8fc92a98d4a97e98b0139249a3d52cfba08f17a12c",
+    "same": true,
+    "newline": "lf"
+  },
+  {
+    "case": "edge cases: mixed case ids, 0.1 + 0.2, integers, exponent",
+    "rows": 5,
+    "powershell_job_sha256": "d8fea4c9fd8d5cc23ff530448ab40d67f42585bf1a160aae17323a958df6445f",
+    "python_port_sha256": "d8fea4c9fd8d5cc23ff530448ab40d67f42585bf1a160aae17323a958df6445f",
+    "same": true,
+    "newline": "lf"
+  },
+  {
+    "case": "header only",
+    "rows": 0,
+    "powershell_job_sha256": "e0f5f9a5c0995a6aa8e2fc726a39df15b5d65641a29d0e69352610d57ffcf139",
+    "python_port_sha256": "e0f5f9a5c0995a6aa8e2fc726a39df15b5d65641a29d0e69352610d57ffcf139",
+    "same": true,
+    "newline": "lf"
+  }
+]
