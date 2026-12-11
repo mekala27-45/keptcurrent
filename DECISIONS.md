@@ -60,3 +60,19 @@ Dated decisions and reversals. Newest last.
 - A local rescan of the answers tree left three links to the scanner folders, and `git add -A` committed them, because the ignore patterns matched folders only. The patterns now match the links too, the links are gone from the answers branch, and the harnesses replace a stale link instead of failing on it.
 - The tag v0.1.0 was created on c75b61f after CI, the estate and the practice workflows passed there. The session git proxy refused the tag push twice (an unexpected disconnect, then HTTP 403) while branch pushes kept working, so the tag waits for Ajay. I did not try another route.
 - The dependency cache had one key for every job that used it, so the first estate unit to finish saved its own dependencies under the shared key and the other units restored a cache without theirs. Every unit then fetched its own from Maven Central, and parallel runs hit HTTP 429 there. Each estate unit, the scan job and the Java practice job now keep a cache of their own.
+
+## 2026-12-11
+
+- Ajay merged pull requests 1 to 12 on 2026-12-10. The answers branch was 71 commits behind main; I merged main into it. Two files had both a main fix and an answer in the same method (AttachmentStore, RemitParser); the answers keep both. RuleLoader on the answers branch moved to the snakeyaml 2 constructor that D04 requires.
+- The transfers server runs as a process with its own sshd config, port and host key, not in a container: the session has no Docker daemon. It is the same OpenSSH a container would hold. Chroot needs every folder above the account folder owned by root and not writable by others, so the lab lives under `/srv/kc-transfers-lab`, not under `/tmp`.
+- AllowUsers takes names separated by spaces, Match User takes commas. The first lab run refused every key until I read the sshd log; the client reported a refused key, which was the right layer and the wrong cause. The runbook tells the reader to read the server log at the sign in layer.
+- The client checks free space with the OpenSSH statvfs extension before it sends, so a full disk fails before any bytes move and leaves nothing behind. The identifier gate now allows that one protocol name, which looks like an address.
+- A drill test needs root for accounts and mounts. Where it cannot get root it skips, and the transfers and demo workflows set KC_REQUIRE_LAB so a skip fails the job.
+- The parity test compares raw bytes, never normalized. PowerShell 7 on Linux writes LF and on Windows CRLF, so the port is run with the newline of the machine, and its default stays CRLF so downstream readers see no change.
+- The first port missed four things a naive port misses: Group-Object ignores case, a double becomes text with 15 significant digits, CRLF, and the file date time zone. Each has a test. The first Windows run then failed because Python on Windows has no IANA zone data; the port takes tzdata on Windows only.
+- Cutover and rollback are modelled as files (the task definition and the unit folder) with a snapshot and a journal, so rollback can prove it restored the exact bytes. The real commands are printed with `--show-commands`.
+- The assist flow splits into four commands so a person sees and runs each one. The approval stores the patch hash; apply recomputes it. The audit log chains each line to the one before, so an edit shows.
+- The assist fixtures do not commit a credential shaped string a second time. The test writes a planted value from `inventory/fake-credentials.yaml` into the fixture at run time.
+- Live model calls are not built. A key is the owner's to create and pay for, so the flow runs on recorded answers and claims nothing about a model.
+- One reproducible slice before more scope: transfers, the report migration, the assist flow and a clean checkout demo, in one draft pull request.
+

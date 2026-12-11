@@ -105,7 +105,7 @@ capabilities:
     date: "2026-12-10"
     where: session linux machine, throwaway worktrees
     evidence: evidence/fixes/pull-requests.json
-    note: "Verified by fixes/verify.py; one JSON per fix in evidence/fixes. The pull requests are open and wait for Ajay to merge."
+    note: "Verified by fixes/verify.py; one JSON per fix in evidence/fixes. Ajay reviewed and merged pull requests 1 to 12 on 2026-12-10. CI and the estate passed on the merged main (runs 48655109962 and 48655110526, evidence/ci)."
     step: 5
   tasks_monitor:
     capability: Scheduled task monitor catching planted failures
@@ -140,23 +140,61 @@ capabilities:
     step: 8
   results_page:
     capability: Results page rendered from the manifest
-    status: local only
+    status: ran
     date: "2026-12-10"
-    where: session machine; not published, GitHub Pages is not switched on
-    evidence: site/index.html
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48655180222
+    evidence: evidence/ci/pages-48655180222/run.json
+    note: "The pages workflow deployed site/index.html from main after the merges. The session cannot open github.io to look at the live page."
     step: 9
   transfers:
     capability: SFTP failure drills and runbook
-    status: not built
+    status: ran
+    date: "2026-12-11"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076115
+    evidence: evidence/ci/transfers-48848076115/run.json
+    note: "A real OpenSSH server with two chrooted accounts; ten drills plus the PowerShell client, 19 tests, required to run (KC_REQUIRE_LAB). The server runs as a process, not a container; see DECISIONS.md 2026-12-11."
     step: 10
-  migrations:
-    capability: Three migrations with parity test and records
+  migration_report:
+    capability: Report job moved to a Linux timer, parity and rollback
+    status: ran
+    date: "2026-12-11"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076063
+    evidence: evidence/ci/migrate-48848076063/parity-lines.txt
+    note: "Byte for byte on four inputs on Linux (LF) and Windows (CRLF). Cutover refuses without parity; rollback restores the exact bytes. Record M01."
+    step: 11
+  migration_java:
+    capability: claims-intake to a supported Java and Spring Boot
+    status: not built
+    step: 11
+  migration_image:
+    capability: One base image moved off an end of life release
     status: not built
     step: 11
   assist:
-    capability: Assisted remediation with guardrails, measured
+    capability: Assist flow with guardrails, on recorded answers
+    status: ran
+    date: "2026-12-11"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076202
+    evidence: evidence/ci/ci-48848076202/run.json
+    note: "Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch hash, idempotent steps and a hash chained audit log. Nine cassette tests. No live model call."
+    step: 12
+  assist_measured:
+    capability: Assist measured on twenty practice findings with live calls
     status: not built
     step: 12
+  demo:
+    capability: Clean checkout demo of the slice
+    status: ran
+    date: "2026-12-11"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848075986
+    evidence: evidence/ci/demo-48848075986/demo-log.txt
+    step: 18
+    note: "Clones into an empty folder, installs from uv.lock, runs the gates, one transfer failure and recovery, the parity and rollback, the assist flow, and the full suite."
   nightly:
     capability: Nightly scan job with one issue per changed unit
     status: not built

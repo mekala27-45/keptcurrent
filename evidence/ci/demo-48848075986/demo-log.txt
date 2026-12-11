@@ -1,0 +1,76 @@
+== Clean clone of 01dfe388655b8908faacd6b2fa379edb7e495d0b into /tmp/tmp.aNZtNfYo40
+Note: switching to '01dfe388655b8908faacd6b2fa379edb7e495d0b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+commit 01dfe388655b8908faacd6b2fa379edb7e495d0b  status: 0 changed files
+== Install from uv.lock
+== Gates
+All checks passed!
+Success: no issues found in 48 source files
+pass  claims: 4 documents match the manifest and the ledger
+pass  dashes: 687 files, no em or en dash
+pass  statement: present on 105 surfaces
+pass  company: 687 files, named only in the statement
+pass  identifiers: 687 files, no real identifier
+pass  pins: 15 pins, all by hash or digest and listed
+
+== Transfers: one failure and its recovery, on a real OpenSSH server
+client says   FAILED at transfer: The upload of claims-20261211.csv stopped after 98304 of 261029 bytes. The partial copy keeps its temporary name, so nothing downstream reads it. Run the upload again.
+server folder ['.claims-20261211.csv.part']  (final name absent, partial copy under its temporary name)
+rerun         sent: claims-20261211.csv, 261029 bytes, sha256 931f3f21252b8b3b
+rerun again   already there  (safe to repeat)
+server folder ['claims-20261211.csv']
+
+== Migration: Windows job and Linux port, same input, byte for byte; then cutover and rollback
+same      generated, 50 rows  sha256 4eaf823bc37bea76
+same      generated, 2000 rows  sha256 0a996f1e809be104
+same      edge cases: mixed case ids, 0.1 + 0.2, integers, exponent  sha256 d8fea4c9fd8d5cc2
+same      header only  sha256 e0f5f9a5c0995a6a
+cutover       done
+rollback      done
+restored to the exact bytes: True
+
+== Assist: propose, dry run, approve, apply; and a wrong patch stopped at the dry run
+-- cassette wrong
+proposed 0fb1816cf836 for AS-01: Parse with json, which has no tags.
+dry run FAILED for 0fb1816cf836: {'applied': True, 'tests_passed': False, 'rescan_clean': True}
+refused: Proposal 0fb1816cf836 has no passing dry run. Run the dry run first.
+-- cassette good
+proposed 3dec3c2f2955 for AS-01: safe_load builds plain types only, so a tag in a partner file cannot build an object. The new test sends a python tag and expects an error.
+dry run passed for 3dec3c2f2955: {'applied': True, 'tests_passed': True, 'rescan_clean': True}
+approved 3dec3c2f2955 by Ajay Mekala, bound to patch 8a8167688844
+applied 3dec3c2f2955 on local branch assist/as-01-3dec3c2f2955 at 9a44c8358b. Not pushed.
+already applied 3dec3c2f2955 on local branch assist/as-01-3dec3c2f2955 at 9a44c8358b. Not pushed.
+-- audit log
+  1 2026-12-11T18:31:31+00:00 propose  proposed         assistant    0fb1816cf836
+  2 2026-12-11T18:31:31+00:00 dry run  failed           assistant    0fb1816cf836
+  3 2026-12-11T18:31:31+00:00 approve  refused          Ajay Mekala  0fb1816cf836
+  4 2026-12-11T18:31:31+00:00 propose  proposed         assistant    3dec3c2f2955
+  5 2026-12-11T18:31:32+00:00 dry run  passed           assistant    3dec3c2f2955
+  6 2026-12-11T18:31:32+00:00 approve  approved         Ajay Mekala  3dec3c2f2955
+  7 2026-12-11T18:31:32+00:00 apply    applied          assistant    3dec3c2f2955
+  8 2026-12-11T18:31:32+00:00 apply    already applied  assistant    3dec3c2f2955
+chain: whole
+
+== Summary
+transfers  ok
+migration  ok
+assist     ok
+== Full test suite
+........................................................................ [ 40%]
+..........................ssssss........................................ [ 80%]
+..................................                                       [100%]

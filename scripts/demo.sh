@@ -11,7 +11,7 @@ trap 'rm -rf "$work"' EXIT
 echo "== Clean clone of $ref into $work"
 git clone -q --no-local "$src" "$work/keptcurrent"
 cd "$work/keptcurrent"
-git checkout -q "$ref"
+git -c advice.detachedHead=false checkout -q "$ref"
 echo "commit $(git rev-parse HEAD)  status: $(git status --porcelain | wc -l) changed files"
 echo "== Install from uv.lock"
 uv sync --frozen -q
