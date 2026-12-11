@@ -1,0 +1,30 @@
+name: demo
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clean-checkout:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - name: OpenSSH server from the Ubuntu archive
+        run: sudo apt-get update -q && sudo apt-get install -y -q openssh-server
+      - name: the slice from a clean clone
+        env:
+          KC_REQUIRE_LAB: "1"
+          KC_REQUIRE_PWSH: "1"
+        run: |
+          set -o pipefail
+          mkdir -p results/demo
+          scripts/demo.sh "$GITHUB_WORKSPACE" "$GITHUB_SHA" 2>&1 | tee results/demo/demo-log.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: demo-log
+          path: results/demo/
