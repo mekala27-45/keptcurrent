@@ -51,12 +51,15 @@ def main(argv: list[str] | None = None) -> int:
             p = desk.dry_run(args.proposal)
             checks = {k: p.dry_run[k] for k in ("applied", "tests_passed", "rescan_clean")}
             print(f"dry run {'passed' if p.dry_run['passed'] else 'FAILED'} for {p.id}: {checks}")
+            return 0 if p.dry_run["passed"] else 1
         elif args.step == "approve":
             p = desk.approve(args.proposal, args.by)
             print(f"approved {p.id} by {args.by}, bound to patch {p.patch_sha256[:12]}")
         else:
             p = desk.apply(args.proposal)
-            print(f"applied {p.id} on local branch {p.applied['branch']} at {p.applied['commit'][:10]}. Not pushed.")
+            already = audit.read(desk.log)[-1]["outcome"] == "already applied"
+            verb = "already applied" if already else "applied"
+            print(f"{verb} {p.id} on local branch {p.applied['branch']} at {p.applied['commit'][:10]}. Not pushed.")
     except Refused as err:
         print(f"refused: {err}")
         return 1
