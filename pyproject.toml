@@ -9,6 +9,7 @@ dependencies = [
   "pyyaml>=6.0",
   "pyarrow>=17",
   "paramiko>=5.1.0",
+  "tzdata>=2024.1 ; sys_platform == 'win32'",
 ]
 
 [dependency-groups]
