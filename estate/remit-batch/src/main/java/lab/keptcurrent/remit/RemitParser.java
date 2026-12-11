@@ -21,7 +21,7 @@ public class RemitParser {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.startsWith("CLAIM|")) {
-                    LOG.info("skipping line: " + line);
+                    LOG.info("skipping line: " + printable(line));
                     continue;
                 }
                 String[] f = line.split("\\|");
@@ -29,6 +29,18 @@ public class RemitParser {
             }
         }
         return lines;
+    }
+
+    /** The value with every control character and Unicode line or paragraph separator replaced by '_'. */
+    static String printable(String value) {
+        StringBuilder out = new StringBuilder(value.length());
+        for (char c : value.toCharArray()) {
+            int type = Character.getType(c);
+            boolean breaks = Character.isISOControl(c) || type == Character.LINE_SEPARATOR
+                    || type == Character.PARAGRAPH_SEPARATOR;
+            out.append(breaks ? '_' : c);
+        }
+        return out.toString();
     }
 
     public String header(Path file, String key) throws IOException {

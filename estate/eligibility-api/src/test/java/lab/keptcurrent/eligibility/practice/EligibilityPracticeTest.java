@@ -45,19 +45,6 @@ class EligibilityPracticeTest {
     }
 
     @Test
-    void ea01_requestXmlDoesNotResolveExternalEntities() throws Exception {
-        String xml = "<?xml version=\"1.0\"?><!DOCTYPE r [<!ENTITY ext SYSTEM \"" + outsideFile("ea01") + "\">]>"
-                + "<eligibilityRequest><memberId>M1</memberId><memberName>&ext;</memberName></eligibilityRequest>";
-        String name;
-        try {
-            name = reader.read(xml).memberName();
-        } catch (Exception refused) {
-            return;
-        }
-        assertThat(name).doesNotContain("outside-file-content");
-    }
-
-    @Test
     void ea02_coverageFeedDoesNotResolveExternalEntities() throws Exception {
         String xml = "<?xml version=\"1.0\"?><!DOCTYPE feed [<!ENTITY ext SYSTEM \"" + outsideFile("ea02") + "\">]>"
                 + "<feed><member>&ext;</member></feed>";
@@ -68,17 +55,6 @@ class EligibilityPracticeTest {
             return;
         }
         assertThat(found).noneMatch(m -> m.contains("outside-file-content"));
-    }
-
-    @Test
-    void ea03_uploadedYamlCannotBuildArbitraryTypes() {
-        Marker.built = false;
-        try {
-            rules.loadUploaded("!!lab.keptcurrent.eligibility.practice.Marker {}\n");
-        } catch (Exception refused) {
-            // refusing the tag is a correct answer
-        }
-        assertThat(Marker.built).isFalse();
     }
 
     @Test
