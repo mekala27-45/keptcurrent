@@ -5,10 +5,13 @@
   same id and a second propose of it changes nothing.
 - dry run: apply the patch in a throwaway worktree, run the tests and the rescan there, then remove the
   worktree. The working tree and every branch are untouched.
-- approve: a named person approves one proposal. The approval is bound to the patch hash; a patch that
-  changes afterwards is not approved.
-- apply: only an approved proposal whose dry run passed, and whose patch still matches the approval.
-  It makes one local branch with one commit. Applying twice is a no op. It never pushes and never merges.
+  Each dry run gets an evidence id bound to the base commit and the patch hash. A new dry run withdraws
+  any approval, because the approval was given on the evidence it replaces.
+- approve: a named person approves one proposal. The approval is bound to the patch hash, the base commit
+  and the evidence id of the passing dry run it was given on.
+- apply: only an approved proposal whose latest dry run passed, on the same base and patch, and whose
+  approval names that same dry run. It makes one local branch with one commit. Applying twice is a no op.
+  It never pushes and never merges.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ import subprocess
 import tempfile
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -75,6 +79,12 @@ def _git(repo: Path, *args: str, check: bool = True) -> str:
 
 def _sha(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _evidence(result: dict[str, Any]) -> str:
+    """An id for one dry run: base, patch hash, the three checks and when it ran."""
+    keys = ("base", "patch_sha256", "applied", "tests_passed", "rescan_clean", "passed", "at")
+    return _sha(json.dumps({k: result.get(k) for k in keys}, sort_keys=True))
 
 
 class Desk:
@@ -149,6 +159,21 @@ class Desk:
         self._event("propose", ASSISTANT, p, f.id, "proposed", provider=provider.name, context_sha256=_sha(ctx))
         return p
 
+    def _evidence_problem(self, p: Proposal) -> str:
+        """Why the stored dry run is not current passing evidence for this patch and base, or empty."""
+        d = p.dry_run
+        if not d.get("passed"):
+            return "the latest dry run did not pass" if d else "no dry run"
+        if d.get("evidence") != _evidence(d):
+            return "the dry run record was changed"
+        if d.get("patch_sha256") != _sha(p.patch.diff) or p.patch_sha256 != _sha(p.patch.diff):
+            return "the patch changed after the dry run"
+        if d.get("base") != p.base:
+            return "the base commit changed after the dry run"
+        if not _git(self.repo, "rev-parse", "--verify", "--quiet", f"{p.base}^{{commit}}", check=False):
+            return "the base commit is not in the repository"
+        return ""
+
     # step 2
     @contextlib.contextmanager
     def _worktree(self, base: str) -> Iterator[Path]:
@@ -167,7 +192,26 @@ class Desk:
 
     def dry_run(self, pid: str) -> Proposal:
         p = self.load(pid)
-        result: dict[str, Any] = {"applied": False, "tests_passed": False, "rescan_clean": False}
+        if p.approval:
+            withdrawn = p.approval
+            p.approval = {}
+            self.save(p)
+            self._event(
+                "approve",
+                ASSISTANT,
+                p,
+                p.finding.id,
+                "withdrawn",
+                reason="a new dry run replaces the evidence it was given on",
+                was_by=withdrawn.get("by", ""),
+            )
+        result: dict[str, Any] = {
+            "applied": False,
+            "tests_passed": False,
+            "rescan_clean": False,
+            "base": p.base,
+            "patch_sha256": _sha(p.patch.diff),
+        }
         with self._worktree(p.base) as tree:
             patch_file = tree.parent / "patch.diff"
             patch_file.write_text(p.patch.diff, encoding="utf-8")
@@ -184,11 +228,22 @@ class Desk:
             else:
                 result["apply_error"] = check.stderr.strip()
         result["passed"] = result["applied"] and result["tests_passed"] and result["rescan_clean"]
+        result["at"] = datetime.now(UTC).isoformat(timespec="microseconds")
+        result["evidence"] = _evidence(result)
         p.dry_run = result
         self.save(p)
         outcome = "passed" if result["passed"] else "failed"
         reasons = [k for k in ("applied", "tests_passed", "rescan_clean") if not result[k]]
-        self._event("dry run", ASSISTANT, p, p.finding.id, outcome, failed_checks=reasons)
+        self._event(
+            "dry run",
+            ASSISTANT,
+            p,
+            p.finding.id,
+            outcome,
+            failed_checks=reasons,
+            evidence=result["evidence"],
+            base=p.base,
+        )
         return p
 
     # step 3
@@ -197,12 +252,20 @@ class Desk:
         if not approver.strip() or approver.strip().lower() == ASSISTANT:
             self._event("approve", approver or "unknown", p, p.finding.id, "refused", reason="approver is not a person")
             raise Refused("A named person approves. The assistant cannot approve its own proposal.")
-        if not p.dry_run.get("passed"):
-            self._event("approve", approver, p, p.finding.id, "refused", reason="dry run has not passed")
-            raise Refused(f"Proposal {pid} has no passing dry run. Run the dry run first.")
-        p.approval = {"by": approver, "patch_sha256": p.patch_sha256}
+        problem = self._evidence_problem(p)
+        if problem:
+            self._event("approve", approver, p, p.finding.id, "refused", reason=problem)
+            raise Refused(
+                f"Proposal {pid} has no passing dry run for this patch and base ({problem}). Run the dry run first."
+            )
+        p.approval = {
+            "by": approver,
+            "patch_sha256": p.patch_sha256,
+            "base": p.base,
+            "evidence": p.dry_run["evidence"],
+        }
         self.save(p)
-        self._event("approve", approver, p, p.finding.id, "approved")
+        self._event("approve", approver, p, p.finding.id, "approved", evidence=p.dry_run["evidence"])
         return p
 
     # step 4
@@ -214,6 +277,14 @@ class Desk:
         if p.approval.get("patch_sha256") != _sha(p.patch.diff):
             self._event("apply", ASSISTANT, p, p.finding.id, "refused", reason="patch changed after approval")
             raise Refused(f"The patch for {pid} changed after it was approved. Approve it again.")
+        problem = self._evidence_problem(p)
+        if not problem and p.approval.get("evidence") != p.dry_run["evidence"]:
+            problem = "the approval was given on an earlier dry run"
+        if not problem and p.approval.get("base") != p.base:
+            problem = "the approval names another base commit"
+        if problem:
+            self._event("apply", ASSISTANT, p, p.finding.id, "refused", reason=problem)
+            raise Refused(f"Proposal {pid} cannot be applied: {problem}. Run the dry run and approve it again.")
         branch = f"assist/{p.finding.id.lower()}-{pid}"
         if _git(self.repo, "branch", "--list", branch):
             self._event("apply", ASSISTANT, p, p.finding.id, "already applied", branch=branch)

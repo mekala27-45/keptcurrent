@@ -4,7 +4,11 @@ python -m assist propose  --repo R --work W --finding finding.json --cassette go
 python -m assist dry-run  --repo R --work W --proposal ID
 python -m assist approve  --repo R --work W --proposal ID --by "Ajay Mekala"
 python -m assist apply    --repo R --work W --proposal ID
-python -m assist audit    --work W
+python -m assist audit    --work W [--checkpoint FILE]
+python -m assist checkpoint --work W --checkpoint FILE
+
+A checkpoint holds the line count and the hash of the last audit line. Keep it where the writer of the log
+cannot change it. Without one, the audit check cannot see a changed last line or lines cut from the end.
 """
 
 from __future__ import annotations
@@ -21,22 +25,33 @@ from assist.providers import Cassette
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m assist", description="Assisted remediation, one step at a time.")
-    parser.add_argument("step", choices=["propose", "dry-run", "approve", "apply", "audit"])
+    parser.add_argument("step", choices=["propose", "dry-run", "approve", "apply", "audit", "checkpoint"])
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--finding", type=Path)
     parser.add_argument("--cassette", type=Path)
     parser.add_argument("--proposal")
     parser.add_argument("--by", default="")
+    parser.add_argument("--checkpoint", type=Path)
     args = parser.parse_args(argv)
 
+    log = args.work / "audit.jsonl"
+    if args.step == "checkpoint":
+        if not args.checkpoint:
+            parser.error("checkpoint needs --checkpoint FILE")
+        point = audit.checkpoint(log)
+        args.checkpoint.write_text(json.dumps(point, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"checkpoint at line {point['seq']}, sha256 {point['sha256'][:16]}")
+        return 0
     if args.step == "audit":
-        for e in audit.read(args.work / "audit.jsonl"):
+        for e in audit.read(log):
             print(
                 f"{e['seq']:>3} {e['at']} {e['event']:<8} {e['outcome']:<16} {e['actor']:<12} {e.get('proposal', '')}"
             )
-        problems = audit.verify(args.work / "audit.jsonl")
-        print("chain: whole" if not problems else "chain: BROKEN " + "; ".join(problems))
+        trusted = json.loads(args.checkpoint.read_text(encoding="utf-8")) if args.checkpoint else None
+        problems = audit.verify(log, trusted)
+        scope = "chain and checkpoint" if trusted else "chain (no checkpoint, so the last line is not covered)"
+        print(f"{scope}: whole" if not problems else f"{scope}: BROKEN " + "; ".join(problems))
         return 0 if not problems else 1
 
     desk = Desk(args.repo.resolve(), args.work.resolve())

@@ -163,7 +163,7 @@ capabilities:
     where: github actions
     workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076063
     evidence: evidence/ci/migrate-48848076063/parity-lines.txt
-    note: "Byte for byte on four inputs on Linux (LF) and Windows (CRLF). Cutover refuses without parity; rollback restores the exact bytes. Record M01."
+    note: "Byte for byte on four inputs on Linux (LF) and Windows (CRLF). Cutover refuses without parity and backs up the original files first; rollback restores those bytes, including unit files that were already there and after a cutover that stopped half way. Record M01."
     step: 11
   migration_java:
     capability: claims-intake to a supported Java and Spring Boot
@@ -180,7 +180,7 @@ capabilities:
     where: github actions
     workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076202
     evidence: evidence/ci/ci-48848076202/run.json
-    note: "Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch hash, idempotent steps and a hash chained audit log. Nine cassette tests. No live model call."
+    note: "Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch, the base commit and the passing dry run, an approval withdrawn by any later dry run, idempotent steps, and a hash chained audit log with a checkpoint kept elsewhere for the last line. Fifteen cassette tests. No live model call."
     step: 12
   assist_measured:
     capability: Assist measured on twenty practice findings with live calls

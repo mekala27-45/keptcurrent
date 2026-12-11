@@ -1,7 +1,8 @@
 """The nightly report moves from a Windows scheduled task to a Linux timer.
 
 Parity runs the PowerShell job and the port on the same input and compares bytes. The other tests pin the
-four differences found on the way, the exit codes, and a cutover that rolls back to the exact bytes.
+four differences found on the way, the exit codes, and a cutover that rolls back to the exact bytes, including
+unit files that were there before, CRLF line endings and a cutover that stopped half way.
 """
 
 from __future__ import annotations
@@ -100,11 +101,89 @@ def test_cutover_then_rollback_restores_the_exact_bytes(estate: dict[str, Path])
         ("windows task", "disabled"),
         ("cutover", "done"),
         ("cutover", "already done"),
-        ("windows task", "enabled"),
-        ("linux timer", "removed"),
+        ("files", "restored"),
         ("rollback", "done"),
         ("rollback", "already done"),
     ]
+
+
+def _files(estate: dict[str, Path]) -> dict[str, bytes | None]:
+    paths = {"definition": estate["definition"], **{u: estate["units"] / u for u in cutover.UNITS}}
+    return {name: (p.read_bytes() if p.exists() else None) for name, p in paths.items()}
+
+
+def test_rollback_restores_unit_files_that_were_already_there(estate: dict[str, Path]) -> None:
+    estate["units"].mkdir()
+    (estate["units"] / "kc-report.service").write_bytes(b"[Unit]\r\nDescription=an older report\r\n")
+    (estate["units"] / "kc-report.timer").write_bytes(b"[Timer]\nOnCalendar=daily")  # no final newline
+    original = _files(estate)
+    assert cutover.cutover(estate["definition"], estate["units"], estate["parity"], estate["journal"]) == "done"
+    assert _files(estate) != original
+    assert cutover.rollback(estate["definition"], estate["units"], estate["journal"]) == "done"
+    assert _files(estate) == original
+
+
+def test_rollback_keeps_crlf_line_endings_in_the_definition(estate: dict[str, Path]) -> None:
+    crlf = estate["definition"].read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    estate["definition"].write_bytes(crlf)
+    assert cutover.cutover(estate["definition"], estate["units"], estate["parity"], estate["journal"]) == "done"
+    after = estate["definition"].read_bytes()
+    assert after == crlf.replace(cutover.ENABLED, cutover.DISABLED)
+    assert after.count(b"\r\n") == crlf.count(b"\r\n")
+    assert cutover.rollback(estate["definition"], estate["units"], estate["journal"]) == "done"
+    assert estate["definition"].read_bytes() == crlf
+
+
+def _interrupt_on_second_unit(monkeypatch: pytest.MonkeyPatch) -> None:
+    real = cutover._write
+
+    def write(path: Path, data: bytes) -> None:
+        if path.name == "kc-report.timer" and "backup" not in str(path.parent):
+            raise OSError("the host went down half way through the cutover")
+        real(path, data)
+
+    monkeypatch.setattr(cutover, "_write", write)
+
+
+def test_interrupted_cutover_resumes_from_its_first_backup(
+    estate: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    estate["units"].mkdir()
+    (estate["units"] / "kc-report.service").write_bytes(b"an older service\n")
+    original = _files(estate)
+    with monkeypatch.context() as m:
+        _interrupt_on_second_unit(m)
+        with pytest.raises(OSError, match="half way"):
+            cutover.cutover(estate["definition"], estate["units"], estate["parity"], estate["journal"])
+    assert _files(estate) != original  # the service file was already replaced
+    assert cutover.cutover(estate["definition"], estate["units"], estate["parity"], estate["journal"]) == "done"
+    steps = [(e["step"], e["outcome"]) for e in map(json.loads, estate["journal"].read_text().splitlines())]
+    assert steps.count(("snapshot", "taken")) == 1
+    assert ("cutover", "resumed") in steps
+    assert cutover.rollback(estate["definition"], estate["units"], estate["journal"]) == "done"
+    assert _files(estate) == original
+
+
+def test_rollback_straight_after_an_interrupted_cutover(
+    estate: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original = _files(estate)
+    with monkeypatch.context() as m:
+        _interrupt_on_second_unit(m)
+        with pytest.raises(OSError):
+            cutover.cutover(estate["definition"], estate["units"], estate["parity"], estate["journal"])
+    assert cutover.rollback(estate["definition"], estate["units"], estate["journal"]) == "done"
+    assert _files(estate) == original
+
+
+def test_rollback_stops_on_a_damaged_backup(estate: dict[str, Path]) -> None:
+    estate["units"].mkdir()
+    (estate["units"] / "kc-report.timer").write_bytes(b"an older timer\n")
+    cutover.cutover(estate["definition"], estate["units"], estate["parity"], estate["journal"])
+    backup = next(estate["journal"].parent.glob("j-backup/001/kc-report.timer"))
+    backup.write_bytes(b"something else\n")
+    with pytest.raises(cutover.CutoverError, match="does not match its hash"):
+        cutover.rollback(estate["definition"], estate["units"], estate["journal"])
 
 
 def test_cutover_refuses_without_passing_parity(estate: dict[str, Path]) -> None:

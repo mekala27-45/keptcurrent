@@ -127,8 +127,12 @@ def assist(work: Path) -> bool:
         if codes[-1] == 0:
             codes.append(assist_cli(["apply", *base, "--proposal", pid]))
             codes.append(assist_cli(["apply", *base, "--proposal", pid]))
+    print("-- checkpoint, kept outside the work folder")
+    point = work / "kept-elsewhere" / "audit-checkpoint.json"
+    point.parent.mkdir()
+    assist_cli(["checkpoint", "--work", str(work / "assist"), "--checkpoint", str(point)])
     print("-- audit log")
-    chain = assist_cli(["audit", "--work", str(work / "assist")])
+    chain = assist_cli(["audit", "--work", str(work / "assist"), "--checkpoint", str(point)])
     return codes == [0, 1, 1, 0, 0, 0, 0, 0] and chain == 0
 
 
