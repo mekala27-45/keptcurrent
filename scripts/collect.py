@@ -357,7 +357,7 @@ def tasks(part: Part) -> None:
 def practice(part: Part) -> None:
     """Checker proofs: the latest local file per kind, and the latest CI files if fetched."""
     sources: list[tuple[str, Path]] = []
-    for kind in ("drills", "java", "units"):
+    for kind in ("drills", "java", "units", "deps"):
         local = sorted((ROOT / "evidence" / "practice").glob(f"{kind}-*.json"))
         if local:
             sources.append(("session", local[-1]))
@@ -365,6 +365,7 @@ def practice(part: Part) -> None:
         ("drills-windows.json", "Windows runner"),
         ("java-linux.json", "Linux runner"),
         ("units-linux.json", "Linux runner"),
+        ("deps-linux.json", "Linux runner"),
     ):
         found = sorted((ROOT / "evidence" / "ci").glob(f"practice-*/*/{name}"))
         if found:

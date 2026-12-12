@@ -2,12 +2,16 @@
 
 Usage:
   python scripts/prove_practice.py --answers <checkout of the answers branch> --out evidence/practice/<name>.json
-      [--groups powershell,python,sql,java,units] [--no-rescan]
+      [--groups powershell,python,sql,java,units,deps] [--no-rescan]
 
 The units group covers the practice findings in the other estate units. It runs each unit's
 practice suite on main and on the answers tree, reads the verdict of each item's own test
 from the test report, and rescans the unit in the answers tree. Items with no practice test
 (DP-01 to DP-03) are proven by the rescan alone.
+
+The deps group covers the practice dependencies. Each one must be found on the main scan,
+be gone from the rescan of its unit in the answers tree, and the unit must still build and
+pass its own unit tests there.
 
 The reference answers live on the answers branch, so the caller checks that branch out
 beside main and passes its path. For a Java practice finding the wrong answer is main
@@ -262,6 +266,78 @@ def units(answers: Path, do_rescan: bool) -> tuple[list[dict[str, Any]], dict[st
     return rows, {u: {k: v for k, v in s.items() if k != "found_by_any_scanner"} for u, s in scans.items()}
 
 
+def dep_items() -> list[dict[str, Any]]:
+    data = yaml.safe_load((ROOT / "inventory" / "planted.yaml").read_text(encoding="utf-8"))
+    items = data["items"] if isinstance(data, dict) else data
+    return [i for i in items if i["kind"] == "practice" and i["type"] == "dependency"]
+
+
+def unit_suite(tree: Path, unit: str) -> dict[str, Any]:
+    """Build a unit in a tree and run its own unit tests: an upgrade must not break it."""
+    out = Path(tempfile.mkdtemp(prefix="kc-deps-"))
+    proc = subprocess.run(
+        [sys.executable, str(tree / "scripts" / "estate.py"), unit, "--out", str(out)],
+        cwd=tree,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    files = list(out.glob(f"{unit}.json"))
+    run = json.loads(files[0].read_text(encoding="utf-8")) if files else {}
+    return {
+        "passed": proc.returncode == 0,
+        "tests": run.get("tests", 0),
+        "failures": run.get("failures"),
+        "runtime": run.get("runtime"),
+        "error": "" if proc.returncode == 0 else (proc.stdout + proc.stderr)[-600:],
+    }
+
+
+def deps(answers: Path, do_rescan: bool) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Practice dependencies: found on main, gone from the rescan of the answers, unit tests still pass."""
+    main_card = json.loads((ROOT / "evidence" / "scorecard" / "20261210-b.json").read_text(encoding="utf-8"))
+    items = dep_items()
+    unit_names = sorted({i["unit"] for i in items})
+    scans: dict[str, Any] = {}
+    if do_rescan:
+        for unit in unit_names:
+            scans[unit] = rescan(answers, unit)
+            if scans[unit]["ran"]:
+                print(f"rescan {unit}: ran", flush=True)
+            else:
+                print(f"rescan {unit}: did not run\n{scans[unit]['error']}", flush=True)
+    suites = {}
+    for unit in unit_names:
+        suites[unit] = unit_suite(answers, unit)
+        state = "pass" if suites[unit]["passed"] else "FAIL\n" + suites[unit]["error"]
+        print(f"unit tests {unit} on the answers tree: {suites[unit]['tests']} tests, {state}", flush=True)
+    rows = []
+    for i in items:
+        found_on_main = i["id"] in main_card["found_by_any_scanner"]
+        scan = scans.get(i["unit"])
+        clean = None if not scan or not scan["ran"] else i["id"] not in scan["found_by_any_scanner"]
+        suite = suites[i["unit"]]
+        row: dict[str, Any] = {
+            "item": i["id"],
+            "group": "deps",
+            "unit": i["unit"],
+            "class": i["class"],
+            "package": i["package"],
+            "found_on_main_scan": found_on_main,
+            "rescan_clean": clean,
+            "unit_tests_pass": suite["passed"],
+        }
+        row["ok"] = (clean is True and suite["passed"]) if found_on_main else None
+        mark = "unproven" if row["ok"] is None else "ok" if row["ok"] else "NOT OK"
+        line = f"found on main {found_on_main}, rescan clean {clean}, unit tests pass {suite['passed']}"
+        print(f"{i['id']:<6} {i['package']:<45} {line} {mark}", flush=True)
+        rows.append(row)
+    trimmed = {u: {k: v for k, v in s.items() if k != "found_by_any_scanner"} for u, s in scans.items()}
+    for unit, suite in suites.items():
+        trimmed.setdefault(unit, {})["unit_suite"] = {k: v for k, v in suite.items() if k != "error"}
+    return rows, trimmed
+
+
 def tool_versions() -> dict[str, str]:
     versions = {"python": platform.python_version(), "os": f"{platform.system()} {platform.release()}"}
     if shutil.which("pwsh"):
@@ -296,6 +372,10 @@ def main(argv: list[str] | None = None) -> int:
             unit_rows, unit_scans = units(answers, not args.no_rescan)
             rows += unit_rows
             scans.update(unit_scans)
+        elif g == "deps":
+            dep_rows, dep_scans = deps(answers, not args.no_rescan)
+            rows += dep_rows
+            scans.update(dep_scans)
         else:
             rows += drills(g, answers)
     result = {

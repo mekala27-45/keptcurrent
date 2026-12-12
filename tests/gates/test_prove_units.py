@@ -42,3 +42,10 @@ def test_every_other_unit_code_item_is_covered() -> None:
     items = prove.unit_items()
     assert {i["unit"] for i in items} == set(prove.OTHER_UNITS)
     assert all(i["type"] == "code" for i in items)
+
+
+def test_every_practice_dependency_is_covered() -> None:
+    items = prove.dep_items()
+    assert items
+    assert all(i["type"] == "dependency" and i["kind"] == "practice" for i in items)
+    assert len({i["id"] for i in items}) == len(items)
