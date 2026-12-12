@@ -18,6 +18,12 @@
     <java.version>1.8</java.version>
     <!-- Overrides the log4j-core 2.14.1 that the Spring Boot 2.5.6 parent manages. -->
     <log4j2.version>2.26.1</log4j2.version>
+    <!-- Answer DEP-20: overrides the jackson 2.12.5 that the parent manages. -->
+    <jackson-bom.version>2.23.0</jackson-bom.version>
+    <!-- Answer DEP-08 and DEP-21: the last open source Spring Framework 5.3 release.
+         spring-web 5.3 still carries advisories fixed only in Spring 6, which needs
+         the Java 17 and Spring Boot 4 migration in change record M03. -->
+    <spring-framework.version>5.3.39</spring-framework.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <dependencies>

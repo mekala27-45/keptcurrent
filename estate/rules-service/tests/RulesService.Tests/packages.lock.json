@@ -53,8 +53,8 @@
       },
       "Newtonsoft.Json": {
         "type": "Transitive",
-        "resolved": "13.0.1",
-        "contentHash": "ppPFpBcvxdsfUonNcvITKqLl3bqxWbDCZIzDWHzjpdAHRFfZe0Dw9HmA0+za13IdyrgJwpkDTDA9fHaxOrt20A=="
+        "resolved": "13.0.4",
+        "contentHash": "bR+v+E/yJ6g7GV2uXw2OrUSjYYfjLkOLC8JD4kCS23msLapnKtdJPBJA75fwHH++ErIffeIqzYITLxAur4KAXA=="
       },
       "System.Reflection.Metadata": {
         "type": "Transitive",
@@ -104,7 +104,7 @@
       "rulesservice": {
         "type": "Project",
         "dependencies": {
-          "Newtonsoft.Json": "[12.0.3, )"
+          "Newtonsoft.Json": "[13.0.4, )"
         }
       }
     }

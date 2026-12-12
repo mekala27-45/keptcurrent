@@ -14,6 +14,9 @@ What is here:
 - Two unit tests changed. `sftpSettingsAreComplete` in remit-batch now supplies the SFTP password as the runtime would, because the password no longer sits in the source. In recon-etl, the duplicate row test now expects the load to report the duplicate, because RE-03 is that a row that does not load must be reported; the duplicate is still not loaded twice.
 - provider-sync no longer builds a credential. `sftp -b` runs in batch mode and signs in with the key of the account that runs the task, so the job needs no password.
 
-Not here yet: the practice dependency and image findings (DEP and IMG items outside the worked ones). An upgrade answer would show the version to move to, and the dependency checks on main would then need a test per item first.
+- The 14 practice dependencies are upgraded in place, each with its item id beside it: commons-text 1.14.0 in remit-batch (DEP-07), Spring Framework 5.3.39 and jackson 2.23.0 in claims-intake (DEP-08, DEP-20, DEP-21), jackson 2.23.0 in eligibility-api (DEP-10), PyYAML 6.0.3, Jinja2 3.1.6 and urllib3 2.6.3 in audit-export (DEP-11 to DEP-13), axios 1.22.0, lodash 4.18.1 and React 16.14.0 in member-portal (DEP-14 to DEP-16), Newtonsoft.Json 13.0.4 in rules-service (DEP-17), and pyspark 3.5.10 and kafka-python 2.3.3 in edge-jobs (DEP-18, DEP-19). Each unit keeps its runtime. The proof is a rescan that no longer reports the package, and the unit's own tests still passing.
+- DEP-21 is expected to stay reported. spring-web 5.3 carries advisories that are fixed only in Spring 6, and Spring 6 needs Java 17, which is the claims-intake migration in change record M03.
+
+Not here yet: the three practice base images (IMG-01, IMG-03, IMG-04). A newer base image still has some scanner findings, so a clean rescan cannot be the proof. The proof would be an end of life check on the base image.
 
 How the answers are proven: `scripts/prove_practice.py` on main runs every checker against the starter, a wrong answer and the answer from this branch, and writes the result under `evidence/practice`.

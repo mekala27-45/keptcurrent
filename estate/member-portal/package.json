@@ -9,10 +9,10 @@
     "test:practice": "node --test test/practice/*.test.js"
   },
   "dependencies": {
-    "axios": "0.21.1",
-    "lodash": "4.17.15",
-    "react": "16.4.0",
-    "react-dom": "16.4.0"
+    "axios": "1.22.0",
+    "lodash": "4.18.1",
+    "react": "16.14.0",
+    "react-dom": "16.14.0"
   },
   "devDependencies": {
     "esbuild": "0.24.2"

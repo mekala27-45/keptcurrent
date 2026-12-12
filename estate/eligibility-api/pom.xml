@@ -18,6 +18,8 @@
     <java.version>17</java.version>
     <!-- Overrides the snakeyaml 1.30 that the Spring Boot 2.7.0 parent manages. -->
     <snakeyaml.version>2.7</snakeyaml.version>
+    <!-- Answer DEP-10: overrides the jackson 2.13.3 that the parent manages. -->
+    <jackson-bom.version>2.23.0</jackson-bom.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <dependencies>
