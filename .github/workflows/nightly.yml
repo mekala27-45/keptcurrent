@@ -60,6 +60,11 @@ jobs:
           restore-keys: nightly-snapshot-${{ github.head_ref || github.ref_name }}-
       - name: keep the committed feeds for the baseline
         run: mkdir -p work/nightly && cp -r evidence/feeds work/nightly/committed-feeds
+      - name: pinned semgrep packs kept from an earlier run
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: scan/work/rules
+          key: semgrep-packs-${{ hashFiles('scan/rules.yaml') }}
       - name: install pinned scanners
         run: scan/tools/install.sh
       - name: scan every unit

@@ -116,7 +116,7 @@ def semgrep(unit: str, out: Path, packs: str) -> ScanRecord:
         if digest != pin["sha256"]:
             raise ScanFailed(f"semgrep pack {pack} changed upstream: {digest} is not the pinned {pin['sha256']}")
         configs += ["--config", str(path)]
-        hashes.append(f"{pack} {digest[:12]}")
+        hashes.append(f"{pack} {digest[:12]} read {pin.get('read', pins['read'])}")
     exe = tool("semgrep")
     version = call([exe, "--version"], ok={0}).strip().splitlines()[-1]
     call(
@@ -136,7 +136,7 @@ def semgrep(unit: str, out: Path, packs: str) -> ScanRecord:
         ok={0},
         env={"SEMGREP_SEND_METRICS": "off"},
     )
-    return record(unit, "semgrep", version, f"rule packs read {pins['read']}: " + ", ".join(hashes), out)
+    return record(unit, "semgrep", version, "rule packs: " + ", ".join(hashes), out)
 
 
 def bandit(unit: str, out: Path) -> ScanRecord:
