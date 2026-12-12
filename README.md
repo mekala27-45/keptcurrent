@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 23 capabilities ran, 5 ran here only, 4 are not built yet, out of 32.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 24 capabilities ran, 5 ran here only, 3 are not built yet, out of 32.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 13 | Nightly scan job with one issue per changed unit | ran | github actions | `evidence/ci/nightly-49011138296/nightly-lines.txt` |
 | 14 | Owner lab guides and starter files | ran | github actions | `evidence/ci/ci-49015005507/ci-lines.txt` |
 | 15 | Runbooks, the term map and the skills map | ran | github actions | `evidence/ci/ci-49015005507/ci-lines.txt` |
-| 16 | Dashboard from the manifest | not built |  |  |
+| 16 | Dashboard from the manifest | ran | github actions | `evidence/ci/ci-49015641565/ci-lines.txt` |
 | 18 | Demo video | not built |  |  |
 
 ## The estate
@@ -247,7 +247,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 - Reference fixes for practice findings outside the Java units
 - Assist measured on twenty practice findings with live calls
-- Dashboard from the manifest
 - Demo video
 
 ## Licence

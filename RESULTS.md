@@ -36,7 +36,7 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-12.
 | 13 | Nightly scan job with one issue per changed unit | done | 2026-12-12 | `evidence/ci/nightly-49011138296/nightly-lines.txt` |
 | 14 | Owner lab guides and starter files | done | 2026-12-12 | `evidence/ci/ci-49015005507/ci-lines.txt` |
 | 15 | Runbooks, the term map and the skills map | done | 2026-12-12 | `evidence/ci/ci-49015005507/ci-lines.txt` |
-| 16 | Dashboard from the manifest | not done |  |  |
+| 16 | Dashboard from the manifest | done | 2026-12-12 | `evidence/ci/ci-49015641565/ci-lines.txt` |
 | 18 | Demo video | not done |  |  |
 
 Notes:
@@ -62,3 +62,4 @@ Notes:
 - Nightly scan job with one issue per changed unit: Dry run from a pull request: it scanned every unit, compared 430 open findings with the committed snapshot of 2026-12-10, and wrote the issue for each of the 5 units that changed. It opens real issues only on the schedule or by hand, which GitHub runs from the default branch, so that waits for the merge.
 - Owner lab guides and starter files: Guides, generated starter data, recorders and a checker for Integration Services, Access, Kafka with PySpark, and Bitbucket. CI ran the 26 owner lab tests: the data is rebuilt the same from its seed and the checker passes, fails and refuses on sample evidence. The labs themselves need software only Ajay has, so no lab run is claimed; the checker says CANNOT CHECK until his evidence is in.
 - Runbooks, the term map and the skills map: Six runbooks, the lab to Veracode term map checked against docs.veracode.com on 2026-12-12, and the skills map with code, test and evidence for each of 11 skills. CI ran the 20 records tests: every path and module the pages name exists. No contacts page, since the lab has no real people to list.
+- Dashboard from the manifest: One static page, site/dashboard.html, with estate, findings, jobs, database and practice tabs, every cell rendered from the manifest by the claim gate. CI checked it matches the manifest and ran its five tests. Not as the build prompt asks: no BoardUI, which the build session could not reach, and no finding pages, filters or finding age. It goes live with the pages workflow after the merge.

@@ -1,0 +1,6 @@
+# ci run 49015641565 on 605ccdb, job linux, lines from the job log
+All checks passed!
+Success: no issues found in 60 source files
+266 passed, 7 skipped in 30.84s
+pass  claims: 5 documents match the manifest and the ledger
+pass  statement: present on 126 surfaces
