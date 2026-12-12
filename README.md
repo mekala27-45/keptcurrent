@@ -226,12 +226,12 @@ The reference answers are on the `answers` branch and never on main. Every check
 | powershell | session | 15 | 15 | not part of this check | 9b35bc6 |
 | python | session | 10 | 10 | not part of this check | 9b35bc6 |
 | sql | session | 12 | 12 | not part of this check | 9b35bc6 |
-| java | session | 30 | 30 | 0 of 30 ended on main, supported after | 25fbdb8 |
+| java | session | 30 | 30 | 23 of 23 found on main, gone after | 25fbdb8 |
 | powershell | Windows runner | 15 | 15 | not part of this check | 7001440 |
 | python | Windows runner | 10 | 10 | not part of this check | 7001440 |
 | sql | Windows runner | 12 | 12 | not part of this check | 7001440 |
-| java | Linux runner | 30 | 30 | 0 of 30 ended on main, supported after | 7001440 |
-| units | Linux runner | 31 | 31 | 0 of 29 ended on main, supported after | 5da3611 |
+| java | Linux runner | 30 | 30 | 23 of 23 found on main, gone after | 7001440 |
+| units | Linux runner | 31 | 31 | 19 of 19 found on main, gone after | 5da3611 |
 | deps | Linux runner | 14 | 14 | 14 of 14 found on main, gone after | 5da3611 |
 | images | Linux runner | 3 | 3 | 3 of 3 ended on main, supported after | 5da3611 |
 

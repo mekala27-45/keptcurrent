@@ -382,7 +382,7 @@ def practice(part: Part) -> None:
         for group, items in groups.items():
             seen = [i for i in items if i.get("found_on_main_scan") and i.get("rescan_clean") is not None]
             gone = [i for i in seen if i["rescan_clean"]]
-            aged = [i for i in items if i.get("main") and i.get("answer")]
+            aged = [i for i in items if i["group"] == "images"]
             if aged:
                 moved = [i for i in aged if i["main"]["verdict"] == "ended" and i["answer"]["verdict"] == "supported"]
                 check = f"{len(moved)} of {len(aged)} ended on main, supported after"
