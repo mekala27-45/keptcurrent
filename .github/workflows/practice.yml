@@ -126,6 +126,12 @@ jobs:
         run: scan/tools/install.sh
       - name: prove the other unit checkers and rescan the answers tree
         run: uv run python scripts/prove_practice.py --answers answers-tree --groups units --out evidence/practice-ci/units-linux.json
+      - name: print the proof file so it can be read from the log
+        if: always()
+        run: |
+          echo "--- units-linux.json begin"
+          cat evidence/practice-ci/units-linux.json
+          echo "--- units-linux.json end"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
