@@ -65,6 +65,7 @@ Read on 2026-12-10 from each tool's own package source. `scan/tools/install.sh` 
 | Bandit | 1.9.4 (with sarif extra) | PyPI, same file | installed with --require-hashes |
 | SpotBugs | 4.10.5 | Maven Central, `scan/tools/spotbugs/pom.xml` | Maven strict checksums (-C) |
 | FindSecBugs plugin | 1.14.0 | Maven Central, same pom | Maven strict checksums (-C) |
+| Maven dependency plugin | 3.11.0 | Maven Central, named in full in `scan/tools/install.sh` | Maven strict checksums (-C) |
 | PSScriptAnalyzer | 1.25.0 | PowerShell Gallery, exact version | same version the Windows runner ships |
 | CycloneDX Maven plugin | 2.9.3 | Maven Central | Maven strict checksums (-C) |
 | Semgrep rule packs | java, python, javascript, csharp, dockerfile, kubernetes | semgrep.dev, `scan/rules.yaml` | sha256 of each pack, refused when it changes |
