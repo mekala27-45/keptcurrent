@@ -189,7 +189,12 @@ capabilities:
     step: 11
   migration_image:
     capability: One base image moved off an end of life release
-    status: not built
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49012240198
+    evidence: evidence/ci/images-49012240198/move-lines.txt
+    note: "audit-export from python 3.9 on Debian 10 to python 3.11 on Debian 12. Unit tests pass inside both images; on 3.12 the practice item urllib3 1.26.4 cannot be imported. Grype ids as sets: 150 gone, 141 new, 50 kept, so the total barely moves; ids with a published fix missing from the image went from 106 to 38. Record M02."
     step: 11
   assist:
     capability: Assist flow with guardrails, on recorded answers

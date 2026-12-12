@@ -1054,6 +1054,8 @@ items:
   severity: medium
   kind: worked
   note: Debian 10 and Python 3.9 past end of life
+  state: fixed
+  fixed_by: M02
 - id: IMG-03
   unit: deploy
   type: image

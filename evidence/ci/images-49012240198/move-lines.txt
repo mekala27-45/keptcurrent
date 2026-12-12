@@ -1,0 +1,30 @@
+images run 49012240198, push on phase-2-image-migration at efc2ed1, 2026-12-12
+before exit 0
+after exit 0
+tried exit 2
+Python 3.9.17
+Debian GNU/Linux 10 (buster)
+10 passed, 9 deselected in 0.13s
+Python 3.11.18
+Debian GNU/Linux 12 (bookworm)
+10 passed, 9 deselected, 1 warning in 0.11s
+Python 3.12.16
+Debian GNU/Linux 12 (bookworm)
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+ImportError while importing test module '/src/tests/practice/test_practice.py'.
+E   ModuleNotFoundError: No module named 'urllib3.packages.six.moves'
+grype v0.122.1, database built 2026-12-12T06:22:59Z
+base: before python:3.9-slim-buster@sha256:320a7a4250aba4249f458872adecf92eea88dc6abd2d76dc5c0f01cac9b53990 (debian 10.13): 200 ids {'Critical': 4, 'High': 49, 'Medium': 73, 'Low': 21, 'Negligible': 52, 'Unknown': 1}
+base: before, fix state {'fixed': 106, 'not-fixed': 48, 'unknown': 1, 'wont-fix': 45}
+base: after python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 (debian 12.15): 191 ids {'Critical': 2, 'High': 36, 'Medium': 82, 'Low': 18, 'Negligible': 46, 'Unknown': 7}
+base: after, fix state {'fixed': 38, 'not-fixed': 92, 'wont-fix': 61}
+base: gone 150 {'Critical': 4, 'High': 48, 'Medium': 53, 'Low': 16, 'Negligible': 28, 'Unknown': 1}
+base: new 141 {'Critical': 2, 'High': 35, 'Medium': 63, 'Low': 13, 'Negligible': 21, 'Unknown': 7}
+base: kept 50 {'High': 1, 'Medium': 19, 'Low': 5, 'Negligible': 25}
+built: before docker:keptcurrent/audit-export:before (debian 10.13): 224 ids {'Critical': 6, 'High': 59, 'Medium': 85, 'Low': 21, 'Negligible': 52, 'Unknown': 1}
+built: before, fix state {'fixed': 129, 'not-fixed': 49, 'unknown': 1, 'wont-fix': 45}
+built: after docker:keptcurrent/audit-export:after (debian 12.15): 215 ids {'Critical': 4, 'High': 46, 'Medium': 94, 'Low': 18, 'Negligible': 46, 'Unknown': 7}
+built: after, fix state {'fixed': 61, 'not-fixed': 93, 'wont-fix': 61}
+built: gone 150 {'Critical': 4, 'High': 48, 'Medium': 53, 'Low': 16, 'Negligible': 28, 'Unknown': 1}
+built: new 141 {'Critical': 2, 'High': 35, 'Medium': 63, 'Low': 13, 'Negligible': 21, 'Unknown': 7}
+built: kept 74 {'Critical': 2, 'High': 11, 'Medium': 31, 'Low': 5, 'Negligible': 25}
