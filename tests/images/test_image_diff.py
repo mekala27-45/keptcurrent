@@ -14,12 +14,15 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "ops" / "images" / "audit-export.yaml"
 
 
-def report(distro: tuple[str, str], *matches: tuple[str, str, str, str]) -> dict[str, Any]:
+def report(distro: tuple[str, str], *matches: tuple[str, ...]) -> dict[str, Any]:
     return {
         "distro": {"name": distro[0], "version": distro[1]},
         "matches": [
-            {"vulnerability": {"id": vid, "severity": sev}, "artifact": {"name": name, "version": ver}}
-            for vid, sev, name, ver in matches
+            {
+                "vulnerability": {"id": m[0], "severity": m[1], "fix": {"state": m[4] if len(m) > 4 else "fixed"}},
+                "artifact": {"name": m[2], "version": m[3]},
+            }
+            for m in matches
         ],
     }
 
@@ -27,14 +30,14 @@ def report(distro: tuple[str, str], *matches: tuple[str, str, str, str]) -> dict
 OLD = report(
     ("debian", "10"),
     ("CVE-0000-0001", "High", "libssl1.1", "1.1.1n"),
-    ("CVE-0000-0001", "High", "openssl", "1.1.1n"),
+    ("CVE-0000-0001", "High", "openssl", "1.1.1n", "not-fixed"),
     ("CVE-0000-0002", "Medium", "zlib1g", "1.2.11"),
     ("CVE-0000-0003", "Low", "bash", "5.0"),
 )
 NEW = report(
     ("debian", "12"),
     ("CVE-0000-0003", "Low", "bash", "5.2"),
-    ("CVE-0000-0004", "Negligible", "coreutils", "9.1"),
+    ("CVE-0000-0004", "Negligible", "coreutils", "9.1", "wont-fix"),
 )
 
 
@@ -75,3 +78,9 @@ def test_plan_images_are_pinned_and_the_dockerfile_uses_the_after_image() -> Non
         assert image.split("@")[1] in pins
     dockerfile = (ROOT / plan["dockerfile"]).read_text(encoding="utf-8")
     assert dockerfile.splitlines()[0] == f"FROM {plan['after']['image']}"
+
+
+def test_fix_state_counts_an_id_fixed_only_when_every_package_is() -> None:
+    result = compare(read_report(OLD, "old"), read_report(NEW, "new"))
+    assert result["before"]["by_fix_state"] == {"fixed": 2, "not-fixed": 1}
+    assert result["after"]["by_fix_state"] == {"fixed": 1, "wont-fix": 1}

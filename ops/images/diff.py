@@ -23,6 +23,7 @@ class Side:
     distro: str
     ids: dict[str, set[str]] = field(default_factory=dict)  # id -> packages
     severity: dict[str, str] = field(default_factory=dict)
+    fix: dict[str, str] = field(default_factory=dict)  # id -> fixed, not-fixed, wont-fix or unknown
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -30,6 +31,7 @@ class Side:
             "distro": self.distro,
             "ids": len(self.ids),
             "by_severity": by_severity(self.severity, set(self.ids)),
+            "by_fix_state": by_fix_state(self.fix, set(self.ids)),
         }
 
 
@@ -45,7 +47,19 @@ def read_report(doc: dict[str, Any], ref: str) -> Side:
         art = match.get("artifact", {})
         side.ids.setdefault(vid, set()).add(f"{art.get('name', '?')} {art.get('version', '?')}")
         side.severity[vid] = str(vuln.get("severity") or "Unknown")
+        state = str((vuln.get("fix") or {}).get("state") or "unknown")
+        # One id on several packages: it counts as fixed only if every package has a fix.
+        if side.fix.get(vid, "fixed") == "fixed":
+            side.fix[vid] = state
     return side
+
+
+def by_fix_state(fix: dict[str, str], ids: set[str]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for vid in sorted(ids):
+        state = fix.get(vid, "unknown")
+        out[state] = out.get(state, 0) + 1
+    return dict(sorted(out.items()))
 
 
 def by_severity(severity: dict[str, str], ids: set[str]) -> dict[str, int]:
@@ -84,7 +98,9 @@ def summary_lines(result: dict[str, Any], label: str) -> list[str]:
     b, a = result["before"], result["after"]
     return [
         f"{label}: before {b['ref']} ({b['distro']}): {b['ids']} ids {b['by_severity']}",
+        f"{label}: before, fix state {b['by_fix_state']}",
         f"{label}: after {a['ref']} ({a['distro']}): {a['ids']} ids {a['by_severity']}",
+        f"{label}: after, fix state {a['by_fix_state']}",
         f"{label}: gone {result['gone']['count']} {result['gone']['by_severity']}",
         f"{label}: new {result['new']['count']} {result['new']['by_severity']}",
         f"{label}: kept {result['kept']['count']} {result['kept']['by_severity']}",
