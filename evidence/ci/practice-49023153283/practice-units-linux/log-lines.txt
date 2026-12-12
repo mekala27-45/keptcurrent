@@ -1,0 +1,75 @@
+rescan audit-export: ran
+rescan deploy: ran
+rescan edge-jobs: ran
+rescan member-portal: ran
+rescan provider-sync: ran
+rescan recon-etl: ran
+rescan rules-service: ran
+practice suite audit-export: main and answers ran
+practice suite edge-jobs: main and answers ran
+practice suite member-portal: main and answers ran
+practice suite provider-sync: main and answers ran
+practice suite recon-etl: main and answers ran
+practice suite rules-service: main and answers ran
+AE-01  main FAIL answer PASS ok
+AE-03  main FAIL answer PASS ok
+AE-04  main FAIL answer PASS ok
+AE-05  main FAIL answer PASS ok
+AE-06  main FAIL answer PASS ok
+AE-07  main FAIL answer PASS ok
+AE-08  main FAIL answer PASS ok
+AE-09  main FAIL answer PASS ok
+AE-10  main FAIL answer PASS ok
+RE-01  main FAIL answer PASS ok
+RE-02  main FAIL answer PASS ok
+RE-03  main FAIL answer PASS ok
+RE-04  main FAIL answer PASS ok
+RE-05  main FAIL answer PASS ok
+RE-06  main FAIL answer PASS ok
+EJ-01  main FAIL answer PASS ok
+EJ-02  main FAIL answer PASS ok
+PS-01  main FAIL answer PASS ok
+PS-02  main FAIL answer PASS ok
+PS-03  main FAIL answer PASS ok
+PS-04  main FAIL answer PASS ok
+PS-05  main FAIL answer PASS ok
+PS-06  main FAIL answer PASS ok
+MP-01  main FAIL answer PASS ok
+MP-02  main FAIL answer PASS ok
+MP-03  main FAIL answer PASS ok
+RS-01  main FAIL answer PASS ok
+RS-02  main FAIL answer PASS ok
+RS-03  main FAIL answer PASS ok
+DP-01  no test, found on main True, rescan clean True ok
+DP-02  no test, found on main True, rescan clean True ok
+DP-03  no test, found on main False, rescan clean True unproven
+31 of 31 checkers proven, 1 with no way to prove here; written evidence/practice-ci/units-linux.json
+rescan audit-export: ran
+rescan claims-intake: ran
+rescan edge-jobs: ran
+rescan eligibility-api: ran
+rescan member-portal: ran
+rescan remit-batch: ran
+rescan rules-service: ran
+unit tests audit-export on the answers tree: 10 tests, pass
+unit tests claims-intake on the answers tree: 12 tests, pass
+unit tests edge-jobs on the answers tree: 2 tests, pass
+unit tests eligibility-api on the answers tree: 12 tests, pass
+unit tests member-portal on the answers tree: 4 tests, pass
+unit tests remit-batch on the answers tree: 16 tests, pass
+unit tests rules-service on the answers tree: 3 tests, pass
+DEP-07 org.apache.commons:commons-text               found on main True, rescan clean True, unit tests pass True ok
+DEP-08 org.springframework:spring-beans              found on main True, rescan clean True, unit tests pass True ok
+DEP-10 com.fasterxml.jackson.core:jackson-databind   found on main True, rescan clean True, unit tests pass True ok
+DEP-11 pyyaml                                        found on main True, rescan clean True, unit tests pass True ok
+DEP-12 jinja2                                        found on main True, rescan clean True, unit tests pass True ok
+DEP-13 urllib3                                       found on main True, rescan clean True, unit tests pass True ok
+DEP-14 lodash                                        found on main True, rescan clean True, unit tests pass True ok
+DEP-15 axios                                         found on main True, rescan clean True, unit tests pass True ok
+DEP-16 react-dom                                     found on main True, rescan clean True, unit tests pass True ok
+DEP-17 Newtonsoft.Json                               found on main True, rescan clean True, unit tests pass True ok
+DEP-18 pyspark                                       found on main True, rescan clean True, unit tests pass True ok
+DEP-19 kafka-python                                  found on main True, rescan clean True, unit tests pass True ok
+DEP-20 com.fasterxml.jackson.core:jackson-databind   found on main True, rescan clean True, unit tests pass True ok
+DEP-21 org.springframework:spring-web                found on main True, rescan clean True, unit tests pass True ok
+14 of 14 checkers proven; written evidence/practice-ci/deps-linux.json

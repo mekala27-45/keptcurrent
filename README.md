@@ -39,7 +39,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 6 | Scheduled task monitor catching planted failures | ran | github actions | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
 | 7 | SQL Server tuning measured before and after | ran | github actions | `evidence/ci/sql-48475935819/run.json` |
 | 8 | Practice folder with checkers and setup page | ran | github actions | `evidence/ci/practice-48485951546/run.json` |
-| 8 | Reference fixes for practice code findings outside the Java units | ran | github actions | `evidence/ci/practice-49021045023/practice-units-linux/units-linux.json` |
+| 8 | Reference fixes for the practice code findings outside the Java units and for the practice dependencies | ran | github actions | `evidence/ci/practice-49023153283/practice-units-linux/units-linux.json` |
 | 9 | Results page rendered from the manifest | ran | github actions | `evidence/ci/pages-48655180222/run.json` |
 | 10 | SFTP failure drills and runbook | ran | github actions | `evidence/ci/transfers-48848076115/run.json` |
 | 10 | SFTP server in a container, base image pinned by digest | ran | github actions | `evidence/ci/transfers-49011287220/container-lines.txt` |
@@ -231,7 +231,8 @@ The reference answers are on the `answers` branch and never on main. Every check
 | python | Windows runner | 10 | 10 | not part of this check | 7001440 |
 | sql | Windows runner | 12 | 12 | not part of this check | 7001440 |
 | java | Linux runner | 30 | 30 | 23 of 23 found on main, gone after | 7001440 |
-| units | Linux runner | 31 | 31 | 19 of 19 found on main, gone after | ea643b1 |
+| units | Linux runner | 31 | 31 | 19 of 19 found on main, gone after | b46131e |
+| deps | Linux runner | 14 | 14 | 14 of 14 found on main, gone after | b46131e |
 
 ## How it was built
 

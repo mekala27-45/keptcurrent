@@ -1,0 +1,720 @@
+{
+  "proved_at": "2026-12-12T20:40:58Z",
+  "main_commit": "6aad4b1a4495eedf907b0cc43f618cfbddfea3df",
+  "answers_commit": "b46131e1fb9cc1b45dfaad1d3fa6469d42cf6e06",
+  "host": "GitHub Actions 1000008100",
+  "tools": {
+    "python": "3.12.3",
+    "os": "Linux 7.0.0-1020-azure",
+    "powershell": "7.6.10 Pester 5.9.0"
+  },
+  "groups": [
+    "units"
+  ],
+  "rescans": {
+    "audit-export": {
+      "ran": true,
+      "scanners": [
+        "bandit 1.9.4",
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ]
+    },
+    "deploy": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "semgrep 1.189.0"
+      ]
+    },
+    "edge-jobs": {
+      "ran": true,
+      "scanners": [
+        "bandit 1.9.4",
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ]
+    },
+    "member-portal": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ]
+    },
+    "provider-sync": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "psscriptanalyzer 1.25.0"
+      ]
+    },
+    "recon-etl": {
+      "ran": true,
+      "scanners": [
+        "bandit 1.9.4",
+        "gitleaks v8.30.1",
+        "semgrep 1.189.0"
+      ]
+    },
+    "rules-service": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ]
+    }
+  },
+  "items": [
+    {
+      "item": "AE-01",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "unsafe-deserialization",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae01_config_loader_builds_plain_data_only"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae01_config_loader_builds_plain_data_only"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-03",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae03_partner_token_comes_from_the_environment"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae03_partner_token_comes_from_the_environment"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-04",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "weak-hash",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae04_dedupe_key_uses_a_strong_digest"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae04_dedupe_key_uses_a_strong_digest"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-05",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "swallowed-error",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae05_a_corrupt_cache_is_reported"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae05_a_corrupt_cache_is_reported"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-06",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "relative-path",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae06_export_folder_does_not_depend_on_the_working_folder"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae06_export_folder_does_not_depend_on_the_working_folder"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-07",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "insecure-temp-file",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae07_scratch_files_are_created_safely"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae07_scratch_files_are_created_safely"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-08",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "unsafe-deserialization",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae08_cache_does_not_run_code"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae08_cache_does_not_run_code"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-09",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "xss",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae09_summary_encodes_member_names"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae09_summary_encodes_member_names"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "AE-10",
+      "group": "units",
+      "unit": "audit-export",
+      "class": "tls-verification-off",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ae10_upload_verifies_tls_and_times_out"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ae10_upload_verifies_tls_and_times_out"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RE-01",
+      "group": "units",
+      "unit": "recon-etl",
+      "class": "sql-injection",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_re01_member_lookup_treats_input_as_a_value"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_re01_member_lookup_treats_input_as_a_value"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RE-02",
+      "group": "units",
+      "unit": "recon-etl",
+      "class": "unchecked-exit-code",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_re02_publish_fails_when_the_command_fails"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_re02_publish_fails_when_the_command_fails"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RE-03",
+      "group": "units",
+      "unit": "recon-etl",
+      "class": "swallowed-error",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_re03_a_row_that_does_not_load_is_reported"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_re03_a_row_that_does_not_load_is_reported"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RE-04",
+      "group": "units",
+      "unit": "recon-etl",
+      "class": "relative-path",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_re04_report_folder_does_not_depend_on_the_working_folder"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_re04_report_folder_does_not_depend_on_the_working_folder"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RE-05",
+      "group": "units",
+      "unit": "recon-etl",
+      "class": "assert-validation",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_re05_unknown_table_is_refused_without_assert"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_re05_unknown_table_is_refused_without_assert"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RE-06",
+      "group": "units",
+      "unit": "recon-etl",
+      "class": "unchecked-exit-code",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_re06_exit_code_is_not_zero_when_there_are_mismatches"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_re06_exit_code_is_not_zero_when_there_are_mismatches"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "EJ-01",
+      "group": "units",
+      "unit": "edge-jobs",
+      "class": "eval-injection",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ej01_amount_is_parsed_not_evaluated"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ej01_amount_is_parsed_not_evaluated"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "EJ-02",
+      "group": "units",
+      "unit": "edge-jobs",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "tests.practice.test_practice.test_ej02_sasl_password_comes_from_the_environment"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "tests.practice.test_practice.test_ej02_sasl_password_comes_from_the_environment"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "PS-01",
+      "group": "units",
+      "unit": "provider-sync",
+      "class": "swallowed-error",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-01 a file that cannot be moved is reported, not ignored"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/answers-tree/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-01 a file that cannot be moved is reported, not ignored"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "PS-02",
+      "group": "units",
+      "unit": "provider-sync",
+      "class": "unchecked-exit-code",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-02 a failed upload stops the sync and leaves the files in the outbox"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/answers-tree/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-02 a failed upload stops the sync and leaves the files in the outbox"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "PS-03",
+      "group": "units",
+      "unit": "provider-sync",
+      "class": "relative-path",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-03 default folders do not depend on the working folder"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/answers-tree/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-03 default folders do not depend on the working folder"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "PS-04",
+      "group": "units",
+      "unit": "provider-sync",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-04 the password is not written in the script"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/answers-tree/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-04 the password is not written in the script"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "PS-05",
+      "group": "units",
+      "unit": "provider-sync",
+      "class": "unvalidated-argument",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-05 a partner name that is not a partner code is refused"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/answers-tree/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-05 a partner name that is not a partner code is refused"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "PS-06",
+      "group": "units",
+      "unit": "provider-sync",
+      "class": "command-injection",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-06 the upload command is not built from a string"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "/home/runner/work/keptcurrent/keptcurrent/answers-tree/estate/provider-sync/tests/practice/ProviderSync.Practice.Tests.ps1.provider sync practice.PS-06 the upload command is not built from a string"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "MP-01",
+      "group": "units",
+      "unit": "member-portal",
+      "class": "xss",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "test.MP-01 the member note is shown as text"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "test.MP-01 the member note is shown as text"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "MP-02",
+      "group": "units",
+      "unit": "member-portal",
+      "class": "open-redirect",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "test.MP-02 next location never leaves the portal"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "test.MP-02 next location never leaves the portal"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "MP-03",
+      "group": "units",
+      "unit": "member-portal",
+      "class": "weak-random",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "test.MP-03 request tokens do not come from Math.random"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "test.MP-03 request tokens do not come from Math.random"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RS-01",
+      "group": "units",
+      "unit": "rules-service",
+      "class": "unsafe-deserialization",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "RulesService.Tests.RuleStorePracticeTests.Rs01_RuleJsonCannotNameATypeToBuild"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "RulesService.Tests.RuleStorePracticeTests.Rs01_RuleJsonCannotNameATypeToBuild"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RS-02",
+      "group": "units",
+      "unit": "rules-service",
+      "class": "weak-hash",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "RulesService.Tests.RuleStorePracticeTests.Rs02_FingerprintUsesAStrongDigest"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "RulesService.Tests.RuleStorePracticeTests.Rs02_FingerprintUsesAStrongDigest"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "RS-03",
+      "group": "units",
+      "unit": "rules-service",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "main": {
+        "verdict": "FAIL",
+        "tests": [
+          "RulesService.Tests.RuleStorePracticeTests.Rs03_ConnectionPasswordIsNotInTheCode"
+        ]
+      },
+      "answer": {
+        "verdict": "PASS",
+        "tests": [
+          "RulesService.Tests.RuleStorePracticeTests.Rs03_ConnectionPasswordIsNotInTheCode"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": "DP-01",
+      "group": "units",
+      "unit": "deploy",
+      "class": "container-runs-as-root",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "DP-02",
+      "group": "units",
+      "unit": "deploy",
+      "class": "privileged-container",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "ok": true
+    },
+    {
+      "item": "DP-03",
+      "group": "units",
+      "unit": "deploy",
+      "class": "hardcoded-credential",
+      "found_on_main_scan": false,
+      "rescan_clean": true,
+      "ok": null
+    }
+  ],
+  "ok": 31,
+  "total": 31,
+  "unproven": [
+    "DP-03"
+  ]
+}
