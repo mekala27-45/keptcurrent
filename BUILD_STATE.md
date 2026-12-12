@@ -38,10 +38,11 @@ Phase 2, stacked on pull request 19, on 2026-12-12, each a draft pull request:
 14. Owner lab guides, starter data, recorders and a checker for Integration Services, Access, Kafka with PySpark, and Bitbucket, plus `bitbucket-pipelines.yml` (pull request 26). The lab runs are Ajay's, on his own machines.
 16. The dashboard page from the manifest, without BoardUI (pull request 27).
 17. Reference fixes for the 32 practice code items outside the Java units, proven on the Linux runner: 31 proven, DP-03 unproven because no scanner found it on main (pull request 28). The 14 practice dependencies are upgraded on the answers branch and proven the same way, with every unit still passing its tests. The three practice base images move to supported releases on the answers branch, proven by an end of life check from pinned sources (policy/eol.yaml).
+18. A terminal recording of the clean checkout demo in `docs/demo`, made with `script` and turned into asciicast v2 by `scripts/cast.py` (pull request 29). A narrated video stays not built.
 
 ## Next
 
-Ajay reviews and merges pull requests 19 to 28 in order. Left: the demo video, live assist calls and the owner lab runs. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
+Ajay reviews and merges pull requests 19 to 29 in order. Left: the narrated demo video, live assist calls and the owner lab runs. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
 
 ## Skills and plugins
 

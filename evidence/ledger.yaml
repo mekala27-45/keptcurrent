@@ -264,7 +264,15 @@ capabilities:
     evidence: evidence/ci/ci-49015641565/ci-lines.txt
     note: "One static page, site/dashboard.html, with estate, findings, jobs, database and practice tabs, every cell rendered from the manifest by the claim gate. CI checked it matches the manifest and ran its five tests. Not as the build prompt asks: no BoardUI, which the build session could not reach, and no finding pages, filters or finding age. It goes live with the pages workflow after the merge."
     step: 16
+  demo_recording:
+    capability: Terminal recording of the clean checkout demo
+    status: local only
+    date: "2026-12-12"
+    where: session linux machine
+    evidence: docs/demo/demo.cast
+    step: 18
+    note: "scripts/demo.sh at commit 06519ab recorded with script and turned into asciicast v2 by scripts/cast.py: clean clone, install from uv.lock, gates, the narrated slice and the full test suite, exit code 0, about 42 seconds. Three tests check the converter and that the recording reaches the test suite."
   video:
-    capability: Demo video
+    capability: Narrated demo video
     status: not built
     step: 18

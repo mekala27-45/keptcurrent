@@ -52,12 +52,12 @@
       "source": "inventory/planted.yaml"
     },
     "ledger.capabilities": {
-      "value": 32,
+      "value": 33,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.local_only": {
-      "value": 5,
+      "value": 6,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },

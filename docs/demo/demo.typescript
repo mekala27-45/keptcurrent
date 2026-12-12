@@ -1,0 +1,64 @@
+Script started on 2026-12-12 21:13:35+00:00 [COMMAND="scripts/demo.sh" <not executed on terminal>]
+== Clean clone of 06519abb5173ce4628558b720be01928d263a8da into /tmp/tmp.drDwgDTtmh
+commit 06519abb5173ce4628558b720be01928d263a8da  status: 0 changed files
+== Install from uv.lock
+== Gates
+[1;32mAll checks passed![0m
+[1m[32mSuccess: no issues found in 61 source files[m
+pass  claims: 5 documents match the manifest and the ledger
+pass  dashes: 795 files, no em or en dash
+pass  statement: present on 127 surfaces
+pass  company: 795 files, named only in the statement
+pass  identifiers: 795 files, no real identifier
+pass  pins: 20 pins, all by hash or digest and listed
+
+== Transfers: one failure and its recovery, on a real OpenSSH server
+client says   FAILED at transfer: The upload of claims-20261211.csv stopped after 98304 of 261029 bytes. The partial copy keeps its temporary name, so nothing downstream reads it. Run the upload again.
+server folder ['.claims-20261211.csv.part']  (final name absent, partial copy under its temporary name)
+rerun         sent: claims-20261211.csv, 261029 bytes, sha256 931f3f21252b8b3b
+rerun again   already there  (safe to repeat)
+server folder ['claims-20261211.csv']
+
+== Migration: Windows job and Linux port, same input, byte for byte; then cutover and rollback
+same      generated, 50 rows  sha256 4eaf823bc37bea76
+same      generated, 2000 rows  sha256 0a996f1e809be104
+same      edge cases: mixed case ids, 0.1 + 0.2, integers, exponent  sha256 d8fea4c9fd8d5cc2
+same      header only  sha256 e0f5f9a5c0995a6a
+cutover       done
+rollback      done
+restored to the exact bytes: True
+
+== Assist: propose, dry run, approve, apply; and a wrong patch stopped at the dry run
+-- cassette wrong
+proposed 0fb1816cf836 for AS-01: Parse with json, which has no tags.
+dry run FAILED for 0fb1816cf836: {'applied': True, 'tests_passed': False, 'rescan_clean': True}
+refused: Proposal 0fb1816cf836 has no passing dry run for this patch and base (the latest dry run did not pass). Run the dry run first.
+-- cassette good
+proposed 3dec3c2f2955 for AS-01: safe_load builds plain types only, so a tag in a partner file cannot build an object. The new test sends a python tag and expects an error.
+dry run passed for 3dec3c2f2955: {'applied': True, 'tests_passed': True, 'rescan_clean': True}
+approved 3dec3c2f2955 by Ajay Mekala, bound to patch 8a8167688844
+applied 3dec3c2f2955 on local branch assist/as-01-3dec3c2f2955 at 19b823e832. Not pushed.
+already applied 3dec3c2f2955 on local branch assist/as-01-3dec3c2f2955 at 19b823e832. Not pushed.
+-- checkpoint, kept outside the work folder
+checkpoint at line 8, sha256 37225655e7ad4c5b
+-- audit log
+  1 2026-12-12T21:13:45+00:00 propose  proposed         assistant    0fb1816cf836
+  2 2026-12-12T21:13:45+00:00 dry run  failed           assistant    0fb1816cf836
+  3 2026-12-12T21:13:45+00:00 approve  refused          Ajay Mekala  0fb1816cf836
+  4 2026-12-12T21:13:45+00:00 propose  proposed         assistant    3dec3c2f2955
+  5 2026-12-12T21:13:46+00:00 dry run  passed           assistant    3dec3c2f2955
+  6 2026-12-12T21:13:46+00:00 approve  approved         Ajay Mekala  3dec3c2f2955
+  7 2026-12-12T21:13:46+00:00 apply    applied          assistant    3dec3c2f2955
+  8 2026-12-12T21:13:46+00:00 apply    already applied  assistant    3dec3c2f2955
+chain and checkpoint: whole
+
+== Summary
+transfers  ok
+migration  ok
+assist     ok
+== Full test suite
+[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 34%]
+[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [ 69%]
+[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m               [100%][0m
+
+Script done on 2026-12-12 21:14:18+00:00 [COMMAND_EXIT_CODE="0"]
