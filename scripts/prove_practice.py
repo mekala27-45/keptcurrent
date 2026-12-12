@@ -110,7 +110,7 @@ def rescan(tree: Path, unit: str) -> dict[str, Any]:
         check=False,
     )
     if proc.returncode:
-        return {"ran": False, "error": (proc.stdout + proc.stderr)[-600:]}
+        return {"ran": False, "error": (proc.stdout + proc.stderr)[-1500:]}
     out = Path(tempfile.mkdtemp(prefix="kc-prove-"))
     proc = subprocess.run(
         [sys.executable, "-m", "scan.scorecard", scan_id, "--out", str(out)],
@@ -121,7 +121,7 @@ def rescan(tree: Path, unit: str) -> dict[str, Any]:
         check=False,
     )
     if proc.returncode:
-        return {"ran": False, "error": (proc.stdout + proc.stderr)[-600:]}
+        return {"ran": False, "error": (proc.stdout + proc.stderr)[-1500:]}
     card = json.loads((out / f"{scan_id}.json").read_text(encoding="utf-8"))
     records = json.loads((tree / "scan" / "work" / scan_id / "scans.json").read_text(encoding="utf-8"))["records"]
     return {
@@ -208,7 +208,7 @@ def unit_practice(tree: Path, unit: str) -> tuple[dict[str, bool], str]:
     )
     files = [f for f in report_files(tree / "estate" / unit) if f.exists()]
     if not files:
-        return {}, (proc.stdout + proc.stderr)[-600:]
+        return {}, (proc.stdout + proc.stderr)[-1500:]
     return case_results(files), ""
 
 
@@ -289,7 +289,7 @@ def unit_suite(tree: Path, unit: str) -> dict[str, Any]:
         "tests": run.get("tests", 0),
         "failures": run.get("failures"),
         "runtime": run.get("runtime"),
-        "error": "" if proc.returncode == 0 else (proc.stdout + proc.stderr)[-600:],
+        "error": "" if proc.returncode == 0 else (proc.stdout + proc.stderr)[-1500:],
     }
 
 
