@@ -34,8 +34,8 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-12.
 | 12 | Assist measured on twenty practice findings with live calls | not done |  |  |
 | 18 | Clean checkout demo of the slice | done | 2026-12-11 | `evidence/ci/demo-48867640299/demo-log.txt` |
 | 13 | Nightly scan job with one issue per changed unit | done | 2026-12-12 | `evidence/ci/nightly-49011138296/nightly-lines.txt` |
-| 14 | Owner lab guides and starter files | not done |  |  |
-| 15 | Runbooks, contacts and the term map | not done |  |  |
+| 14 | Owner lab guides and starter files | done | 2026-12-12 | `evidence/ci/ci-49015005507/ci-lines.txt` |
+| 15 | Runbooks, the term map and the skills map | done | 2026-12-12 | `evidence/ci/ci-49015005507/ci-lines.txt` |
 | 16 | Dashboard from the manifest | not done |  |  |
 | 18 | Demo video | not done |  |  |
 
@@ -60,3 +60,5 @@ Notes:
 - Assist flow with guardrails, on recorded answers: Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch, the base commit and the passing dry run, an approval withdrawn by any later dry run, idempotent steps, and a hash chained audit log with a checkpoint kept elsewhere for the last line. Fifteen cassette tests. No live model call.
 - Clean checkout demo of the slice: Clones into an empty folder, installs from uv.lock, runs the gates, one transfer failure and recovery, the parity and rollback, the assist flow, and the full suite.
 - Nightly scan job with one issue per changed unit: Dry run from a pull request: it scanned every unit, compared 430 open findings with the committed snapshot of 2026-12-10, and wrote the issue for each of the 5 units that changed. It opens real issues only on the schedule or by hand, which GitHub runs from the default branch, so that waits for the merge.
+- Owner lab guides and starter files: Guides, generated starter data, recorders and a checker for Integration Services, Access, Kafka with PySpark, and Bitbucket. CI ran the 26 owner lab tests: the data is rebuilt the same from its seed and the checker passes, fails and refuses on sample evidence. The labs themselves need software only Ajay has, so no lab run is claimed; the checker says CANNOT CHECK until his evidence is in.
+- Runbooks, the term map and the skills map: Six runbooks, the lab to Veracode term map checked against docs.veracode.com on 2026-12-12, and the skills map with code, test and evidence for each of 11 skills. CI ran the 20 records tests: every path and module the pages name exists. No contacts page, since the lab has no real people to list.

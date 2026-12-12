@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 21 capabilities ran, 5 ran here only, 6 are not built yet, out of 32.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 23 capabilities ran, 5 ran here only, 4 are not built yet, out of 32.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -50,8 +50,8 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 12 | Assist measured on twenty practice findings with live calls | not built |  |  |
 | 18 | Clean checkout demo of the slice | ran | github actions | `evidence/ci/demo-48867640299/demo-log.txt` |
 | 13 | Nightly scan job with one issue per changed unit | ran | github actions | `evidence/ci/nightly-49011138296/nightly-lines.txt` |
-| 14 | Owner lab guides and starter files | not built |  |  |
-| 15 | Runbooks, contacts and the term map | not built |  |  |
+| 14 | Owner lab guides and starter files | ran | github actions | `evidence/ci/ci-49015005507/ci-lines.txt` |
+| 15 | Runbooks, the term map and the skills map | ran | github actions | `evidence/ci/ci-49015005507/ci-lines.txt` |
 | 16 | Dashboard from the manifest | not built |  |  |
 | 18 | Demo video | not built |  |  |
 
@@ -247,8 +247,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 - Reference fixes for practice findings outside the Java units
 - Assist measured on twenty practice findings with live calls
-- Owner lab guides and starter files
-- Runbooks, contacts and the term map
 - Dashboard from the manifest
 - Demo video
 

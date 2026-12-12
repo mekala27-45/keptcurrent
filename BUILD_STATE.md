@@ -34,10 +34,12 @@ Phase 2, stacked on pull request 19, on 2026-12-12, each a draft pull request:
 10 (more). The transfers server in a container on the runner (pull request 22).
 13 (migration). The audit-export base image move to python 3.11 on Debian 12 (pull request 23).
 11 (more). claims-intake to Java 17 and Spring Boot 4 with OpenRewrite, on a copy rebuilt each run (pull request 24, record M03).
+15. Six runbooks, the term map to Veracode and the skills map (pull request 25).
+14. Owner lab guides, starter data, recorders and a checker for Integration Services, Access, Kafka with PySpark, and Bitbucket, plus `bitbucket-pipelines.yml` (pull request 26). The lab runs are Ajay's, on his own machines.
 
 ## Next
 
-Ajay reviews and merges pull requests 19 to 24 in order. Then owner labs, runbooks, the term map and the skills map. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
+Ajay reviews and merges pull requests 19 to 26 in order. Then the dashboard and the status note. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
 
 ## Skills and plugins
 
