@@ -357,11 +357,15 @@ def tasks(part: Part) -> None:
 def practice(part: Part) -> None:
     """Checker proofs: the latest local file per kind, and the latest CI files if fetched."""
     sources: list[tuple[str, Path]] = []
-    for kind in ("drills", "java"):
+    for kind in ("drills", "java", "units"):
         local = sorted((ROOT / "evidence" / "practice").glob(f"{kind}-*.json"))
         if local:
             sources.append(("session", local[-1]))
-    for name, label in (("drills-windows.json", "Windows runner"), ("java-linux.json", "Linux runner")):
+    for name, label in (
+        ("drills-windows.json", "Windows runner"),
+        ("java-linux.json", "Linux runner"),
+        ("units-linux.json", "Linux runner"),
+    ):
         found = sorted((ROOT / "evidence" / "ci").glob(f"practice-*/*/{name}"))
         if found:
             sources.append((label, found[-1]))
@@ -380,15 +384,15 @@ def practice(part: Part) -> None:
                 [
                     group,
                     label,
-                    len(items),
-                    sum(1 for i in items if i["ok"]),
+                    sum(1 for i in items if i["ok"] is not None),
+                    sum(1 for i in items if i["ok"] is True),
                     f"{len(gone)} of {len(seen)} found on main, gone after" if seen else "not part of this check",
                     data["answers_commit"][:7],
                 ]
             )
             if label == "session":
-                part.value(f"practice.{group}.items", len(items), "int", rel(path))
-                part.value(f"practice.{group}.ok", sum(1 for i in items if i["ok"]), "int", rel(path))
+                part.value(f"practice.{group}.items", sum(1 for i in items if i["ok"] is not None), "int", rel(path))
+                part.value(f"practice.{group}.ok", sum(1 for i in items if i["ok"] is True), "int", rel(path))
     part.table(
         "practice.table",
         ["Group", "Where", "Checkers", "Proven", "Rescan of the answers", "Answers commit"],
