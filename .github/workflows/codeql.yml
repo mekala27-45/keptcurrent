@@ -2,11 +2,11 @@ name: codeql
 # CodeQL on the three Java units, with the security-extended queries, in one database built
 # from all three. The results are scored against the planted inventory. They are kept as a
 # file and in the log; they are not uploaded to code scanning, so the planted practice items
-# do not become alerts on the repository.
+# do not become alerts on the repository. It runs on push and on request, not on pull
+# requests: on a pull request the action limits some results to the changed lines, and a
+# score of the whole tree would then read lower than it is.
 on:
   push:
-    paths: ["estate/claims-intake/**", "estate/eligibility-api/**", "estate/remit-batch/**", "scan/codeql_score.py", ".github/workflows/codeql.yml"]
-  pull_request:
     paths: ["estate/claims-intake/**", "estate/eligibility-api/**", "estate/remit-batch/**", "scan/codeql_score.py", ".github/workflows/codeql.yml"]
   workflow_dispatch:
 permissions:
