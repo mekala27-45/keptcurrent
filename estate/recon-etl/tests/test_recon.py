@@ -22,9 +22,14 @@ def test_member_lookup(tmp_path):
     assert recon.claims_for_member(db(tmp_path), "M100001") == [("CLM-AAAA000001", 100.0)]
 
 
-def test_duplicate_rows_are_skipped(tmp_path):
+def test_duplicate_rows_are_reported_and_not_loaded_twice(tmp_path):
+    # Changed on the answers branch for RE-03: a duplicate is still not loaded twice, and is now reported.
+    import pytest
+
     d = db(tmp_path)
-    recon.load(d, "stg_claim", CLAIMS)
+    with pytest.raises(recon.LoadError) as caught:
+        recon.load(d, "stg_claim", CLAIMS)
+    assert len(caught.value.rows) == 2
     assert d.execute("SELECT COUNT(*) FROM stg_claim").fetchone()[0] == 2
 
 

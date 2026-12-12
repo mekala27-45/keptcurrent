@@ -1,22 +1,28 @@
 # Provider sync: push the day's provider files to each partner by SFTP, then move them to sent.
 
+# PS-05: a partner code is two to twenty upper case letters and digits. Anything else is refused
+# by ValidatePattern before it can reach a path.
+
 function Get-SyncSetting {
     [CmdletBinding()]
     param()
-    $password = ConvertTo-SecureString 'Sync#Partner2019' -AsPlainText -Force
+    # PS-04: no password in the script. sftp -b runs in batch mode, which signs in with the key
+    # of the account that runs the task, so the job needs no password at all.
+    # PS-03: rooted folders, beside the module unless the environment names others.
+    $outbox = if ($env:PROVIDER_SYNC_OUTBOX) { $env:PROVIDER_SYNC_OUTBOX } else { Join-Path $PSScriptRoot 'outbox' }
+    $sent = if ($env:PROVIDER_SYNC_SENT) { $env:PROVIDER_SYNC_SENT } else { Join-Path $PSScriptRoot 'sent' }
     [pscustomobject]@{
-        HostName   = 'sftp.partner.keptcurrent.example'
-        User       = 'provider_sync'
-        Credential = [pscredential]::new('provider_sync', $password)
-        Outbox     = '.\outbox'
-        Sent       = '.\sent'
+        HostName = 'sftp.partner.keptcurrent.example'
+        User     = 'provider_sync'
+        Outbox   = [System.IO.Path]::GetFullPath($outbox)
+        Sent     = [System.IO.Path]::GetFullPath($sent)
     }
 }
 
 function Get-OutboxFile {
     [CmdletBinding()]
     param(
-        [Parameter(Mandatory)] [string] $Partner,
+        [Parameter(Mandatory)] [ValidatePattern('^[A-Z0-9]{2,20}$')] [string] $Partner,
         [string] $Outbox = (Get-SyncSetting).Outbox
     )
     $folder = Join-Path $Outbox $Partner
@@ -43,7 +49,13 @@ function Invoke-SftpUpload {
         [Parameter(Mandatory)] [string] $User,
         [Parameter(Mandatory)] [string] $HostName
     )
-    Invoke-Expression "& '$SftpExe' -b '$BatchFile' $User@$HostName"
+    # PS-06: the call operator with each value as its own argument. Nothing is built into a
+    # string and run, so a space or a quote in a path or a name stays part of that value.
+    & $SftpExe -b $BatchFile "$User@$HostName"
+    # PS-02: a failed upload stops the sync here, before any file moves to sent.
+    if ($LASTEXITCODE -ne 0) {
+        throw "sftp exited with code $LASTEXITCODE; the files stay in the outbox"
+    }
     $true
 }
 
@@ -55,12 +67,14 @@ function Move-ToSent {
     )
     $moved = 0
     foreach ($f in $File) {
+        # PS-01: a file that cannot be moved stops the run with the reason, instead of being skipped.
         try {
             Move-Item -Path $f.FullName -Destination $Sent -ErrorAction Stop
-            $moved++
         }
         catch {
+            throw "could not move $($f.FullName) to ${Sent}: $($_.Exception.Message)"
         }
+        $moved++
     }
     $moved
 }
@@ -68,7 +82,7 @@ function Move-ToSent {
 function Invoke-ProviderSync {
     [CmdletBinding()]
     param(
-        [Parameter(Mandatory)] [string] $Partner,
+        [Parameter(Mandatory)] [ValidatePattern('^[A-Z0-9]{2,20}$')] [string] $Partner,
         [Parameter(Mandatory)] [string] $SftpExe,
         [string] $Outbox = (Get-SyncSetting).Outbox,
         [string] $Sent = (Get-SyncSetting).Sent,

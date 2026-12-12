@@ -9,8 +9,11 @@ What is here:
 - `practice/powershell`, `practice/python`, `practice/sql`: a reference answer for each of the 37 drills.
 - `practice/sql-tuning/S04` to `S10`: the tuned versions of the seven practice pieces in `ops/sql/slow`.
 - `estate/claims-intake`, `estate/eligibility-api`, `estate/remit-batch`: reference fixes for the 30 Java practice findings. The worked findings (CI-01, CI-04, EA-01 and the log4j and snakeyaml upgrades) are not fixed here; their fixes are on their own branches with pull requests.
-- One unit test changed: `sftpSettingsAreComplete` in remit-batch now supplies the SFTP password as the runtime would, because the password no longer sits in the source.
+- `estate/audit-export`, `estate/recon-etl`, `estate/edge-jobs`, `estate/provider-sync`, `estate/member-portal`, `estate/rules-service`: reference fixes for their 29 practice code findings (AE, RE, EJ, PS, MP and RS). Each fix carries a comment with its item id.
+- `estate/deploy`: reference fixes for DP-01 to DP-03, the image that runs as root, the privileged container and the password in the manifest. These have no practice test; the proof is a rescan.
+- Two unit tests changed. `sftpSettingsAreComplete` in remit-batch now supplies the SFTP password as the runtime would, because the password no longer sits in the source. In recon-etl, the duplicate row test now expects the load to report the duplicate, because RE-03 is that a row that does not load must be reported; the duplicate is still not loaded twice.
+- provider-sync no longer builds a credential. `sftp -b` runs in batch mode and signs in with the key of the account that runs the task, so the job needs no password.
 
-Not here yet: reference fixes for the practice findings in the Python, PowerShell, React, .NET and deploy units, and for the practice dependency and image findings. Those are recorded as not built.
+Not here yet: the practice dependency and image findings (DEP and IMG items outside the worked ones). An upgrade answer would show the version to move to, and the dependency checks on main would then need a test per item first.
 
 How the answers are proven: `scripts/prove_practice.py` on main runs every checker against the starter, a wrong answer and the answer from this branch, and writes the result under `evidence/practice`.

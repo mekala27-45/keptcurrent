@@ -2,8 +2,8 @@
 
 import csv
 import hashlib
+import json
 import os
-import pickle
 import subprocess
 import tempfile
 
@@ -13,13 +13,15 @@ from jinja2 import Environment
 
 from audit_export import settings
 
-SUMMARY = Environment(autoescape=False).from_string(
+# AE-09: autoescape, so a member name cannot add markup to the summary page.
+SUMMARY = Environment(autoescape=True).from_string(
     "<html><body><h1>Export for {{ partner }}</h1><ul>{% for r in rows %}<li>{{ r.member_name }}</li>{% endfor %}</ul></body></html>"
 )
 
 
 def dedupe_key(row):
-    return hashlib.md5("|".join(str(row[c]) for c in sorted(row)).encode()).hexdigest()
+    # AE-04: SHA-256 in place of MD5.
+    return hashlib.sha256("|".join(str(row[c]) for c in sorted(row)).encode()).hexdigest()
 
 
 def write_csv(rows, columns, name):
@@ -50,19 +52,19 @@ def compress(path):
 
 
 def scratch_file():
-    name = tempfile.mktemp(suffix=".part")
-    with open(name, "w") as handle:
-        handle.write("")
+    # AE-07: mkstemp creates the file and opens it in one step, so no other process can take the name first.
+    handle, name = tempfile.mkstemp(suffix=".part")
+    os.close(handle)
     return name
 
 
 def load_cache(path):
-    try:
-        with open(path, "rb") as handle:
-            return pickle.load(handle)
-    except Exception:
-        pass
-    return {}
+    # AE-08: the cache is JSON, which holds data and cannot run code when read.
+    # AE-05: a missing cache is empty, but a corrupt one is an error the caller sees.
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
 
 
 def summary_html(partner, rows):
@@ -71,4 +73,7 @@ def summary_html(partner, rows):
 
 def upload(path, url):
     with open(path, "rb") as handle:
-        return requests.post(url, data=handle, headers={"Authorization": "Bearer " + settings.PARTNER_TOKEN}, verify=False)
+        # AE-10: certificates are checked, and a partner that does not answer cannot hold the job forever.
+        return requests.post(
+            url, data=handle, headers={"Authorization": "Bearer " + settings.PARTNER_TOKEN}, verify=True, timeout=60
+        )

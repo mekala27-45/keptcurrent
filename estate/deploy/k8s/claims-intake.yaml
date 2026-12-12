@@ -16,7 +16,14 @@ spec:
           image: keptcurrent/claims-intake:1.4.0
           ports: [{containerPort: 8080}]
           env:
+            # DP-03: the password comes from a Secret that lives in the cluster, not in this file.
             - name: SPRING_DATASOURCE_PASSWORD
-              value: "Winter2019!Claims"
+              valueFrom:
+                secretKeyRef: {name: claims-intake-db, key: password}
+          # DP-02: no privileged mode, no root, no way to gain more rights at run time.
           securityContext:
-            privileged: true
+            privileged: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}

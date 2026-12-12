@@ -20,12 +20,15 @@ public class RuleSet
 
 public static class RuleStore
 {
-    public const string ConnectionString =
-        "Server=sql.keptcurrent.example;Database=rules;User Id=rules_app;Password=RulesApp!2020;TrustServerCertificate=True";
+    // RS-03: the connection string, password included, comes from the environment the service runs in.
+    public static string ConnectionString =>
+        Environment.GetEnvironmentVariable("RULES_DB_CONNECTION")
+        ?? throw new InvalidOperationException("RULES_DB_CONNECTION is not set");
 
     public static RuleSet Load(string json)
     {
-        var settings = new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.All };
+        // RS-01: TypeNameHandling.None, so a $type in the file cannot make the loader build a class it names.
+        var settings = new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.None };
         return JsonConvert.DeserializeObject<RuleSet>(json, settings)!;
     }
 
@@ -33,8 +36,8 @@ public static class RuleStore
 
     public static string Fingerprint(RuleSet set)
     {
-        using var md5 = MD5.Create();
-        return Convert.ToHexString(md5.ComputeHash(Encoding.UTF8.GetBytes(Save(set)))).ToLowerInvariant();
+        // RS-02: SHA-256 in place of MD5.
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Save(set)))).ToLowerInvariant();
     }
 
     public static bool NeedsReview(RuleSet set, string code, decimal amount)
