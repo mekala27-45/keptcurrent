@@ -1,0 +1,45 @@
+rescan audit-export: ran
+rescan deploy: ran
+rescan edge-jobs: ran
+rescan member-portal: ran
+rescan provider-sync: ran
+rescan recon-etl: ran
+rescan rules-service: ran
+practice suite audit-export: main and answers ran
+practice suite edge-jobs: main and answers ran
+practice suite member-portal: main and answers ran
+practice suite provider-sync: main and answers ran
+practice suite recon-etl: main and answers ran
+practice suite rules-service: main and answers ran
+AE-01  main FAIL answer PASS ok
+AE-03  main FAIL answer PASS ok
+AE-04  main FAIL answer PASS ok
+AE-05  main FAIL answer PASS ok
+AE-06  main FAIL answer PASS ok
+AE-07  main FAIL answer PASS ok
+AE-08  main FAIL answer PASS ok
+AE-09  main FAIL answer PASS ok
+RE-01  main FAIL answer PASS ok
+RE-02  main FAIL answer PASS ok
+RE-03  main FAIL answer PASS ok
+RE-04  main FAIL answer PASS ok
+RE-05  main FAIL answer PASS ok
+RE-06  main FAIL answer PASS ok
+EJ-01  main FAIL answer PASS ok
+EJ-02  main FAIL answer PASS ok
+PS-01  main FAIL answer PASS ok
+PS-02  main FAIL answer PASS ok
+PS-03  main FAIL answer PASS ok
+PS-04  main FAIL answer PASS ok
+PS-05  main FAIL answer PASS ok
+PS-06  main FAIL answer PASS ok
+MP-01  main FAIL answer PASS ok
+MP-02  main FAIL answer PASS ok
+MP-03  main FAIL answer PASS ok
+RS-01  main FAIL answer PASS ok
+RS-02  main FAIL answer PASS ok
+RS-03  main FAIL answer PASS ok
+DP-01  no test, found on main True, rescan clean True ok
+DP-02  no test, found on main True, rescan clean True ok
+DP-03  no test, found on main False, rescan clean True unproven
+31 of 31 checkers proven, 1 with no way to prove here; written evidence/practice-ci/units-linux.json

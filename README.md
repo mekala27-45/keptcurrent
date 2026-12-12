@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 24 capabilities ran, 5 ran here only, 3 are not built yet, out of 32.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 25 capabilities ran, 5 ran here only, 2 are not built yet, out of 32.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 6 | Scheduled task monitor catching planted failures | ran | github actions | `evidence/ci/tasks-48476493048/task-lab/task-report.json` |
 | 7 | SQL Server tuning measured before and after | ran | github actions | `evidence/ci/sql-48475935819/run.json` |
 | 8 | Practice folder with checkers and setup page | ran | github actions | `evidence/ci/practice-48485951546/run.json` |
-| 8 | Reference fixes for practice findings outside the Java units | not built |  |  |
+| 8 | Reference fixes for practice code findings outside the Java units | ran | github actions | `evidence/ci/practice-49021045023/practice-units-linux/units-linux.json` |
 | 9 | Results page rendered from the manifest | ran | github actions | `evidence/ci/pages-48655180222/run.json` |
 | 10 | SFTP failure drills and runbook | ran | github actions | `evidence/ci/transfers-48848076115/run.json` |
 | 10 | SFTP server in a container, base image pinned by digest | ran | github actions | `evidence/ci/transfers-49011287220/container-lines.txt` |
@@ -245,7 +245,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 ## What is not built
 
-- Reference fixes for practice findings outside the Java units
 - Assist measured on twenty practice findings with live calls
 - Demo video
 

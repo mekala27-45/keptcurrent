@@ -144,8 +144,13 @@ capabilities:
     note: "On the Windows runner every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch. On the Linux runner every Java finding check failed on main and passed on the answers tree, and the rescan of the answers tree no longer reported the findings a scanner had found. The session ran the same proof first (evidence/practice)."
     step: 8
   practice_answers_other_units:
-    capability: Reference fixes for practice findings outside the Java units
-    status: not built
+    capability: Reference fixes for practice code findings outside the Java units
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49021045023
+    evidence: evidence/ci/practice-49021045023/practice-units-linux/units-linux.json
+    note: "On the Linux runner each of the 29 practice items with a test failed it on main and passed it on the answers tree, across audit-export, recon-etl, edge-jobs, provider-sync with Pester, member-portal and rules-service. The rescan of the answers tree with the pinned scanners found none of the deploy items DP-01 and DP-02 that a scanner had found on main. DP-03 is recorded as unproven: no scanner found it on main, so a clean rescan proves nothing. The proof file was read from the job log, because the artifact host was out of reach from the session (log-lines.txt beside it)."
     step: 8
   results_page:
     capability: Results page rendered from the manifest
