@@ -231,6 +231,7 @@ The reference answers are on the `answers` branch and never on main. Every check
 | python | Windows runner | 10 | 10 | not part of this check | 7001440 |
 | sql | Windows runner | 12 | 12 | not part of this check | 7001440 |
 | java | Linux runner | 30 | 30 | 23 of 23 found on main, gone after | 7001440 |
+| units | Linux runner | 31 | 31 | 19 of 19 found on main, gone after | ea643b1 |
 
 ## How it was built
 
