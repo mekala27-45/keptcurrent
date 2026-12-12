@@ -62,12 +62,12 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.not_built": {
-      "value": 7,
+      "value": 6,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.ran": {
-      "value": 20,
+      "value": 21,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },

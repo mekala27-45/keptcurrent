@@ -28,7 +28,7 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-12.
 | 10 | SFTP failure drills and runbook | done | 2026-12-11 | `evidence/ci/transfers-48848076115/run.json` |
 | 10 | SFTP server in a container, base image pinned by digest | done | 2026-12-12 | `evidence/ci/transfers-49011287220/container-lines.txt` |
 | 11 | Report job moved to a Linux timer, parity and rollback | done | 2026-12-11 | `evidence/ci/migrate-48867640358/parity-lines.txt` |
-| 11 | claims-intake to a supported Java and Spring Boot | not done |  |  |
+| 11 | claims-intake to a supported Java and Spring Boot | done | 2026-12-12 | `evidence/ci/javamig-49013212099/move-lines.txt` |
 | 11 | One base image moved off an end of life release | done | 2026-12-12 | `evidence/ci/images-49012240198/move-lines.txt` |
 | 12 | Assist flow with guardrails, on recorded answers | done | 2026-12-11 | `evidence/ci/ci-48867640457/run.json` |
 | 12 | Assist measured on twenty practice findings with live calls | not done |  |  |
@@ -55,6 +55,7 @@ Notes:
 - SFTP failure drills and runbook: A real OpenSSH server with two chrooted accounts; ten drills plus the PowerShell client, 19 tests, required to run (KC_REQUIRE_LAB). The server runs as a process here; the container is the entry below.
 - SFTP server in a container, base image pinned by digest: Built on the Linux runner from python 3.12 slim bookworm by digest, OpenSSH 9.2 on Debian 12. Both accounts sent and verified, and the host key, refused key, own folder, cut off and arrives twice drills failed the same way as on the process lab: 6 tests, required to run (KC_REQUIRE_CONTAINER). The disk full drill stays with the process lab.
 - Report job moved to a Linux timer, parity and rollback: Byte for byte on four inputs on Linux (LF) and Windows (CRLF). Cutover refuses without parity and backs up the original files first; rollback restores those bytes, including unit files that were already there and after a cutover that stopped half way. Record M01.
+- claims-intake to a supported Java and Spring Boot: OpenRewrite UpgradeSpringBoot_4_0 on a copy: Spring Boot 2.5.6 to 4.0.10, Java 8 to 17. The recipe alone left all 12 tests failing (H2 2 rejects the test schema); two hand fixes later 12 of 12 pass on JDK 17 and 21. The moved copy is rebuilt each run and never committed, because it would close practice items. Record M03.
 - One base image moved off an end of life release: audit-export from python 3.9 on Debian 10 to python 3.11 on Debian 12. Unit tests pass inside both images; on 3.12 the practice item urllib3 1.26.4 cannot be imported. Grype ids as sets: 150 gone, 141 new, 50 kept, so the total barely moves; ids with a published fix missing from the image went from 106 to 38. Record M02.
 - Assist flow with guardrails, on recorded answers: Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch, the base commit and the passing dry run, an approval withdrawn by any later dry run, idempotent steps, and a hash chained audit log with a checkpoint kept elsewhere for the last line. Fifteen cassette tests. No live model call.
 - Clean checkout demo of the slice: Clones into an empty folder, installs from uv.lock, runs the gates, one transfer failure and recovery, the parity and rollback, the assist flow, and the full suite.
