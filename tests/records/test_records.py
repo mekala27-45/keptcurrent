@@ -10,7 +10,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = sorted((ROOT / "records" / "runbooks").glob("*.md")) + [
+PAGES = [
+    *sorted((ROOT / "records" / "runbooks").glob("*.md")),
     ROOT / "docs" / "skills-map.md",
     ROOT / "docs" / "veracode-map.md",
 ]
@@ -56,7 +57,7 @@ def test_the_spec_runbooks_are_all_there() -> None:
 
 def test_every_skill_row_has_evidence() -> None:
     rows = [r for r in (ROOT / "docs" / "skills-map.md").read_text(encoding="utf-8").splitlines() if r.startswith("| ")]
-    body = [r for r in rows[2:]]
+    body = rows[2:]
     assert len(body) == 11
     for row in body:
         evidence = row.rstrip(" |").rsplit("|", 1)[1]
