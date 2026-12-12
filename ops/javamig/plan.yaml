@@ -1,0 +1,21 @@
+# claims-intake: Java 8 and Spring Boot 2.5 to Java 17 and Spring Boot 4.0.
+# The move runs on a copy under work/javamig every time. Its result is never
+# committed on main: the new Spring and Jackson releases would close the
+# practice items DEP-08, DEP-20 and DEP-21, which stay open for Ajay.
+unit: claims-intake
+plugin: org.openrewrite.maven:rewrite-maven-plugin:6.46.1
+recipes: org.openrewrite.recipe:rewrite-spring:6.37.1
+recipe: org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0
+jdk_before: "8"
+jdk_run: "21"
+jdk_after: ["17", "21"]
+hand_fixes: ops/javamig/hand-fixes.patch
+watch:
+  - org.springframework.boot:spring-boot
+  - org.springframework:spring-web
+  - org.springframework:spring-beans
+  - com.fasterxml.jackson.core:jackson-databind
+  - tools.jackson.core:jackson-databind
+  - com.h2database:h2
+  - org.apache.logging.log4j:log4j-core
+  - com.microsoft.sqlserver:mssql-jdbc
