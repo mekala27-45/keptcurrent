@@ -22,3 +22,4 @@ scan/tools/spotbugs/lib
 .hallmark/
 site/.hallmark/
 work/nightly/
+work/images/

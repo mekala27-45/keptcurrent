@@ -36,7 +36,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-packages = ["core", "scripts", "scan", "policy", "ops.sqltools", "ops.transfers", "ops.migrate", "ops.nightly", "assist"]
+packages = ["core", "scripts", "scan", "policy", "ops.sqltools", "ops.transfers", "ops.migrate", "ops.nightly",
+  "ops.images", "assist"]
 mypy_path = "."
 explicit_package_bases = true
 exclude = ["estate/", "dashboard/", "scan/tools/", "scan/work/", "practice/(powershell|python|sql)/", "tests/fixtures/"]

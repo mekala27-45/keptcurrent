@@ -1,0 +1,87 @@
+name: images
+# The audit-export base image move (records/changes/M02.md). Builds the unit on
+# the old base, the new base and the first target tried, runs the unit tests in
+# each, and compares the grype advisory ids of the old and new images as sets.
+on:
+  push:
+    paths:
+      - estate/deploy/images/audit-export/**
+      - estate/audit-export/**
+      - ops/images/**
+      - tests/images/**
+      - .github/workflows/images.yml
+  pull_request:
+    paths:
+      - estate/deploy/images/audit-export/**
+      - estate/audit-export/**
+      - ops/images/**
+      - tests/images/**
+      - .github/workflows/images.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-export-base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.24"
+          cache-dependency-path: scan/tools/go/*/go.sum
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: build the pinned grype
+        run: |
+          mkdir -p scan/tools/bin
+          cd scan/tools/go/grype && go mod verify && go build -trimpath -o ../../bin/grype github.com/anchore/grype/cmd/grype
+      - name: read the plan
+        run: |
+          plan=ops/images/audit-export.yaml
+          for side in before after tried; do
+            ref=$(uv run python -c "import yaml,sys; print(yaml.safe_load(open('$plan'))['$side']['image'])")
+            echo "${side^^}=$ref" >> "$GITHUB_ENV"
+            echo "$side $ref"
+          done
+      - name: build the unit on each base
+        run: |
+          mkdir -p work/images
+          for side in before after tried; do
+            ref_var=${side^^}
+            sed "1s#.*#FROM ${!ref_var}#" estate/deploy/images/audit-export/Dockerfile > "work/images/Dockerfile.$side"
+            docker build -q -f "work/images/Dockerfile.$side" -t "keptcurrent/audit-export:$side" estate/audit-export
+          done
+          cmp <(tail -n +2 work/images/Dockerfile.after) <(tail -n +2 estate/deploy/images/audit-export/Dockerfile)
+      - name: unit tests inside each image
+        run: |
+          for side in before after tried; do
+            set +e
+            docker run --rm --user 0 -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD/estate/audit-export:/src:ro" -w /src \
+              --entrypoint sh "keptcurrent/audit-export:$side" \
+              -c 'python -V && . /etc/os-release && echo "$PRETTY_NAME" && pip install -q --root-user-action=ignore -r requirements-dev.txt && python -m pytest -p no:cacheprovider' \
+              > "work/images/tests-$side.txt" 2>&1
+            code=$?
+            set -e
+            echo "$side exit $code" | tee -a work/images/tests.txt
+            tail -n 4 "work/images/tests-$side.txt"
+          done
+          grep -q "^before exit 0$" work/images/tests.txt
+          grep -q "^after exit 0$" work/images/tests.txt
+      - name: compare advisory ids
+        run: >
+          uv run python -m ops.images --plan ops/images/audit-export.yaml --out work/images
+          --built-before docker:keptcurrent/audit-export:before --built-after docker:keptcurrent/audit-export:after
+      - name: the move as it reads
+        if: always()
+        run: |
+          cat work/images/tests.txt || true
+          for side in before after tried; do head -n 2 "work/images/tests-$side.txt" || true; grep -E "passed|failed|Error" "work/images/tests-$side.txt" | tail -n 3 || true; done
+          cat work/images/lines.txt || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: images-${{ github.run_id }}
+          path: work/images
