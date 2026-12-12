@@ -24,3 +24,6 @@ site/.hallmark/
 work/nightly/
 work/images/
 work/javamig/
+owner-labs/**/*.accdb
+owner-labs/**/*.laccdb
+owner-labs/kafka-pyspark/out/

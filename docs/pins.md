@@ -35,8 +35,10 @@ Read from the registry manifest endpoint (Docker Hub and mcr.microsoft.com) on 2
 | node | 14-alpine | sha256:434215b487a329c9e867202ff89e704d3a75e554822e07f3e0c0f9e606121b33 | estate/deploy member-portal |
 | mcr.microsoft.com/dotnet/aspnet | 6.0 | sha256:e70c493f8af7f95bf459cb2b15c7e7a6173228929c2b7a9a6836b19377890e78 | estate/deploy rules-service |
 | mcr.microsoft.com/mssql/server | 2022-latest | sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff | estate/deploy sqlserver, ops/sql |
-| python | 3.12-slim-bookworm | sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 | ops/transfers/container, and the first target tried in ops/images |
+| python | 3.12-slim-bookworm | sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 | ops/transfers/container, the first target tried in ops/images, and bitbucket-pipelines.yml |
 | python | 3.11-slim-bookworm | sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 | estate/deploy audit-export after the move, read on 2026-12-12 from the mirror.gcr.io copy of Docker Hub, which gave the same digests as Docker Hub for the two python rows above |
+| apache/kafka | 4.3.2 | sha256:852a0d49fc4e656b022e7f23785411802c9a088c78a7c5e39f33969de9c227a7 | owner-labs/kafka-pyspark, the image index, read on 2026-12-12 from the mirror.gcr.io copy of Docker Hub |
+| spark | 4.3.0-scala2.13-java21-python3-ubuntu | sha256:3b8a53e0e0bb4ac570f4c9677752246837e3750097007f418c0b96879444d30f | owner-labs/kafka-pyspark, the image index, read the same way |
 | mcr.microsoft.com/dotnet/aspnet | 8.0 | sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 | read for the Phase 2 image migration |
 
 ## Build tools
@@ -45,6 +47,7 @@ Read from the registry manifest endpoint (Docker Hub and mcr.microsoft.com) on 2
 | --- | --- | --- |
 | OpenRewrite Maven plugin (ops/javamig) | org.openrewrite.maven:rewrite-maven-plugin 6.46.1 | fetched from Maven Central with strict checksums (`mvn -C`), version read from Maven Central on 2026-12-12 |
 | OpenRewrite Spring recipes (ops/javamig) | org.openrewrite.recipe:rewrite-spring 6.37.1, recipe UpgradeSpringBoot_4_0 | same |
+| uv for the Bitbucket pipeline | 0.11.32 | `owner-labs/bitbucket/uv-requirements.txt`, installed with `pip --require-hashes`; wheel sha256 3da76cd4e2697de30928b8a8524bd39183ac1e08cb7e72833807c022b7cba6c4 read from PyPI on 2026-12-12 |
 | Gradle distribution (remit-batch wrapper) | 8.14.3 | distributionSha256Sum bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531 from services.gradle.org, enforced by the wrapper |
 | Gradle wrapper jar | 8.14.3 | sha256 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172, equal to the value services.gradle.org publishes |
 

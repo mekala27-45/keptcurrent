@@ -290,7 +290,9 @@ def find_unpinned(root: Path) -> tuple[list[str], set[str]]:
                     problems.append(f"{rel}: FROM not pinned by digest: {image}")
                 else:
                     pins.add(image.split("@")[1])
-        elif rel.startswith(("deploy/", "estate/deploy/", "ops/")) and path.suffix in {".yaml", ".yml"}:
+        elif (
+            rel.startswith(("deploy/", "estate/deploy/", "ops/", "owner-labs/")) and path.suffix in {".yaml", ".yml"}
+        ) or rel == "bitbucket-pipelines.yml":
             for m in IMAGE_LINE.finditer(text):
                 image = m.group(1)
                 if image.startswith(BUILT_HERE):

@@ -1,0 +1,14 @@
+# Owner lab: Kafka and PySpark. One broker in KRaft mode and one Spark image for the job.
+# Images pinned by digest and listed in docs/pins.md. Generated data only.
+services:
+  kafka:
+    image: apache/kafka:4.3.2@sha256:852a0d49fc4e656b022e7f23785411802c9a088c78a7c5e39f33969de9c227a7
+    hostname: kafka
+    ports:
+      - "127.0.0.1:9092:9092"
+  spark:
+    image: spark:4.3.0-scala2.13-java21-python3-ubuntu@sha256:3b8a53e0e0bb4ac570f4c9677752246837e3750097007f418c0b96879444d30f
+    profiles: ["job"]
+    volumes:
+      - ./:/lab
+    working_dir: /lab
