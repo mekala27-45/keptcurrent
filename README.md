@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-11. 16 capabilities ran, 5 ran here only, 9 are not built yet, out of 30.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 17 capabilities ran, 5 ran here only, 9 are not built yet, out of 31.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-11. 
 | 8 | Reference fixes for practice findings outside the Java units | not built |  |  |
 | 9 | Results page rendered from the manifest | ran | github actions | `evidence/ci/pages-48655180222/run.json` |
 | 10 | SFTP failure drills and runbook | ran | github actions | `evidence/ci/transfers-48848076115/run.json` |
+| 10 | SFTP server in a container, base image pinned by digest | ran | github actions | `evidence/ci/transfers-49011287220/container-lines.txt` |
 | 11 | Report job moved to a Linux timer, parity and rollback | ran | github actions | `evidence/ci/migrate-48867640358/parity-lines.txt` |
 | 11 | claims-intake to a supported Java and Spring Boot | not built |  |  |
 | 11 | One base image moved off an end of life release | not built |  |  |

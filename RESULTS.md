@@ -2,7 +2,7 @@
 
 > Keptcurrent is a personal practice project. I built it to prepare for a compliance engineering role at Structure Health, formerly Cotiviti. It is not affiliated with or endorsed by that company and holds none of its data or code. The estate is deliberately out of date and insecure. Do not deploy it. All data is generated.
 
-Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-11.
+Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-12.
 
 | Step | Capability | Done | Date | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ Done or not done, rendered from `evidence/ledger.yaml` on 2026-12-11.
 | 8 | Reference fixes for practice findings outside the Java units | not done |  |  |
 | 9 | Results page rendered from the manifest | done | 2026-12-10 | `evidence/ci/pages-48655180222/run.json` |
 | 10 | SFTP failure drills and runbook | done | 2026-12-11 | `evidence/ci/transfers-48848076115/run.json` |
+| 10 | SFTP server in a container, base image pinned by digest | done | 2026-12-12 | `evidence/ci/transfers-49011287220/container-lines.txt` |
 | 11 | Report job moved to a Linux timer, parity and rollback | done | 2026-12-11 | `evidence/ci/migrate-48867640358/parity-lines.txt` |
 | 11 | claims-intake to a supported Java and Spring Boot | not done |  |  |
 | 11 | One base image moved off an end of life release | not done |  |  |
@@ -49,7 +50,8 @@ Notes:
 - SQL Server tuning measured before and after: Three worked tunings measured with plans in a SQL Server 2022 container on the Linux runner and on LocalDB on the Windows runner, and in the session container (evidence/sql/tunings.json). The seven practice pieces were checked against reference answers that live only on the answers branch.
 - Practice folder with checkers and setup page: On the Windows runner every drill checker failed its starter and a wrong answer and passed the reference answer from the answers branch. On the Linux runner every Java finding check failed on main and passed on the answers tree, and the rescan of the answers tree no longer reported the findings a scanner had found. The session ran the same proof first (evidence/practice).
 - Results page rendered from the manifest: The pages workflow deployed site/index.html from main after the merges. The session cannot open github.io to look at the live page.
-- SFTP failure drills and runbook: A real OpenSSH server with two chrooted accounts; ten drills plus the PowerShell client, 19 tests, required to run (KC_REQUIRE_LAB). The server runs as a process, not a container; see DECISIONS.md 2026-12-11.
+- SFTP failure drills and runbook: A real OpenSSH server with two chrooted accounts; ten drills plus the PowerShell client, 19 tests, required to run (KC_REQUIRE_LAB). The server runs as a process here; the container is the entry below.
+- SFTP server in a container, base image pinned by digest: Built on the Linux runner from python 3.12 slim bookworm by digest, OpenSSH 9.2 on Debian 12. Both accounts sent and verified, and the host key, refused key, own folder, cut off and arrives twice drills failed the same way as on the process lab: 6 tests, required to run (KC_REQUIRE_CONTAINER). The disk full drill stays with the process lab.
 - Report job moved to a Linux timer, parity and rollback: Byte for byte on four inputs on Linux (LF) and Windows (CRLF). Cutover refuses without parity and backs up the original files first; rollback restores those bytes, including unit files that were already there and after a cutover that stopped half way. Record M01.
 - Assist flow with guardrails, on recorded answers: Propose, dry run, approve and apply as separate steps, with secret scans, a named approver bound to the patch, the base commit and the passing dry run, an approval withdrawn by any later dry run, idempotent steps, and a hash chained audit log with a checkpoint kept elsewhere for the last line. Fifteen cassette tests. No live model call.
 - Clean checkout demo of the slice: Clones into an empty folder, installs from uv.lock, runs the gates, one transfer failure and recovery, the parity and rollback, the assist flow, and the full suite.
