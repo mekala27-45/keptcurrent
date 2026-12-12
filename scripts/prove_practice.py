@@ -91,6 +91,10 @@ def rescan(tree: Path, unit: str) -> dict[str, Any]:
         if not target.exists() and not target.is_symlink():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.symlink_to(tools / sub)
+    # Scan with this branch's pinned rule packs. The answers branch follows main,
+    # which can lag a re-pin made on a pull request; the pins under test are these.
+    if tree.resolve() != ROOT.resolve():
+        (tree / "scan" / "rules.yaml").write_bytes((ROOT / "scan" / "rules.yaml").read_bytes())
     scan_id = f"answers-{unit}"
     env = {**os.environ, "PYTHONPATH": str(tree)}
     proc = subprocess.run(
