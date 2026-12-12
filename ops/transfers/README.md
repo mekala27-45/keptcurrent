@@ -22,3 +22,12 @@ uv run python -m ops.transfers.client claims.csv --manifest manifest.json --acco
 The spec asks for the server in a container. The build session has no Docker daemon, so the server runs as a process with its own config, port and host key. It is the same OpenSSH and the same config a container would hold. See DECISIONS.md, 2026-12-11.
 
 Files: `lab.py` starts and stops the server. `drills.yaml` lists the ten failures. `RUNBOOK.md` walks the layers.
+
+## The server in a container
+
+The same server runs from `ops/transfers/container/Dockerfile`, on the slim Python image pinned by digest in `docs/pins.md`. `ops/transfers/serve.py` reads each partner's public key from `/keys`, starts sshd, writes the host key for the client to pin, and stays up. The transfers workflow builds it on the Linux runner and runs `tests/transfers/test_container.py` against it: both accounts send and verify, and the host key, refused key, own folder, cut off and arrives twice drills fail the same way. The disk full drill needs a mount inside the container and stays with the process lab.
+
+```
+docker build -f ops/transfers/container/Dockerfile -t keptcurrent/transfers-lab .
+docker run -d -p 127.0.0.1:2222:2222 -v "$PWD/keys:/keys" keptcurrent/transfers-lab
+```
