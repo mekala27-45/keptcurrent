@@ -1,4 +1,5 @@
-FROM eclipse-temurin:17-jre-focal@sha256:d7ec0d23cc1675eb16a266af1d4f5d41db60260af3fcd81c42de2e6ed3dc4dba
+# answer IMG-01: Ubuntu 20.04 (focal) ended 2025-05-31. Same Java 17 runtime on Ubuntu 24.04 (noble).
+FROM eclipse-temurin:17-jre-noble@sha256:115348f555cbf3025f5e4815e942538d642038a74976b6236cd6130f3b039004
 WORKDIR /app
 COPY target/eligibility-api-2.2.0.jar /app/app.jar
 RUN useradd --system --uid 10001 app

@@ -37,6 +37,9 @@ Read from the registry manifest endpoint (Docker Hub and mcr.microsoft.com) on 2
 | mcr.microsoft.com/mssql/server | 2022-latest | sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff | estate/deploy sqlserver, ops/sql |
 | python | 3.12-slim-bookworm | sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 | read for the Phase 2 image migration |
 | mcr.microsoft.com/dotnet/aspnet | 8.0 | sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 | read for the Phase 2 image migration |
+| eclipse-temurin | 17-jre-noble | sha256:115348f555cbf3025f5e4815e942538d642038a74976b6236cd6130f3b039004 | estate/deploy eligibility-api on the answers branch, read 2026-12-12 from docker-library/repo-info at commit 91017a8 |
+| node | 24-alpine | sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 | estate/deploy member-portal on the answers branch, read 2026-12-12 from docker-library/repo-info at commit 91017a8 |
+| mcr.microsoft.com/dotnet/aspnet | 10.0 | sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 | estate/deploy rules-service on the answers branch, read 2026-12-12 |
 
 ## Build tools
 
