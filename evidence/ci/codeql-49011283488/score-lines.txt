@@ -1,0 +1,6 @@
+codeql run 49011283488, push on phase-2-transfers-container at a29a905, 2026-12-12
+Using CodeQL CLI version 2.27.6 from toolcache at /opt/hostedtoolcache/CodeQL/2.27.6/x64
+codeql: 11 of 31 planted Java code items found; 1 other results; 13 results in all
+found only by codeql: none
+found by the other scanners and not by codeql: ['CI-05', 'CI-07', 'CI-09', 'CI-10', 'EA-01', 'EA-02', 'EA-06', 'EA-07', 'EA-10', 'EA-11', 'RB-03', 'RB-05', 'RB-12']
+missed: ['CI-05', 'CI-06', 'CI-07', 'CI-09', 'CI-10', 'CI-11', 'EA-01', 'EA-02', 'EA-03', 'EA-06', 'EA-07', 'EA-10', 'EA-11', 'RB-03', 'RB-05', 'RB-06', 'RB-08', 'RB-09', 'RB-10', 'RB-12']

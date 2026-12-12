@@ -52,7 +52,7 @@
       "source": "inventory/planted.yaml"
     },
     "ledger.capabilities": {
-      "value": 31,
+      "value": 32,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
@@ -62,12 +62,12 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.not_built": {
-      "value": 9,
+      "value": 8,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
     "ledger.ran": {
-      "value": 17,
+      "value": 19,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
