@@ -21,8 +21,12 @@ RUNBOOKS = ("scheduled-tasks", "transfers", "database", "scans", "nightly", "bri
 
 
 def ignored(rel: str) -> bool:
-    out = subprocess.run(["git", "check-ignore", "-q", rel], cwd=ROOT, check=False)
-    return out.returncode == 0
+    """True when git ignores the path. A folder pattern only matches a path that ends in a slash
+    when the folder does not exist, so both forms are tried."""
+    for form in (rel, rel + "/"):
+        if subprocess.run(["git", "check-ignore", "-q", "--no-index", form], cwd=ROOT, check=False).returncode == 0:
+            return True
+    return False
 
 
 def paths(text: str) -> list[str]:
