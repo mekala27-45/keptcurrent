@@ -2,7 +2,7 @@
 
 Usage:
   python scripts/prove_practice.py --answers <checkout of the answers branch> --out evidence/practice/<name>.json
-      [--groups powershell,python,sql,java,units,deps] [--no-rescan]
+      [--groups powershell,python,sql,java,units,deps,images] [--no-rescan]
 
 The units group covers the practice findings in the other estate units. It runs each unit's
 practice suite on main and on the answers tree, reads the verdict of each item's own test
@@ -12,6 +12,10 @@ from the test report, and rescans the unit in the answers tree. Items with no pr
 The deps group covers the practice dependencies. Each one must be found on the main scan,
 be gone from the rescan of its unit in the answers tree, and the unit must still build and
 pass its own unit tests there.
+
+The images group covers the practice base images. A newer image still has scanner findings,
+so the proof is policy/eol.yaml instead: the base image on main has ended and the one in
+the answers tree is supported on the day of the run.
 
 The reference answers live on the answers branch, so the caller checks that branch out
 beside main and passes its path. For a Java practice finding the wrong answer is main
@@ -338,6 +342,44 @@ def deps(answers: Path, do_rescan: bool) -> tuple[list[dict[str, Any]], dict[str
     return rows, trimmed
 
 
+def images(answers: Path) -> list[dict[str, Any]]:
+    """Practice base images: ended on main by policy/eol.yaml, supported in the answers tree."""
+    sys.path.insert(0, str(ROOT))
+    from policy.eol import check_tree
+
+    data = yaml.safe_load((ROOT / "inventory" / "planted.yaml").read_text(encoding="utf-8"))
+    items = data["items"] if isinstance(data, dict) else data
+    on = datetime.now(UTC).date()
+    main_checks = {c.file: c for c in check_tree(ROOT, on)}
+    answer_checks = {c.file: c for c in check_tree(answers, on)}
+    suite = unit_suite(answers, "deploy")
+    print(f"deploy unit tests on the answers tree: {'pass' if suite['passed'] else 'FAIL'}", flush=True)
+    rows = []
+    for i in items:
+        if i["kind"] != "practice" or i["type"] != "image":
+            continue
+        main, answer = main_checks.get(i["file"]), answer_checks.get(i["file"])
+        row: dict[str, Any] = {
+            "item": i["id"],
+            "group": "images",
+            "unit": i["unit"],
+            "class": i["class"],
+            "checked_on": on.isoformat(),
+            "main": {"image": main.image, "verdict": main.verdict, "ended": main.ended} if main else None,
+            "answer": {"image": answer.image, "verdict": answer.verdict, "ended": answer.ended} if answer else None,
+        }
+        row["unit_tests_pass"] = suite["passed"]
+        row["ok"] = bool(
+            main and answer and main.verdict == "ended" and answer.verdict == "supported" and suite["passed"]
+        )
+        mark = "ok" if row["ok"] else "NOT OK"
+        m = f"{main.image} {main.verdict}" if main else "missing"
+        a = f"{answer.image} {answer.verdict}" if answer else "missing"
+        print(f"{i['id']:<6} main {m}, answer {a} {mark}", flush=True)
+        rows.append(row)
+    return rows
+
+
 def tool_versions() -> dict[str, str]:
     versions = {"python": platform.python_version(), "os": f"{platform.system()} {platform.release()}"}
     if shutil.which("pwsh"):
@@ -372,6 +414,8 @@ def main(argv: list[str] | None = None) -> int:
             unit_rows, unit_scans = units(answers, not args.no_rescan)
             rows += unit_rows
             scans.update(unit_scans)
+        elif g == "images":
+            rows += images(answers)
         elif g == "deps":
             dep_rows, dep_scans = deps(answers, not args.no_rescan)
             rows += dep_rows

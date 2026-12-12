@@ -1,0 +1,34 @@
+# End of life dates for the base images in estate/deploy/images.
+# Each date is the end of free public security updates, as published on the day below.
+# Ubuntu counts standard support only, because its extended support needs a paid plan.
+# Debian counts its long term support, which is free. A tag that does not name its
+# operating system (eclipse-temurin:8-jre) is checked on its runtime only, and says so.
+read: "2026-12-12"
+sources:
+  nodejs: https://raw.githubusercontent.com/nodejs/Release/6065a837c0c151577f449c666fec019069ffba77/schedule.json
+  dotnet: https://raw.githubusercontent.com/dotnet/core/3e3ae8f925f839e60c74295b871de8b95b5b5baf/release-notes/releases-index.json
+  endoflife: https://raw.githubusercontent.com/endoflife-date/endoflife.date/f6b2bb2e61e94b402c32a42a90ec5f843d2e1ed5/products
+components:
+  temurin-8: {name: Eclipse Temurin 8, eol: "2032-12-31", source: endoflife}
+  temurin-17: {name: Eclipse Temurin 17, eol: "2029-01-31", source: endoflife}
+  ubuntu-20.04: {name: Ubuntu 20.04, eol: "2025-05-31", source: endoflife}
+  ubuntu-24.04: {name: Ubuntu 24.04, eol: "2029-05-31", source: endoflife}
+  node-14: {name: Node.js 14, eol: "2023-04-30", source: nodejs}
+  node-24: {name: Node.js 24, eol: "2028-04-30", source: nodejs}
+  dotnet-6: {name: .NET 6, eol: "2024-11-12", source: dotnet}
+  dotnet-8: {name: .NET 8, eol: "2026-11-10", source: dotnet}
+  dotnet-10: {name: .NET 10, eol: "2028-11-14", source: dotnet}
+  python-3.9: {name: Python 3.9, eol: "2025-10-31", source: endoflife}
+  python-3.11: {name: Python 3.11, eol: "2027-10-31", source: endoflife}
+  debian-10: {name: Debian 10, eol: "2024-06-30", source: endoflife}
+  debian-12: {name: Debian 12, eol: "2028-06-30", source: endoflife}
+images:
+  eclipse-temurin:8-jre: [temurin-8]
+  eclipse-temurin:17-jre-focal: [temurin-17, ubuntu-20.04]
+  eclipse-temurin:17-jre-noble: [temurin-17, ubuntu-24.04]
+  node:14-alpine: [node-14]
+  node:24-alpine: [node-24]
+  mcr.microsoft.com/dotnet/aspnet:6.0: [dotnet-6]
+  mcr.microsoft.com/dotnet/aspnet:10.0: [dotnet-10]
+  python:3.9-slim-buster: [python-3.9, debian-10]
+  python:3.11-slim-bookworm: [python-3.11, debian-12]

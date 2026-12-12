@@ -5,7 +5,7 @@
 {% set passing_now = units | selectattr(1, "equalto", "pass") | list %}
 {% set worst = units | map(attribute=3) | max %}
 {% set status_tone = {"pass": "ok", "conditional": "warn", "did not pass": "bad"} %}
-{% set group_name = {"powershell": "PowerShell drills", "python": "Python drills", "sql": "SQL drills", "java": "Java practice findings", "units": "Practice findings in the other units", "deps": "Practice dependencies"} %}
+{% set group_name = {"powershell": "PowerShell drills", "python": "Python drills", "sql": "SQL drills", "java": "Java practice findings", "units": "Practice findings in the other units", "deps": "Practice dependencies", "images": "Practice base images"} %}
 {% macro grid(key, numeric_from) %}
 {% set t = tab(key) %}
         <table class="grid">

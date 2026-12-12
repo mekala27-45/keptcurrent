@@ -3,7 +3,7 @@
 {% set ran = ledger.entries | selectattr("status", "equalto", "ran") | list %}
 {% set local = ledger.entries | selectattr("status", "equalto", "local only") | list %}
 {% set later = ledger.entries | selectattr("status", "equalto", "not built") | list %}
-{% set group_name = {"powershell": "PowerShell drill", "python": "Python drill", "sql": "SQL drill", "java": "Java practice finding", "units": "practice finding in the other units", "deps": "practice dependency"} %}
+{% set group_name = {"powershell": "PowerShell drill", "python": "Python drill", "sql": "SQL drill", "java": "Java practice finding", "units": "practice finding in the other units", "deps": "practice dependency", "images": "practice base image"} %}
 <!doctype html>
 <html lang="en">
 <head>

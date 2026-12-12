@@ -357,7 +357,7 @@ def tasks(part: Part) -> None:
 def practice(part: Part) -> None:
     """Checker proofs: the latest local file per kind, and the latest CI files if fetched."""
     sources: list[tuple[str, Path]] = []
-    for kind in ("drills", "java", "units", "deps"):
+    for kind in ("drills", "java", "units", "deps", "images"):
         local = sorted((ROOT / "evidence" / "practice").glob(f"{kind}-*.json"))
         if local:
             sources.append(("session", local[-1]))
@@ -366,6 +366,7 @@ def practice(part: Part) -> None:
         ("java-linux.json", "Linux runner"),
         ("units-linux.json", "Linux runner"),
         ("deps-linux.json", "Linux runner"),
+        ("images-linux.json", "Linux runner"),
     ):
         found = sorted((ROOT / "evidence" / "ci").glob(f"practice-*/*/{name}"))
         if found:
@@ -381,13 +382,21 @@ def practice(part: Part) -> None:
         for group, items in groups.items():
             seen = [i for i in items if i.get("found_on_main_scan") and i.get("rescan_clean") is not None]
             gone = [i for i in seen if i["rescan_clean"]]
+            aged = [i for i in items if i.get("main") and i.get("answer")]
+            if aged:
+                moved = [i for i in aged if i["main"]["verdict"] == "ended" and i["answer"]["verdict"] == "supported"]
+                check = f"{len(moved)} of {len(aged)} ended on main, supported after"
+            elif seen:
+                check = f"{len(gone)} of {len(seen)} found on main, gone after"
+            else:
+                check = "not part of this check"
             rows.append(
                 [
                     group,
                     label,
                     sum(1 for i in items if i["ok"] is not None),
                     sum(1 for i in items if i["ok"] is True),
-                    f"{len(gone)} of {len(seen)} found on main, gone after" if seen else "not part of this check",
+                    check,
                     data["answers_commit"][:7],
                 ]
             )
@@ -396,7 +405,7 @@ def practice(part: Part) -> None:
                 part.value(f"practice.{group}.ok", sum(1 for i in items if i["ok"] is True), "int", rel(path))
     part.table(
         "practice.table",
-        ["Group", "Where", "Checkers", "Proven", "Rescan of the answers", "Answers commit"],
+        ["Group", "Where", "Checkers", "Proven", "Check of the answers", "Answers commit"],
         ["text", "text", "int", "int", "text", "text"],
         rows,
         "evidence/practice",
