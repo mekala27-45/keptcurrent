@@ -215,16 +215,21 @@ def verdict(results: dict[str, bool], token: str, error: str) -> dict[str, Any]:
 def units(answers: Path, do_rescan: bool) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     main_card = json.loads((ROOT / "evidence" / "scorecard" / "20261210-b.json").read_text(encoding="utf-8"))
     items = unit_items()
+    # Rescan first, so the scanners see the answers as committed and not the
+    # virtual environments and build outputs that the practice suites leave behind.
+    scans: dict[str, Any] = {}
+    if do_rescan:
+        for unit in sorted({i["unit"] for i in items}):
+            scans[unit] = rescan(answers, unit)
+            if scans[unit]["ran"]:
+                print(f"rescan {unit}: ran", flush=True)
+            else:
+                print(f"rescan {unit}: did not run\n{scans[unit]['error']}", flush=True)
     runs: dict[tuple[str, str], tuple[dict[str, bool], str]] = {}
     for unit in sorted({i["unit"] for i in items if i.get("check")}):
         runs[("main", unit)] = unit_practice(ROOT, unit)
         runs[("answers", unit)] = unit_practice(answers, unit)
         print(f"practice suite {unit}: main and answers ran", flush=True)
-    scans: dict[str, Any] = {}
-    if do_rescan:
-        for unit in sorted({i["unit"] for i in items}):
-            scans[unit] = rescan(answers, unit)
-            print(f"rescan {unit}: {'ran' if scans[unit]['ran'] else 'did not run'}", flush=True)
     rows = []
     for i in items:
         found_on_main = i["id"] in main_card["found_by_any_scanner"]
