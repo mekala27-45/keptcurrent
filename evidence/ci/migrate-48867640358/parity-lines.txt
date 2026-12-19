@@ -1,0 +1,10 @@
+same  generated, 50 rows  rows=27  newline=crlf
+same  generated, 2000 rows  rows=39  newline=crlf
+same  edge cases: mixed case ids, 0.1 + 0.2, integers, exponent  rows=5  newline=crlf
+same  header only  rows=0  newline=crlf
+============================= 13 passed in 3.72s ==============================
+same  generated, 50 rows  rows=27  newline=lf
+same  generated, 2000 rows  rows=39  newline=lf
+same  edge cases: mixed case ids, 0.1 + 0.2, integers, exponent  rows=5  newline=lf
+same  header only  rows=0  newline=lf
+============================== 13 passed in 4.52s ==============================

@@ -1,0 +1,12 @@
+# Lab only. 02:00 Eastern, the same wall clock time the Windows task used, whatever zone the server runs in.
+[Unit]
+Description=Keptcurrent lab nightly report at 02:00 Eastern
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 America/New_York
+# The Windows task ignored a new run while one was going. A oneshot service does the same.
+Persistent=true
+Unit=kc-report.service
+
+[Install]
+WantedBy=timers.target

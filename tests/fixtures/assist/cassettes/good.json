@@ -1,0 +1,6 @@
+{
+  "recorded": "2026-12-11",
+  "note": "Recorded patch for the assist tests. Generated lab code.",
+  "rationale": "safe_load builds plain types only, so a tag in a partner file cannot build an object. The new test sends a python tag and expects an error.",
+  "diff": "diff --git a/loader.py b/loader.py\nindex 85936b9..0433ba9 100644\n--- a/loader.py\n+++ b/loader.py\n@@ -4,4 +4,4 @@ import yaml\n \n \n def load_rules(text):\n-    return yaml.load(text, Loader=yaml.Loader)\n+    return yaml.safe_load(text)\ndiff --git a/test_loader.py b/test_loader.py\nindex 9d88b42..268f1b2 100644\n--- a/test_loader.py\n+++ b/test_loader.py\n@@ -3,3 +3,11 @@ from loader import load_rules\n \n def test_reads_a_rule_file():\n     assert load_rules(\"limit: 3\\nnames: [a, b]\\n\") == {\"limit\": 3, \"names\": [\"a\", \"b\"]}\n+\n+\n+def test_tags_cannot_build_objects():\n+    import pytest\n+    import yaml\n+\n+    with pytest.raises(yaml.YAMLError):\n+        load_rules(\"!!python/object/apply:os.getcwd []\")\n"
+}

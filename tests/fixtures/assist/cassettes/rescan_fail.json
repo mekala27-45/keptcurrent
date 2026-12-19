@@ -1,0 +1,6 @@
+{
+  "recorded": "2026-12-11",
+  "note": "Recorded patch for the assist tests. Generated lab code.",
+  "rationale": "Move the loader into a variable.",
+  "diff": "diff --git a/loader.py b/loader.py\nindex 85936b9..c39f215 100644\n--- a/loader.py\n+++ b/loader.py\n@@ -4,4 +4,5 @@ import yaml\n \n \n def load_rules(text):\n-    return yaml.load(text, Loader=yaml.Loader)\n+    loader = yaml.Loader\n+    return yaml.load(text, Loader=loader)\n"
+}

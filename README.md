@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 11 capabilities ran, 6 ran here only, 9 are not built yet, out of 26.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-11. 16 capabilities ran, 5 ran here only, 9 are not built yet, out of 30.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -39,10 +39,14 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-10. 
 | 7 | SQL Server tuning measured before and after | ran | github actions | `evidence/ci/sql-48475935819/run.json` |
 | 8 | Practice folder with checkers and setup page | ran | github actions | `evidence/ci/practice-48485951546/run.json` |
 | 8 | Reference fixes for practice findings outside the Java units | not built |  |  |
-| 9 | Results page rendered from the manifest | local only | session machine; not published, GitHub Pages is not switched on | `site/index.html` |
-| 10 | SFTP failure drills and runbook | not built |  |  |
-| 11 | Three migrations with parity test and records | not built |  |  |
-| 12 | Assisted remediation with guardrails, measured | not built |  |  |
+| 9 | Results page rendered from the manifest | ran | github actions | `evidence/ci/pages-48655180222/run.json` |
+| 10 | SFTP failure drills and runbook | ran | github actions | `evidence/ci/transfers-48848076115/run.json` |
+| 11 | Report job moved to a Linux timer, parity and rollback | ran | github actions | `evidence/ci/migrate-48867640358/parity-lines.txt` |
+| 11 | claims-intake to a supported Java and Spring Boot | not built |  |  |
+| 11 | One base image moved off an end of life release | not built |  |  |
+| 12 | Assist flow with guardrails, on recorded answers | ran | github actions | `evidence/ci/ci-48867640457/run.json` |
+| 12 | Assist measured on twenty practice findings with live calls | not built |  |  |
+| 18 | Clean checkout demo of the slice | ran | github actions | `evidence/ci/demo-48867640299/demo-log.txt` |
 | 13 | Nightly scan job with one issue per changed unit | not built |  |  |
 | 14 | Owner lab guides and starter files | not built |  |  |
 | 15 | Runbooks, contacts and the term map | not built |  |  |
@@ -94,7 +98,7 @@ A second scan of the same code kept every finding: 441 new in the first scan, 44
 
 ## Worked fixes
 
-12 worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; 12 of 12 passed all four. The pull requests wait for me to review and merge; nothing merges itself.
+12 worked fixes, six in code and six in dependencies, each on its own branch with a pull request. Each branch has a test commit that fails, a fix commit that makes it pass, and a change record. `fixes/verify.py` checked both commits out in throwaway worktrees, ran the test at each, ran the unit's own tests and rescanned the unit with every scanner; 12 of 12 passed all four. I reviewed and merged the pull requests on main; nothing merges itself.
 
 | Fix | Items | Case | Test fails before | Passes after | Unit tests after | Rescan clean | Pull request |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
@@ -200,6 +204,15 @@ A schema of claims, members, providers and payments with 400,000 generated claim
 | S02 | a hidden type conversion | Windows runner LocalDB | 1,071 | 27 | 97.5% | 90.0 | 0.0 | yes | Clustered Index Seek, Index Scan, Nested Loops, Sort to Clustered Index Seek, Index Seek, Nested Loops, Sort |
 | S03 | a missing index | Windows runner LocalDB | 1,261 | 3 | 99.8% | 15.0 | 0.0 | yes | Clustered Index Scan, Compute Scalar, Stream Aggregate to Compute Scalar, Index Seek, Stream Aggregate |
 
+## Transfers, a migration and assisted fixes
+
+The first slice of the second phase, built to run end to end from a clean clone:
+
+- **Transfers** (`ops/transfers`): a real OpenSSH server with two partner accounts, each locked to its own folder. A Python client and a PowerShell client upload under a temporary name, check size and checksum against a manifest, then rename. Ten failure drills, from a name that does not resolve to a wrong clock, each produced by a test that checks the client stops at the right layer with plain words. `ops/transfers/RUNBOOK.md` walks the layers in order.
+- **Migration** (`ops/migrate`, change record in `records/changes`): the nightly report moves from a Windows scheduled task to a Linux timer. The port matches the PowerShell job byte for byte on the same input, on Linux and on Windows. The record lists what differed: case folding, number text, line endings and the time zone. Cutover refuses to start without passing parity and backs up the original files first. Rollback writes those bytes back, including unit files that were already there, and checks every hash. A cutover that stopped half way resumes from its first backup.
+- **Assisted fixes** (`assist`, `docs/assist-guardrails.md`): propose, dry run, approve and apply are four separate steps. Secrets and identifiers are scanned out before anything leaves, a named person approves one passing dry run of one patch on one base commit, a later dry run withdraws that approval, apply makes a local branch and never merges, and every step writes to a hash chained audit log. The chain cannot see a change to its own last line, so a checkpoint kept outside the log covers that. It runs on recorded answers; live model calls are not built.
+- **Demo** (`scripts/demo.sh`): clone, install from the lock file, run the gates, one transfer failure and its recovery, the parity and rollback, the assist flow, and every test.
+
 ## Using the practice folder
 
 Start with `practice/SETUP.md` on a Windows computer, then `practice/README.md`. There are fifteen PowerShell drills, ten Python drills, twelve SQL drills, the Java practice findings in three units, and twenty scenario cards. Each drill states the time a prepared person needs. Run its checker with `uv run python practice/check.py <id>`; it says pass or fail and why, never the answer. A practice item counts as done only when the fixing commit is mine alone, the tests pass and the rescan is clean.
@@ -231,9 +244,9 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 ## What is not built
 
 - Reference fixes for practice findings outside the Java units
-- SFTP failure drills and runbook
-- Three migrations with parity test and records
-- Assisted remediation with guardrails, measured
+- claims-intake to a supported Java and Spring Boot
+- One base image moved off an end of life release
+- Assist measured on twenty practice findings with live calls
 - Nightly scan job with one issue per changed unit
 - Owner lab guides and starter files
 - Runbooks, contacts and the term map

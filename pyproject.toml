@@ -8,6 +8,8 @@ dependencies = [
   "jinja2>=3.1",
   "pyyaml>=6.0",
   "pyarrow>=17",
+  "paramiko>=5.1.0",
+  "tzdata>=2024.1 ; sys_platform == 'win32'",
 ]
 
 [dependency-groups]
@@ -34,13 +36,13 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-packages = ["core", "scripts", "scan", "policy", "ops.sqltools"]
+packages = ["core", "scripts", "scan", "policy", "ops.sqltools", "ops.transfers", "ops.migrate", "assist"]
 mypy_path = "."
 explicit_package_bases = true
 exclude = ["estate/", "dashboard/", "scan/tools/", "scan/work/", "practice/(powershell|python|sql)/", "tests/fixtures/"]
 
 [[tool.mypy.overrides]]
-module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*", "pyodbc"]
+module = ["duckdb", "duckdb.*", "pyarrow", "pyarrow.*", "pyodbc", "paramiko", "paramiko.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

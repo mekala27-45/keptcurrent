@@ -1,0 +1,64 @@
+# Ten transfer failure drills. Each has a test in tests/transfers/test_drills.py that produces the
+# failure against the lab server and checks the client stops at the expected layer with these words.
+# Lab only: generated accounts, keys and files.
+drills:
+  - id: T01
+    title: The name does not resolve
+    layer: name
+    produce: Point the client at sftp.kc-lab.invalid, a name that can never resolve.
+    expect: does not resolve
+    recover: Check the host name in the partner sheet, then the DNS entry. nslookup the name from the same machine.
+  - id: T02
+    title: The port is closed
+    layer: port
+    produce: Point the client at a local port where nothing listens.
+    expect: Nothing answers
+    recover: Confirm the port with the partner. Test with Test-NetConnection or nc -vz. Check the server and the firewall.
+  - id: T03
+    title: The host key changed
+    layer: host key
+    produce: Pin a different server key in known_hosts before connecting.
+    expect: key for
+    recover: Stop. Call the partner on a known number and confirm the new fingerprint. Only then replace the pinned key.
+  - id: T04
+    title: The key is refused
+    layer: sign in
+    produce: Sign in with a key that is not in the account's authorized keys.
+    expect: refused key
+    recover: Send the partner the public key fingerprint and ask them to install it. Check the account is not locked.
+  - id: T05
+    title: The key file permissions are wrong
+    layer: key file
+    produce: Make the private key readable by everyone (mode 0644).
+    expect: can be read by other users
+    recover: chmod 600 the key, or icacls on Windows to the service account only.
+  - id: T06
+    title: The account is locked to another folder
+    layer: permission
+    produce: Partner A uploads to partner B's folder.
+    expect: locked to its own folder
+    recover: Use the folder named for this account. Each account is chrooted to its own folder by design.
+  - id: T07
+    title: The disk is full
+    layer: transfer
+    produce: Mount a 64 KB filesystem on the inbound folder and send a 200 KB file.
+    expect: disk is full
+    recover: Tell the partner. Nothing partial was left under the final name. Send again once space is freed.
+  - id: T08
+    title: The upload is cut off
+    layer: transfer
+    produce: Close the connection after the first chunk.
+    expect: stopped after
+    recover: Run the upload again. The client replaces the stale temporary copy and verifies before the rename.
+  - id: T09
+    title: The file arrives twice
+    layer: verification
+    produce: Send the same file twice, then a different file under the same name.
+    expect: already on the server
+    recover: The same file is skipped as already there. A different file is never overwritten; ask the partner which is right.
+  - id: T10
+    title: The clock is wrong
+    layer: clock
+    produce: Date the manifest two hours in the future.
+    expect: minutes ahead
+    recover: Fix time sync (w32tm /resync on Windows, timedatectl on Linux). Remake the manifest.
