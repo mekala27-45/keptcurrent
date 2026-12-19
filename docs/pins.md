@@ -6,7 +6,7 @@ Every action, image and tool this repository trusts, pinned and checked. The pin
 
 ## GitHub Actions (full commit hash)
 
-Verified with `git ls-remote --tags` against the action repository on 2026-12-10.
+Verified with `git ls-remote --tags` against the action repository on 2026-12-10. The CodeQL action was moved to v4.39.6 and verified the same way on 2026-12-12.
 
 | Action | Tag | Commit |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Verified with `git ls-remote --tags` against the action repository on 2026-12-10
 | actions/setup-java | v4.9.1 | cf277c60eb25467037889841efdb72551f06f6c3 |
 | actions/setup-node | v4.4.0 | 49933ea5288caeca8642d1e84afbd3f7d6820020 |
 | actions/setup-go | v5.6.0 | 40f1582b2485089dde7abd97c1529aa768e1baff |
-| github/codeql-action | v3.39.6 | bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 |
+| github/codeql-action | v4.39.6 | 819595899d1cfe1cc8699600736abce75d59edb3 |
 | actions/configure-pages | v5.0.0 | 983d7736d9b0ae728b81ab479565c72886d7745b |
 | actions/upload-pages-artifact | v3.0.1 | 56afc609e74202658d3ffba0e8f6dda462b719fa |
 | actions/deploy-pages | v4.0.5 | d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e |
