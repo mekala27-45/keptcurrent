@@ -234,11 +234,21 @@ capabilities:
     step: 13
   owner_labs:
     capability: Owner lab guides and starter files
-    status: not built
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49015005507
+    evidence: evidence/ci/ci-49015005507/ci-lines.txt
+    note: "Guides, generated starter data, recorders and a checker for Integration Services, Access, Kafka with PySpark, and Bitbucket. CI ran the 26 owner lab tests: the data is rebuilt the same from its seed and the checker passes, fails and refuses on sample evidence. The labs themselves need software only Ajay has, so no lab run is claimed; the checker says CANNOT CHECK until his evidence is in."
     step: 14
   records:
-    capability: Runbooks, contacts and the term map
-    status: not built
+    capability: Runbooks, the term map and the skills map
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49015005507
+    evidence: evidence/ci/ci-49015005507/ci-lines.txt
+    note: "Six runbooks, the lab to Veracode term map checked against docs.veracode.com on 2026-12-12, and the skills map with code, test and evidence for each of 11 skills. CI ran the 20 records tests: every path and module the pages name exists. No contacts page, since the lab has no real people to list."
     step: 15
   dashboard:
     capability: Dashboard from the manifest
