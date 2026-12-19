@@ -18,6 +18,6 @@ for spec in "osv-scanner github.com/google/osv-scanner/v2/cmd/osv-scanner" \
 done
 uv venv -q -p 3.12 "$here/.venv"
 uv pip install -q -p "$here/.venv" --require-hashes -r "$here/python/requirements.txt"
-(cd "$here/spotbugs" && mvn -B -C -q dependency:copy-dependencies -DoutputDirectory=lib)
+(cd "$here/spotbugs" && mvn -B -C -q org.apache.maven.plugins:maven-dependency-plugin:3.11.0:copy-dependencies -DoutputDirectory=lib)
 pwsh -NoProfile -Command "if (-not (Get-Module -ListAvailable PSScriptAnalyzer | Where-Object Version -eq '1.25.0')) { Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser }"
 echo "scanners installed"

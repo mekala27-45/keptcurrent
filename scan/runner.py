@@ -330,7 +330,7 @@ def spotbugs(unit: str, out: Path) -> ScanRecord:
     lib = TOOLS / "spotbugs" / "lib"
     jars = sorted(lib.glob("*.jar"))
     if not jars:
-        raise ScanFailed("SpotBugs jars are missing: run mvn -C dependency:copy-dependencies in scan/tools/spotbugs")
+        raise ScanFailed("SpotBugs jars are missing: run scan/tools/install.sh")
     plugin = next(j for j in jars if j.name.startswith("findsecbugs-plugin"))
     version = (
         next(j.name for j in jars if re.match(r"spotbugs-\d", j.name)).removeprefix("spotbugs-").removesuffix(".jar")

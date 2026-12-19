@@ -1,0 +1,83 @@
+{
+  "proved_at": "2026-12-12T21:00:30Z",
+  "main_commit": "d1639d4f79bb01ddf488f6e0781ee15f087a16ab",
+  "answers_commit": "5da36119436d6f9039b0dc1c19f893f580f69d6a",
+  "host": "GitHub Actions 1000008150",
+  "tools": {
+    "python": "3.12.3",
+    "os": "Linux 7.0.0-1020-azure",
+    "powershell": "7.6.10 Pester 5.9.0"
+  },
+  "groups": [
+    "images"
+  ],
+  "rescans": {},
+  "items": [
+    {
+      "item": "IMG-01",
+      "group": "images",
+      "unit": "deploy",
+      "class": "end-of-life-base-image",
+      "checked_on": "2026-12-12",
+      "main": {
+        "image": "eclipse-temurin:17-jre-focal",
+        "verdict": "ended",
+        "ended": [
+          "Ubuntu 20.04 ended 2025-05-31"
+        ]
+      },
+      "answer": {
+        "image": "eclipse-temurin:17-jre-noble",
+        "verdict": "supported",
+        "ended": []
+      },
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "IMG-03",
+      "group": "images",
+      "unit": "deploy",
+      "class": "end-of-life-base-image",
+      "checked_on": "2026-12-12",
+      "main": {
+        "image": "node:14-alpine",
+        "verdict": "ended",
+        "ended": [
+          "Node.js 14 ended 2023-04-30"
+        ]
+      },
+      "answer": {
+        "image": "node:24-alpine",
+        "verdict": "supported",
+        "ended": []
+      },
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "IMG-04",
+      "group": "images",
+      "unit": "deploy",
+      "class": "end-of-life-base-image",
+      "checked_on": "2026-12-12",
+      "main": {
+        "image": "mcr.microsoft.com/dotnet/aspnet:6.0",
+        "verdict": "ended",
+        "ended": [
+          ".NET 6 ended 2024-11-12"
+        ]
+      },
+      "answer": {
+        "image": "mcr.microsoft.com/dotnet/aspnet:10.0",
+        "verdict": "supported",
+        "ended": []
+      },
+      "unit_tests_pass": true,
+      "ok": true
+    }
+  ],
+  "ok": 3,
+  "total": 3,
+  "unproven": []
+}

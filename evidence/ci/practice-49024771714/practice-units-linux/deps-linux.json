@@ -1,0 +1,285 @@
+{
+  "proved_at": "2026-12-12T21:00:29Z",
+  "main_commit": "d1639d4f79bb01ddf488f6e0781ee15f087a16ab",
+  "answers_commit": "5da36119436d6f9039b0dc1c19f893f580f69d6a",
+  "host": "GitHub Actions 1000008150",
+  "tools": {
+    "python": "3.12.3",
+    "os": "Linux 7.0.0-1020-azure",
+    "powershell": "7.6.10 Pester 5.9.0"
+  },
+  "groups": [
+    "deps"
+  ],
+  "rescans": {
+    "audit-export": {
+      "ran": true,
+      "scanners": [
+        "bandit 1.9.4",
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ],
+      "unit_suite": {
+        "passed": true,
+        "tests": 10,
+        "failures": 0,
+        "runtime": "Python 3.9.25"
+      }
+    },
+    "claims-intake": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0",
+        "spotbugs 4.10.5 with findsecbugs 1.14.0"
+      ],
+      "unit_suite": {
+        "passed": true,
+        "tests": 12,
+        "failures": 0,
+        "runtime": "openjdk version \"1.8.0_514\""
+      }
+    },
+    "edge-jobs": {
+      "ran": true,
+      "scanners": [
+        "bandit 1.9.4",
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ],
+      "unit_suite": {
+        "passed": true,
+        "tests": 2,
+        "failures": 0,
+        "runtime": "Python 3.9.25"
+      }
+    },
+    "eligibility-api": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0",
+        "spotbugs 4.10.5 with findsecbugs 1.14.0"
+      ],
+      "unit_suite": {
+        "passed": true,
+        "tests": 12,
+        "failures": 0,
+        "runtime": "openjdk version \"17.0.21.1\" 2026-11-17"
+      }
+    },
+    "member-portal": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ],
+      "unit_suite": {
+        "passed": true,
+        "tests": 4,
+        "failures": 0,
+        "runtime": "v22.23.5"
+      }
+    },
+    "remit-batch": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0",
+        "spotbugs 4.10.5 with findsecbugs 1.14.0"
+      ],
+      "unit_suite": {
+        "passed": true,
+        "tests": 16,
+        "failures": 0,
+        "runtime": "openjdk version \"11.0.33.1\" 2026-11-17"
+      }
+    },
+    "rules-service": {
+      "ran": true,
+      "scanners": [
+        "gitleaks v8.30.1",
+        "grype v0.122.1",
+        "osv-scanner v2.7.1",
+        "semgrep 1.189.0"
+      ],
+      "unit_suite": {
+        "passed": true,
+        "tests": 3,
+        "failures": 0,
+        "runtime": "dotnet 11.0.100"
+      }
+    }
+  },
+  "items": [
+    {
+      "item": "DEP-07",
+      "group": "deps",
+      "unit": "remit-batch",
+      "class": "vulnerable-dependency",
+      "package": "org.apache.commons:commons-text",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-08",
+      "group": "deps",
+      "unit": "claims-intake",
+      "class": "vulnerable-dependency",
+      "package": "org.springframework:spring-beans",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-10",
+      "group": "deps",
+      "unit": "eligibility-api",
+      "class": "vulnerable-dependency",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-11",
+      "group": "deps",
+      "unit": "audit-export",
+      "class": "vulnerable-dependency",
+      "package": "pyyaml",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-12",
+      "group": "deps",
+      "unit": "audit-export",
+      "class": "vulnerable-dependency",
+      "package": "jinja2",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-13",
+      "group": "deps",
+      "unit": "audit-export",
+      "class": "vulnerable-dependency",
+      "package": "urllib3",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-14",
+      "group": "deps",
+      "unit": "member-portal",
+      "class": "vulnerable-dependency",
+      "package": "lodash",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-15",
+      "group": "deps",
+      "unit": "member-portal",
+      "class": "vulnerable-dependency",
+      "package": "axios",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-16",
+      "group": "deps",
+      "unit": "member-portal",
+      "class": "vulnerable-dependency",
+      "package": "react-dom",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-17",
+      "group": "deps",
+      "unit": "rules-service",
+      "class": "vulnerable-dependency",
+      "package": "Newtonsoft.Json",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-18",
+      "group": "deps",
+      "unit": "edge-jobs",
+      "class": "vulnerable-dependency",
+      "package": "pyspark",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-19",
+      "group": "deps",
+      "unit": "edge-jobs",
+      "class": "vulnerable-dependency",
+      "package": "kafka-python",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-20",
+      "group": "deps",
+      "unit": "claims-intake",
+      "class": "vulnerable-dependency",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    },
+    {
+      "item": "DEP-21",
+      "group": "deps",
+      "unit": "claims-intake",
+      "class": "vulnerable-dependency",
+      "package": "org.springframework:spring-web",
+      "found_on_main_scan": true,
+      "rescan_clean": true,
+      "unit_tests_pass": true,
+      "ok": true
+    }
+  ],
+  "ok": 14,
+  "total": 14,
+  "unproven": []
+}

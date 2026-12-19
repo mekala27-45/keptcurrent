@@ -357,11 +357,17 @@ def tasks(part: Part) -> None:
 def practice(part: Part) -> None:
     """Checker proofs: the latest local file per kind, and the latest CI files if fetched."""
     sources: list[tuple[str, Path]] = []
-    for kind in ("drills", "java"):
+    for kind in ("drills", "java", "units", "deps", "images"):
         local = sorted((ROOT / "evidence" / "practice").glob(f"{kind}-*.json"))
         if local:
             sources.append(("session", local[-1]))
-    for name, label in (("drills-windows.json", "Windows runner"), ("java-linux.json", "Linux runner")):
+    for name, label in (
+        ("drills-windows.json", "Windows runner"),
+        ("java-linux.json", "Linux runner"),
+        ("units-linux.json", "Linux runner"),
+        ("deps-linux.json", "Linux runner"),
+        ("images-linux.json", "Linux runner"),
+    ):
         found = sorted((ROOT / "evidence" / "ci").glob(f"practice-*/*/{name}"))
         if found:
             sources.append((label, found[-1]))
@@ -376,22 +382,30 @@ def practice(part: Part) -> None:
         for group, items in groups.items():
             seen = [i for i in items if i.get("found_on_main_scan") and i.get("rescan_clean") is not None]
             gone = [i for i in seen if i["rescan_clean"]]
+            aged = [i for i in items if i["group"] == "images"]
+            if aged:
+                moved = [i for i in aged if i["main"]["verdict"] == "ended" and i["answer"]["verdict"] == "supported"]
+                check = f"{len(moved)} of {len(aged)} ended on main, supported after"
+            elif seen:
+                check = f"{len(gone)} of {len(seen)} found on main, gone after"
+            else:
+                check = "not part of this check"
             rows.append(
                 [
                     group,
                     label,
-                    len(items),
-                    sum(1 for i in items if i["ok"]),
-                    f"{len(gone)} of {len(seen)} found on main, gone after" if seen else "not part of this check",
+                    sum(1 for i in items if i["ok"] is not None),
+                    sum(1 for i in items if i["ok"] is True),
+                    check,
                     data["answers_commit"][:7],
                 ]
             )
             if label == "session":
-                part.value(f"practice.{group}.items", len(items), "int", rel(path))
-                part.value(f"practice.{group}.ok", sum(1 for i in items if i["ok"]), "int", rel(path))
+                part.value(f"practice.{group}.items", sum(1 for i in items if i["ok"] is not None), "int", rel(path))
+                part.value(f"practice.{group}.ok", sum(1 for i in items if i["ok"] is True), "int", rel(path))
     part.table(
         "practice.table",
-        ["Group", "Where", "Checkers", "Proven", "Rescan of the answers", "Answers commit"],
+        ["Group", "Where", "Checkers", "Proven", "Check of the answers", "Answers commit"],
         ["text", "text", "int", "int", "text", "text"],
         rows,
         "evidence/practice",

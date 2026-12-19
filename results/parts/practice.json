@@ -48,7 +48,7 @@
         "Where",
         "Checkers",
         "Proven",
-        "Rescan of the answers",
+        "Check of the answers",
         "Answers commit"
       ],
       "formats": [
@@ -123,6 +123,30 @@
           30,
           "23 of 23 found on main, gone after",
           "7001440"
+        ],
+        [
+          "units",
+          "Linux runner",
+          31,
+          31,
+          "19 of 19 found on main, gone after",
+          "5da3611"
+        ],
+        [
+          "deps",
+          "Linux runner",
+          14,
+          14,
+          "14 of 14 found on main, gone after",
+          "5da3611"
+        ],
+        [
+          "images",
+          "Linux runner",
+          3,
+          3,
+          "3 of 3 ended on main, supported after",
+          "5da3611"
         ]
       ],
       "source": "evidence/practice"

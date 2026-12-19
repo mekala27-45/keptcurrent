@@ -1,18 +1,22 @@
 name: practice
 # Proves the practice checkers: each fails the starter and a wrong answer, and passes the
 # reference answer from the answers branch. Drills run on Windows, where Ajay practises;
-# the Java findings run on Linux with a rescan of the answers tree.
+# the Java findings and the findings in the other units run on Linux with a rescan of the
+# answers tree. A pull request that changes the prover runs the other units job only.
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths: ["practice/**", "tests/fixtures/practice/**", "scripts/prove_practice.py", ".github/workflows/practice.yml"]
+  pull_request:
+    paths: ["scripts/prove_practice.py", ".github/workflows/practice.yml"]
 permissions:
   contents: read
 env:
   MAVEN_OPTS: -Daether.transport.http.retryHandler.count=6 -Daether.transport.http.retryHandler.interval=5000
 jobs:
   drills-windows:
+    if: github.event_name != 'pull_request'
     runs-on: windows-2025
     timeout-minutes: 45
     steps:
@@ -45,6 +49,7 @@ jobs:
           name: practice-drills-windows
           path: evidence/practice-ci/
   java-linux:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -85,4 +90,68 @@ jobs:
         if: always()
         with:
           name: practice-java-linux
+          path: evidence/practice-ci/
+  units-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: answers
+          path: answers-tree
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            11
+            17
+            21
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.24"
+          cache-dependency-path: scan/tools/go/*/go.sum
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: pester
+        shell: pwsh
+        run: Install-Module Pester -RequiredVersion 5.9.0 -Force -SkipPublisherCheck -Scope CurrentUser
+      - name: install pinned scanners
+        run: scan/tools/install.sh
+      - name: prove the other unit checkers and rescan the answers tree
+        run: uv run python scripts/prove_practice.py --answers answers-tree --groups units --out evidence/practice-ci/units-linux.json
+      - name: print the proof file so it can be read from the log
+        if: always()
+        run: |
+          echo "--- units-linux.json begin"
+          cat evidence/practice-ci/units-linux.json
+          echo "--- units-linux.json end"
+      - name: prove the practice dependency upgrades
+        if: success() || failure()
+        run: uv run python scripts/prove_practice.py --answers answers-tree --groups deps --out evidence/practice-ci/deps-linux.json
+      - name: print the dependency proof file so it can be read from the log
+        if: always()
+        run: |
+          echo "--- deps-linux.json begin"
+          cat evidence/practice-ci/deps-linux.json
+          echo "--- deps-linux.json end"
+      - name: prove the practice base images with the end of life check
+        if: success() || failure()
+        run: uv run python scripts/prove_practice.py --answers answers-tree --groups images --out evidence/practice-ci/images-linux.json
+      - name: print the image proof file so it can be read from the log
+        if: always()
+        run: |
+          echo "--- images-linux.json begin"
+          cat evidence/practice-ci/images-linux.json
+          echo "--- images-linux.json end"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: practice-units-linux
           path: evidence/practice-ci/

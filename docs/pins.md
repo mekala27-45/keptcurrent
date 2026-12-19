@@ -41,6 +41,17 @@ Read from the registry manifest endpoint (Docker Hub and mcr.microsoft.com) on 2
 | spark | 4.3.0-scala2.13-java21-python3-ubuntu | sha256:3b8a53e0e0bb4ac570f4c9677752246837e3750097007f418c0b96879444d30f | owner-labs/kafka-pyspark, the image index, read the same way |
 | mcr.microsoft.com/dotnet/aspnet | 8.0 | sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520 | read for the Phase 2 image migration |
 
+## End of life sources
+
+`policy/eol.yaml` holds the end of life dates for the deploy base images. Each source is read at a fixed commit, so the table is repeatable. Read on 2026-12-12.
+
+| Source | Commit | File |
+| --- | --- | --- |
+| nodejs/Release | 6065a837c0c151577f449c666fec019069ffba77 | schedule.json |
+| dotnet/core | 3e3ae8f925f839e60c74295b871de8b95b5b5baf | release-notes/releases-index.json |
+| endoflife-date/endoflife.date | f6b2bb2e61e94b402c32a42a90ec5f843d2e1ed5 | products (eclipse-temurin, ubuntu, python, debian) |
+| docker-library/repo-info | 91017a848c61637762bede30accbe66c5efb0449 | the digests of eclipse-temurin 17-jre-noble and node 24-alpine used on the answers branch |
+
 ## Build tools
 
 | Tool | Version | Check |
@@ -65,6 +76,7 @@ Read on 2026-12-10 from each tool's own package source. `scan/tools/install.sh` 
 | Bandit | 1.9.4 (with sarif extra) | PyPI, same file | installed with --require-hashes |
 | SpotBugs | 4.10.5 | Maven Central, `scan/tools/spotbugs/pom.xml` | Maven strict checksums (-C) |
 | FindSecBugs plugin | 1.14.0 | Maven Central, same pom | Maven strict checksums (-C) |
+| Maven dependency plugin | 3.11.0 | Maven Central, named in full in `scan/tools/install.sh` | Maven strict checksums (-C) |
 | PSScriptAnalyzer | 1.25.0 | PowerShell Gallery, exact version | same version the Windows runner ships |
 | CycloneDX Maven plugin | 2.9.3 | Maven Central | Maven strict checksums (-C) |
 | Semgrep rule packs | java, python, javascript, csharp, dockerfile, kubernetes | semgrep.dev, `scan/rules.yaml` | sha256 of each pack, refused when it changes |
