@@ -2,10 +2,13 @@
 # The runner fetches each pack into scan/work/rules and refuses to scan when the hash
 # differs: a changed pack is re-pinned on purpose, with a dated entry in DECISIONS.md.
 # The packs are not committed here; they are served by semgrep.dev under their own licence.
+# A pack with its own read date was re-pinned on that day; the others were read on the date below.
+# The scan and nightly workflows keep the pinned bytes in the Actions cache, so a pack that
+# changes upstream does not stop the scan while the cache holds the pinned copy.
 read: "2026-12-10"
 packs:
-  java: {url: "https://semgrep.dev/c/p/java", sha256: 7d0e2b65102ae62df716d06ed5cc66d095773416b880aec6771d1b6af70dab0e}
-  python: {url: "https://semgrep.dev/c/p/python", sha256: de5bc79d074c3b4146338a0bf95830406f169bd91ac590a2f1ef111f162e23f5}
+  java: {url: "https://semgrep.dev/c/p/java", sha256: e187e2fcec0a22eeb5cebe112ad24e824b65fc12307375cf913be58286a1ba06, read: "2026-12-12"}
+  python: {url: "https://semgrep.dev/c/p/python", sha256: fe02c5825aed72db1cfd630f1c58c58e11ce12ab95fcaf92c98c90c81d908b76, read: "2026-12-12"}
   javascript: {url: "https://semgrep.dev/c/p/javascript", sha256: 745b13761f38588a36695be1da76b251369d4f6f61c22122a21e4386eae46b90}
   csharp: {url: "https://semgrep.dev/c/p/csharp", sha256: 112d3c3fd64f58b3cff14e4863e900dca6cfa43784f92411d1c93a25f7b62c93}
   dockerfile: {url: "https://semgrep.dev/c/p/dockerfile", sha256: e0a371f2d78121435704b63abb59609621ed77ea796f6747c82549e642dc85ae}

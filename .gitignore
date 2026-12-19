@@ -21,3 +21,4 @@ scan/tools/.venv
 scan/tools/spotbugs/lib
 .hallmark/
 site/.hallmark/
+work/nightly/
