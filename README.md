@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 25 capabilities ran, 5 ran here only, 2 are not built yet, out of 32.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 25 capabilities ran, 6 ran here only, 2 are not built yet, out of 33.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -53,7 +53,8 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 14 | Owner lab guides and starter files | ran | github actions | `evidence/ci/ci-49015005507/ci-lines.txt` |
 | 15 | Runbooks, the term map and the skills map | ran | github actions | `evidence/ci/ci-49015005507/ci-lines.txt` |
 | 16 | Dashboard from the manifest | ran | github actions | `evidence/ci/ci-49015641565/ci-lines.txt` |
-| 18 | Demo video | not built |  |  |
+| 18 | Terminal recording of the clean checkout demo | local only | session linux machine | `docs/demo/demo.cast` |
+| 18 | Narrated demo video | not built |  |  |
 
 ## The estate
 
@@ -249,7 +250,7 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 ## What is not built
 
 - Assist measured on twenty practice findings with live calls
-- Demo video
+- Narrated demo video
 
 ## Licence
 

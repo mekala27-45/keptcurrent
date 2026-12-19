@@ -10,5 +10,5 @@ What the spec asks for and this repository does not have yet, and what each one 
 | Assist measured on twenty practice findings | 14 | Needs live calls; a measurement on recorded answers would measure nothing | The live calls above, then a run against the answers branch truth |
 | Owner lab runs | 16 | The labs need SQL Server Integration Services, Access, Docker and a Bitbucket account, which only Ajay has | Ajay runs each lab from `owner-labs/` and commits the evidence; `owner-labs/check.py` then checks it |
 | Dashboard parts beyond the static page | 19 | The BoardUI website was out of reach from the build session, and the manifest has no per finding history or age | BoardUI components, a page per finding with its history from `results/findings/history.parquet`, filters, finding age, and practice progress read from the commits of Ajay |
-| Demo video | 23 | Last in the cut order | A recording of `scripts/demo.sh` |
+| Narrated demo video | 23 | A narrated video needs a person at the screen. A terminal recording of `scripts/demo.sh` is in `docs/demo` | Ajay plays `docs/demo/demo.cast` or runs the demo and records his screen while he talks it through |
 | Tag v0.1.0 on GitHub | 23 | The session git proxy refused tag pushes | Ajay runs `git tag v0.1.0 c75b61f && git push origin v0.1.0` |
