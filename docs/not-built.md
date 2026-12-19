@@ -8,7 +8,6 @@ What the spec asks for and this repository does not have yet, and what each one 
 | --- | --- | --- | --- |
 | Live model calls for assisted fixes, with a daily budget | 14 | No API key in the repository, and a key is the owner's to create and pay for | A repository secret set by Ajay, then a workflow that reads it, caps calls per day and records cassettes |
 | Assist measured on twenty practice findings | 14 | Needs live calls; a measurement on recorded answers would measure nothing | The live calls above, then a run against the answers branch truth |
-| claims-intake to a supported Java and Spring Boot with OpenRewrite | 13 | Time; the report job migration came first because it proves parity and rollback end to end | A branch, the OpenRewrite recipe run, a compatibility checklist and the unit tests before and after |
 | Owner lab guides | 16 | Not started | Guides for Integration Services, Access, Kafka and PySpark, and Bitbucket |
 | Runbooks beyond transfers, the term map, the skills map | 18, 21 | Not started | Written pages; the transfers runbook is the pattern |
 | Dashboard | 19 | Cut order | A static export from `results/manifest.json` |

@@ -185,7 +185,12 @@ capabilities:
     step: 11
   migration_java:
     capability: claims-intake to a supported Java and Spring Boot
-    status: not built
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49013212099
+    evidence: evidence/ci/javamig-49013212099/move-lines.txt
+    note: "OpenRewrite UpgradeSpringBoot_4_0 on a copy: Spring Boot 2.5.6 to 4.0.10, Java 8 to 17. The recipe alone left all 12 tests failing (H2 2 rejects the test schema); two hand fixes later 12 of 12 pass on JDK 17 and 21. The moved copy is rebuilt each run and never committed, because it would close practice items. Record M03."
     step: 11
   migration_image:
     capability: One base image moved off an end of life release

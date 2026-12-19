@@ -1,0 +1,26 @@
+javamig run 49013212099, push on phase-2-java-migration at 88d6d52, 2026-12-12
+recipe org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0 from org.openrewrite.recipe:rewrite-spring:6.37.1 by org.openrewrite.maven:rewrite-maven-plugin:6.46.1
+before, JDK 8: exit 0, 12 tests, 0 failures, 0 errors, 0 skipped
+recipe changed: pom.xml, src/main/java/lab/keptcurrent/claims/ClaimController.java, .../java/lab/keptcurrent/claims/ClaimsIntakeTest.java, .../keptcurrent/claims/practice/ClaimsPracticeTest.java
+recipe only, JDK 21: exit 1, 12 tests, 0 failures, 12 errors, 0 skipped
+  cause: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'claimRepository' defined in file [work/javamig/after/target/c
+  cause: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jdbcTemplate' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/JdbcTemplateConfigurat
+  cause: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure
+  cause: org.springframework.jdbc.datasource.init.ScriptStatementFailedException: Failed to execute SQL script statement #1 of file [work/javamig/after/target/test-cla
+  cause: org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE IF NOT EXISTS claim ( id BIGINT [*]AUTO_INCREMENT PRIMARY KEY, claim_ref VARCHAR(20) NOT NULL, member_id VARCHAR(20
+  cause: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'claimController' defined in file [work/javamig/after/target/c
+hand fixes: pom.xml, src/main/resources/application.properties, src/test/resources/application.properties, src/test/resources/schema.sql
+after, JDK 17: exit 0, 12 tests, 0 failures, 0 errors, 0 skipped
+after, JDK 21: exit 0, 12 tests, 0 failures, 0 errors, 0 skipped
+practice checks before: 0 pass, 9 fail
+practice checks after: 0 pass, 9 fail
+practice checks the move alone turns green: []
+practice checks the move turns red: []
+  com.fasterxml.jackson.core:jackson-databind: 2.12.5 -> -
+  com.h2database:h2: 1.4.200 -> 2.4.240
+  com.microsoft.sqlserver:mssql-jdbc: 9.2.1.jre8 -> 13.2.1.jre11
+  org.apache.logging.log4j:log4j-core: 2.26.1 -> 2.26.1
+  org.springframework.boot:spring-boot: 2.5.6 -> 4.0.10
+  org.springframework:spring-beans: 5.3.12 -> 7.0.11
+  org.springframework:spring-web: 5.3.12 -> 7.0.11
+  tools.jackson.core:jackson-databind: - -> 3.1.8

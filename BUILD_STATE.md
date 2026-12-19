@@ -23,7 +23,7 @@ Not built in Phase 1, by the cut order or by time: CodeQL (built in Phase 2); re
 Phase 2, first slice, on 2026-12-11, in draft pull request 19 (branch `phase-2-slice`):
 
 10. Transfers lab: OpenSSH server with two chrooted accounts, Python and PowerShell clients, ten drills, runbook.
-11. Migration of the nightly report to a Linux timer with byte for byte parity and rollback (record M01). The Java and image migrations are not built.
+11. Migration of the nightly report to a Linux timer with byte for byte parity and rollback (record M01). The Java and image migrations followed in Phase 2 (records M03 and M02).
 12. Assist flow with guardrails on recorded answers. Live calls and the measurement are not built.
 18 (part). Clean checkout demo, `scripts/demo.sh`, run by the demo workflow.
 
@@ -33,10 +33,11 @@ Phase 2, stacked on pull request 19, on 2026-12-12, each a draft pull request:
 7 (late). CodeQL on the three Java units (pull request 21), scored against the planted inventory.
 10 (more). The transfers server in a container on the runner (pull request 22).
 13 (migration). The audit-export base image move to python 3.11 on Debian 12 (pull request 23).
+11 (more). claims-intake to Java 17 and Spring Boot 4 with OpenRewrite, on a copy rebuilt each run (pull request 24, record M03).
 
 ## Next
 
-Ajay reviews and merges pull requests 19 to 23 in order. Then the Java migration, owner labs, runbooks and the skills map. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
+Ajay reviews and merges pull requests 19 to 24 in order. Then owner labs, runbooks, the term map and the skills map. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
 
 ## Skills and plugins
 

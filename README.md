@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 20 capabilities ran, 5 ran here only, 7 are not built yet, out of 32.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 21 capabilities ran, 5 ran here only, 6 are not built yet, out of 32.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 10 | SFTP failure drills and runbook | ran | github actions | `evidence/ci/transfers-48848076115/run.json` |
 | 10 | SFTP server in a container, base image pinned by digest | ran | github actions | `evidence/ci/transfers-49011287220/container-lines.txt` |
 | 11 | Report job moved to a Linux timer, parity and rollback | ran | github actions | `evidence/ci/migrate-48867640358/parity-lines.txt` |
-| 11 | claims-intake to a supported Java and Spring Boot | not built |  |  |
+| 11 | claims-intake to a supported Java and Spring Boot | ran | github actions | `evidence/ci/javamig-49013212099/move-lines.txt` |
 | 11 | One base image moved off an end of life release | ran | github actions | `evidence/ci/images-49012240198/move-lines.txt` |
 | 12 | Assist flow with guardrails, on recorded answers | ran | github actions | `evidence/ci/ci-48867640457/run.json` |
 | 12 | Assist measured on twenty practice findings with live calls | not built |  |  |
@@ -246,7 +246,6 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 ## What is not built
 
 - Reference fixes for practice findings outside the Java units
-- claims-intake to a supported Java and Spring Boot
 - Assist measured on twenty practice findings with live calls
 - Owner lab guides and starter files
 - Runbooks, contacts and the term map

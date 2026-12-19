@@ -43,6 +43,8 @@ Read from the registry manifest endpoint (Docker Hub and mcr.microsoft.com) on 2
 
 | Tool | Version | Check |
 | --- | --- | --- |
+| OpenRewrite Maven plugin (ops/javamig) | org.openrewrite.maven:rewrite-maven-plugin 6.46.1 | fetched from Maven Central with strict checksums (`mvn -C`), version read from Maven Central on 2026-12-12 |
+| OpenRewrite Spring recipes (ops/javamig) | org.openrewrite.recipe:rewrite-spring 6.37.1, recipe UpgradeSpringBoot_4_0 | same |
 | Gradle distribution (remit-batch wrapper) | 8.14.3 | distributionSha256Sum bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531 from services.gradle.org, enforced by the wrapper |
 | Gradle wrapper jar | 8.14.3 | sha256 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172, equal to the value services.gradle.org publishes |
 
