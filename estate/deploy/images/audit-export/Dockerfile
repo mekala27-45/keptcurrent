@@ -1,4 +1,4 @@
-FROM python:3.9-slim-buster@sha256:320a7a4250aba4249f458872adecf92eea88dc6abd2d76dc5c0f01cac9b53990
+FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
 WORKDIR /job
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

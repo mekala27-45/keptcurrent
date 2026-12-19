@@ -18,7 +18,7 @@ Phase 1, steps 1 to 9 done or recorded as not done, on 2026-12-10:
 8. The practice folder: 15 PowerShell, 10 Python and 12 SQL drills, checks for the 30 Java practice findings, 20 scenario cards, a Windows setup page. Reference answers on the `answers` branch.
 9. The results page rendered to `site/index.html`, the ledger and the status note `records/status/2026-12-10.md`. The tag v0.1.0 exists in the session on commit c75b61f, but the session git proxy refused the tag push (HTTP 403); Ajay creates it on that commit.
 
-Not built in Phase 1, by the cut order or by time: CodeQL; reference fixes for the practice findings outside the Java units. The practice issues are open (13 to 18). The results page deployed through the pages workflow on 2026-12-10 (run 48655180222).
+Not built in Phase 1, by the cut order or by time: CodeQL (built in Phase 2); reference fixes for the practice findings outside the Java units. The practice issues are open (13 to 18). The results page deployed through the pages workflow on 2026-12-10 (run 48655180222).
 
 Phase 2, first slice, on 2026-12-11, in draft pull request 19 (branch `phase-2-slice`):
 
@@ -27,9 +27,16 @@ Phase 2, first slice, on 2026-12-11, in draft pull request 19 (branch `phase-2-s
 12. Assist flow with guardrails on recorded answers. Live calls and the measurement are not built.
 18 (part). Clean checkout demo, `scripts/demo.sh`, run by the demo workflow.
 
+Phase 2, stacked on pull request 19, on 2026-12-12, each a draft pull request:
+
+13. The nightly job (pull request 20): scan, compare with last night, one issue per changed unit. Ran as a dry run from the pull request.
+7 (late). CodeQL on the three Java units (pull request 21), scored against the planted inventory.
+10 (more). The transfers server in a container on the runner (pull request 22).
+13 (migration). The audit-export base image move to python 3.11 on Debian 12 (pull request 23).
+
 ## Next
 
-After pull request 19 merges: step 13, the nightly job; then the Java migration, owner labs, runbooks and the skills map. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
+Ajay reviews and merges pull requests 19 to 23 in order. Then the Java migration, owner labs, runbooks and the skills map. `docs/not-built.md` lists every open item and what it needs. The answers branch must be kept current with main when Phase 2 changes a practice item.
 
 ## Skills and plugins
 

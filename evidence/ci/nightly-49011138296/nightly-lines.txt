@@ -1,0 +1,33 @@
+nightly run 49011138296 on pull request 20, head 8e126f8, 2026-12-12, dry run (no issue opened from a pull request)
+no snapshot from last night; comparing with the committed snapshot of 2026-12-10
+tonight 2026-12-12: 430 open findings; catalog 2026.12.11
+compared with 2026-12-10 (committed results/findings/findings.parquet): 18 findings no longer open
+audit-export     new    2 crossed grace    0 newly known exploited    0
+claims-intake    new    2 crossed grace    0 newly known exploited    0
+deploy           new    3 crossed grace    0 newly known exploited    0
+eligibility-api  new    1 crossed grace    0 newly known exploited    0
+remit-batch      new    1 crossed grace    0 newly known exploited    0
+dry run: 5 units would get an issue; nothing was opened
+
+----- nightly: audit-export changed on 2026-12-12
+<!-- keptcurrent-nightly unit=audit-export night=2026-12-12 -->
+On 2026-12-12 the nightly job found changes in `audit-export` since 2026-12-10.
+
+- New findings: 2
+- Crossed their grace period: 0
+- Newly on the known exploited list: 0
+
+### New findings
+
+| Finding | Severity | Where | Age | Grace | Known exploited |
+| --- | --- | --- | --- | --- | --- |
+| `e2e0451119f03cd15cc6` | low | estate/audit-export/audit_export/export.py:48 | 0 days | 180 days | no |
+| `f27931176cea427d8316` | medium | requests 2.32.5 | 0 days | 90 days | no |
+
+Run: https://github.com/mekala27-45/keptcurrent/actions/runs/49011138296
+Known exploited catalog: 2026.12.11
+
+This job does not start a fix. A person reads this issue and starts one on a branch.
+Practice lab. Generated data. The estate is insecure on purpose.
+
+

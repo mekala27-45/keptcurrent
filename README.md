@@ -18,7 +18,7 @@ Five rules hold it together:
 
 ## Results
 
-Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 17 capabilities ran, 5 ran here only, 9 are not built yet, out of 31.
+Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 20 capabilities ran, 5 ran here only, 7 are not built yet, out of 32.
 
 | Step | Capability | Status | Where | Evidence |
 | ---: | --- | --- | --- | --- |
@@ -31,6 +31,7 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 3 | A scan that did not run fails | ran | github actions | `tests/scan/test_scan.py` |
 | 3 | One findings store with stable fingerprints | ran | github actions | `evidence/ci/scan-48469363306/scans.json` |
 | 3 | Scorecard against the planted inventory | ran | github actions | `evidence/ci/scan-48469363306/scorecard.json` |
+| 7 | CodeQL on the Java units, scored against the planted inventory | ran | github actions | `evidence/ci/codeql-49011283488/score-lines.txt` |
 | 4 | Policy, statuses per unit and grace periods | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Written mitigations with approver and expiry | local only | session linux machine | `evidence/policy/status-2026-12-10.json` |
 | 4 | Known exploited list and exploit prediction scores | local only | session linux machine | `evidence/feeds/feeds.lock.json` |
@@ -44,11 +45,11 @@ Rendered from `evidence/ledger.yaml` and `results/manifest.json` on 2026-12-12. 
 | 10 | SFTP server in a container, base image pinned by digest | ran | github actions | `evidence/ci/transfers-49011287220/container-lines.txt` |
 | 11 | Report job moved to a Linux timer, parity and rollback | ran | github actions | `evidence/ci/migrate-48867640358/parity-lines.txt` |
 | 11 | claims-intake to a supported Java and Spring Boot | not built |  |  |
-| 11 | One base image moved off an end of life release | not built |  |  |
+| 11 | One base image moved off an end of life release | ran | github actions | `evidence/ci/images-49012240198/move-lines.txt` |
 | 12 | Assist flow with guardrails, on recorded answers | ran | github actions | `evidence/ci/ci-48867640457/run.json` |
 | 12 | Assist measured on twenty practice findings with live calls | not built |  |  |
 | 18 | Clean checkout demo of the slice | ran | github actions | `evidence/ci/demo-48867640299/demo-log.txt` |
-| 13 | Nightly scan job with one issue per changed unit | not built |  |  |
+| 13 | Nightly scan job with one issue per changed unit | ran | github actions | `evidence/ci/nightly-49011138296/nightly-lines.txt` |
 | 14 | Owner lab guides and starter files | not built |  |  |
 | 15 | Runbooks, contacts and the term map | not built |  |  |
 | 16 | Dashboard from the manifest | not built |  |  |
@@ -246,9 +247,7 @@ Decisions and reversals are in `DECISIONS.md`. Where the build stands is in `BUI
 
 - Reference fixes for practice findings outside the Java units
 - claims-intake to a supported Java and Spring Boot
-- One base image moved off an end of life release
 - Assist measured on twenty practice findings with live calls
-- Nightly scan job with one issue per changed unit
 - Owner lab guides and starter files
 - Runbooks, contacts and the term map
 - Dashboard from the manifest

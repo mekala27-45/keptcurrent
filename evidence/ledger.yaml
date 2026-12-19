@@ -78,6 +78,15 @@ capabilities:
     evidence: evidence/ci/scan-48469363306/scorecard.json
     note: "The runner and the session machine found the same 73 of 93 planted items and missed the same 20."
     step: 3
+  codeql:
+    capability: CodeQL on the Java units, scored against the planted inventory
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49011283488
+    evidence: evidence/ci/codeql-49011283488/score-lines.txt
+    note: "CodeQL CLI 2.27.6, security-extended queries, all three Java units built. It found 11 of the 31 planted Java code items still in the tree and nothing the other scanners missed; the other scanners found 13 items it missed. Run on push only: on a pull request the action limits results to the changed lines, which scored 3 of 31."
+    step: 7
   policy_status:
     capability: Policy, statuses per unit and grace periods
     status: local only
@@ -180,7 +189,12 @@ capabilities:
     step: 11
   migration_image:
     capability: One base image moved off an end of life release
-    status: not built
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49012240198
+    evidence: evidence/ci/images-49012240198/move-lines.txt
+    note: "audit-export from python 3.9 on Debian 10 to python 3.11 on Debian 12. Unit tests pass inside both images; on 3.12 the practice item urllib3 1.26.4 cannot be imported. Grype ids as sets: 150 gone, 141 new, 50 kept, so the total barely moves; ids with a published fix missing from the image went from 106 to 38. Record M02."
     step: 11
   assist:
     capability: Assist flow with guardrails, on recorded answers
@@ -206,7 +220,12 @@ capabilities:
     note: "Clones into an empty folder, installs from uv.lock, runs the gates, one transfer failure and recovery, the parity and rollback, the assist flow, and the full suite."
   nightly:
     capability: Nightly scan job with one issue per changed unit
-    status: not built
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49011138296
+    evidence: evidence/ci/nightly-49011138296/nightly-lines.txt
+    note: "Dry run from a pull request: it scanned every unit, compared 430 open findings with the committed snapshot of 2026-12-10, and wrote the issue for each of the 5 units that changed. It opens real issues only on the schedule or by hand, which GitHub runs from the default branch, so that waits for the merge."
     step: 13
   owner_labs:
     capability: Owner lab guides and starter files
