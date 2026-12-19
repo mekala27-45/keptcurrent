@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keptcurrent: dashboard</title>
+<meta name="description" content="The estate, its findings, its jobs, its database work and its practice items, each table read from the results manifest.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="index.html">Keptcurrent</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Results</a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="https://github.com/mekala27-45/keptcurrent/blob/main/results/manifest.json">Manifest</a>
+      <a href="https://github.com/mekala27-45/keptcurrent">Repository</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="dash-head">
+    <div class="container">
+      <h1>Dashboard</h1>
+      <p class="lead">One view of the lab estate. Every cell below is read from <a href="https://github.com/mekala27-45/keptcurrent/blob/main/results/manifest.json">results/manifest.json</a>, rendered on 2026-12-12.</p>
+      <dl class="kpis">
+        <div><dt>Findings open after the second scan</dt><dd class="measured reading--row">441</dd></div>
+        <div><dt>Units that fail policy on 2027-01-10 if nothing changes</dt><dd class="measured reading--row">10 of 10</dd></div>
+        <div><dt>Dependency findings on the known exploited list</dt><dd class="measured reading--row">10</dd></div>
+        <div><dt>Capabilities that ran on runners</dt><dd class="measured reading--row">24 of 32</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="dash-body">
+    <div class="container">
+      <div class="switcher" data-switcher>
+        <div class="switcher__tabs" role="tablist" aria-label="Views">
+          <button type="button" role="tab" id="tab-estate" aria-controls="panel-estate" aria-selected="true">Estate</button>
+          <button type="button" role="tab" id="tab-findings" aria-controls="panel-findings" aria-selected="false" tabindex="-1">Findings</button>
+          <button type="button" role="tab" id="tab-jobs" aria-controls="panel-jobs" aria-selected="false" tabindex="-1">Jobs</button>
+          <button type="button" role="tab" id="tab-database" aria-controls="panel-database" aria-selected="false" tabindex="-1">Database</button>
+          <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+        </div>
+
+        <div role="tabpanel" id="panel-estate" aria-labelledby="tab-estate" class="dash-panel">
+          <h2>Policy by unit</h2>
+          <p class="lead">Open findings per unit and how each unit stands against the policy. Open here leaves out the 2 findings covered by a written mitigation. The bar is open findings, split by severity, against the largest unit.</p>
+          <div class="panels">
+            <table class="grid">
+              <thead><tr><th scope="col">Unit</th><th scope="col">Status on 2026-12-10</th><th scope="col">Status on 2027-01-10 if nothing changes</th><th scope="col" class="num">Open</th><th scope="col">Very high, high, medium</th><th scope="col" class="num">Mitigated</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>deploy</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">272</td>
+                  <td><span class="bar" role="img" aria-label="47 very high, 137 high, 73 medium"><span class="bar__seg bar__seg--bad" style="width: 17.28%"></span><span class="bar__seg bar__seg--warn" style="width: 50.37%"></span><span class="bar__seg bar__seg--cool" style="width: 26.84%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+                <tr>
+                  <td>eligibility-api</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">42</td>
+                  <td><span class="bar" role="img" aria-label="4 very high, 15 high, 11 medium"><span class="bar__seg bar__seg--bad" style="width: 1.47%"></span><span class="bar__seg bar__seg--warn" style="width: 5.51%"></span><span class="bar__seg bar__seg--cool" style="width: 4.04%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+                <tr>
+                  <td>claims-intake</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">40</td>
+                  <td><span class="bar" role="img" aria-label="7 very high, 11 high, 13 medium"><span class="bar__seg bar__seg--bad" style="width: 2.57%"></span><span class="bar__seg bar__seg--warn" style="width: 4.04%"></span><span class="bar__seg bar__seg--cool" style="width: 4.78%"></span></span></td>
+                  <td class="num measured">1</td>
+                </tr>
+                <tr>
+                  <td>remit-batch</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">29</td>
+                  <td><span class="bar" role="img" aria-label="2 very high, 1 high, 13 medium"><span class="bar__seg bar__seg--bad" style="width: 0.74%"></span><span class="bar__seg bar__seg--warn" style="width: 0.37%"></span><span class="bar__seg bar__seg--cool" style="width: 4.78%"></span></span></td>
+                  <td class="num measured">1</td>
+                </tr>
+                <tr>
+                  <td>audit-export</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">22</td>
+                  <td><span class="bar" role="img" aria-label="2 very high, 10 high, 7 medium"><span class="bar__seg bar__seg--bad" style="width: 0.74%"></span><span class="bar__seg bar__seg--warn" style="width: 3.68%"></span><span class="bar__seg bar__seg--cool" style="width: 2.57%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+                <tr>
+                  <td>provider-sync</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">16</td>
+                  <td><span class="bar" role="img" aria-label="0 very high, 1 high, 3 medium"><span class="bar__seg bar__seg--bad" style="width: 0.00%"></span><span class="bar__seg bar__seg--warn" style="width: 0.37%"></span><span class="bar__seg bar__seg--cool" style="width: 1.10%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+                <tr>
+                  <td>member-portal</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">7</td>
+                  <td><span class="bar" role="img" aria-label="1 very high, 3 high, 3 medium"><span class="bar__seg bar__seg--bad" style="width: 0.37%"></span><span class="bar__seg bar__seg--warn" style="width: 1.10%"></span><span class="bar__seg bar__seg--cool" style="width: 1.10%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+                <tr>
+                  <td>edge-jobs</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">5</td>
+                  <td><span class="bar" role="img" aria-label="1 very high, 1 high, 2 medium"><span class="bar__seg bar__seg--bad" style="width: 0.37%"></span><span class="bar__seg bar__seg--warn" style="width: 0.37%"></span><span class="bar__seg bar__seg--cool" style="width: 0.74%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+                <tr>
+                  <td>recon-etl</td>
+                  <td><span class="chip chip--ok">pass</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">5</td>
+                  <td><span class="bar" role="img" aria-label="0 very high, 0 high, 2 medium"><span class="bar__seg bar__seg--bad" style="width: 0.00%"></span><span class="bar__seg bar__seg--warn" style="width: 0.00%"></span><span class="bar__seg bar__seg--cool" style="width: 0.74%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+                <tr>
+                  <td>rules-service</td>
+                  <td><span class="chip chip--warn">conditional</span></td>
+                  <td><span class="chip chip--bad">did not pass</span></td>
+                  <td class="num measured">1</td>
+                  <td><span class="bar" role="img" aria-label="0 very high, 1 high, 0 medium"><span class="bar__seg bar__seg--bad" style="width: 0.00%"></span><span class="bar__seg bar__seg--warn" style="width: 0.37%"></span><span class="bar__seg bar__seg--cool" style="width: 0.00%"></span></span></td>
+                  <td class="num measured">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">1 of 10 units pass today. Grace periods run out, so every unit fails on the later date unless its findings are fixed or mitigated. Source: <a href="https://github.com/mekala27-45/keptcurrent/blob/main/policy/policy.yaml">policy/policy.yaml</a> and the findings store.</p>
+          <h2>The units</h2>
+          <div class="panels">
+        <table class="grid">
+          <thead><tr><th scope="col">Unit</th><th scope="col">Stack</th><th scope="col">Runtime that ran the tests</th><th scope="col" class="num">Unit tests</th><th scope="col" class="num">Practice checks</th><th scope="col" class="num">Planted items</th></tr></thead>
+          <tbody>
+            <tr><td>claims-intake</td><td>Java 8, Spring Boot 2.5, Maven</td><td>openjdk version 1.8.0_514</td><td class="num measured">8</td><td class="num measured">11</td><td class="num measured">17</td></tr>
+            <tr><td>eligibility-api</td><td>Java 17, Spring Boot 2.7, Maven</td><td>openjdk version 17.0.21.1 2026-11-17</td><td class="num measured">10</td><td class="num measured">12</td><td class="num measured">14</td></tr>
+            <tr><td>remit-batch</td><td>Java 11, Gradle</td><td>openjdk version 11.0.33.1 2026-11-17</td><td class="num measured">13</td><td class="num measured">10</td><td class="num measured">14</td></tr>
+            <tr><td>audit-export</td><td>Python 3.9</td><td>Python 3.9.25</td><td class="num measured">7</td><td class="num measured">10</td><td class="num measured">15</td></tr>
+            <tr><td>recon-etl</td><td>Python 3.9 and SQL</td><td>Python 3.9.25</td><td class="num measured">5</td><td class="num measured">6</td><td class="num measured">6</td></tr>
+            <tr><td>edge-jobs</td><td>PySpark and Kafka, Python 3.9</td><td>Python 3.9.25</td><td class="num measured">2</td><td class="num measured">2</td><td class="num measured">4</td></tr>
+            <tr><td>provider-sync</td><td>PowerShell 7</td><td>PowerShell 7.7.1</td><td class="num measured">4</td><td class="num measured">6</td><td class="num measured">6</td></tr>
+            <tr><td>member-portal</td><td>React 16, Node</td><td>v22.23.5</td><td class="num measured">4</td><td class="num measured">3</td><td class="num measured">6</td></tr>
+            <tr><td>rules-service</td><td>.NET 8</td><td>dotnet 8.0.134</td><td class="num measured">3</td><td class="num measured">3</td><td class="num measured">4</td></tr>
+            <tr><td>deploy</td><td>Dockerfiles and manifests</td><td>Python 3.13.18</td><td class="num measured">3</td><td class="num measured">0</td><td class="num measured">7</td></tr>
+          </tbody>
+        </table>
+
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-findings" aria-labelledby="tab-findings" class="dash-panel" hidden>
+          <h2>Scanners against the planted inventory</h2>
+          <p class="lead">73 of 93 planted weaknesses were found by at least one scanner. 20 were missed by every scanner. The bar is the share each scanner found of what was planted in its scope.</p>
+          <div class="panels">
+            <table class="grid">
+              <thead><tr><th scope="col">Scanner</th><th scope="col" class="num">Planted in scope</th><th scope="col" class="num">Found</th><th scope="col">Share found</th><th scope="col" class="num">Missed</th><th scope="col" class="num">Reported but not planted</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>bandit</td>
+                  <td class="num measured">18</td>
+                  <td class="num measured">12</td>
+                  <td><span class="bar" role="img" aria-label="12 of 18 found"><span class="bar__seg bar__seg--ok" style="width: 66.67%"></span></span></td>
+                  <td class="num measured">6</td>
+                  <td class="num measured">7</td>
+                </tr>
+                <tr>
+                  <td>gitleaks</td>
+                  <td class="num measured">8</td>
+                  <td class="num measured">2</td>
+                  <td><span class="bar" role="img" aria-label="2 of 8 found"><span class="bar__seg bar__seg--ok" style="width: 25.00%"></span></span></td>
+                  <td class="num measured">6</td>
+                  <td class="num measured">2</td>
+                </tr>
+                <tr>
+                  <td>grype</td>
+                  <td class="num measured">25</td>
+                  <td class="num measured">25</td>
+                  <td><span class="bar" role="img" aria-label="25 of 25 found"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span></td>
+                  <td class="num measured">0</td>
+                  <td class="num measured">85</td>
+                </tr>
+                <tr>
+                  <td>osv-scanner</td>
+                  <td class="num measured">21</td>
+                  <td class="num measured">21</td>
+                  <td><span class="bar" role="img" aria-label="21 of 21 found"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span></td>
+                  <td class="num measured">0</td>
+                  <td class="num measured">40</td>
+                </tr>
+                <tr>
+                  <td>psscriptanalyzer</td>
+                  <td class="num measured">6</td>
+                  <td class="num measured">4</td>
+                  <td><span class="bar" role="img" aria-label="4 of 6 found"><span class="bar__seg bar__seg--ok" style="width: 66.67%"></span></span></td>
+                  <td class="num measured">2</td>
+                  <td class="num measured">21</td>
+                </tr>
+                <tr>
+                  <td>semgrep</td>
+                  <td class="num measured">62</td>
+                  <td class="num measured">18</td>
+                  <td><span class="bar" role="img" aria-label="18 of 62 found"><span class="bar__seg bar__seg--ok" style="width: 29.03%"></span></span></td>
+                  <td class="num measured">44</td>
+                  <td class="num measured">8</td>
+                </tr>
+                <tr>
+                  <td>spotbugs</td>
+                  <td class="num measured">35</td>
+                  <td class="num measured">26</td>
+                  <td><span class="bar" role="img" aria-label="26 of 35 found"><span class="bar__seg bar__seg--ok" style="width: 74.29%"></span></span></td>
+                  <td class="num measured">9</td>
+                  <td class="num measured">43</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">Reported but not planted is not the same as false. Many are real issues in old dependencies that the inventory does not list.</p>
+          <h2>On the known exploited list</h2>
+          <div class="panels">
+        <table class="grid">
+          <thead><tr><th scope="col">Unit</th><th scope="col">Package</th><th scope="col">Version</th><th scope="col">On the known exploited list</th><th scope="col" class="num">Other CVEs</th><th scope="col" class="num">Highest exploit prediction score</th></tr></thead>
+          <tbody>
+            <tr><td>claims-intake</td><td>org.apache.logging.log4j:log4j-core</td><td>2.14.1</td><td>CVE-2021-44228, CVE-2021-45046</td><td class="num measured">6</td><td class="num measured">1.00</td></tr>
+            <tr><td>claims-intake</td><td>org.apache.tomcat.embed:tomcat-embed-core</td><td>9.0.54</td><td>CVE-2023-44487, CVE-2025-24813</td><td class="num measured">71</td><td class="num measured">1.00</td></tr>
+            <tr><td>claims-intake</td><td>org.springframework.boot:spring-boot-starter-web</td><td>2.5.6</td><td>CVE-2022-22965</td><td class="num measured">0</td><td class="num measured">1.00</td></tr>
+            <tr><td>claims-intake</td><td>org.springframework:spring-beans</td><td>5.3.12</td><td>CVE-2022-22965</td><td class="num measured">1</td><td class="num measured">1.00</td></tr>
+            <tr><td>claims-intake</td><td>org.springframework:spring-webmvc</td><td>5.3.12</td><td>CVE-2022-22965</td><td class="num measured">17</td><td class="num measured">1.00</td></tr>
+            <tr><td>deploy</td><td>libbrotli1</td><td>1.0.7-6ubuntu0.1</td><td>CVE-2026-111497</td><td class="num measured">0</td><td class="num measured">1.00</td></tr>
+            <tr><td>deploy</td><td>node</td><td>14.21.3</td><td>CVE-2023-44487, CVE-2026-111497</td><td class="num measured">57</td><td class="num measured">1.00</td></tr>
+            <tr><td>edge-jobs</td><td>pyspark</td><td>3.1.1</td><td>CVE-2022-33891</td><td class="num measured">6</td><td class="num measured">0.93</td></tr>
+            <tr><td>eligibility-api</td><td>org.apache.tomcat.embed:tomcat-embed-core</td><td>9.0.63</td><td>CVE-2023-44487, CVE-2025-24813</td><td class="num measured">71</td><td class="num measured">1.00</td></tr>
+            <tr><td>remit-batch</td><td>org.apache.logging.log4j:log4j-core</td><td>2.14.1</td><td>CVE-2021-44228, CVE-2021-45046</td><td class="num measured">6</td><td class="num measured">1.00</td></tr>
+          </tbody>
+        </table>
+
+          </div>
+          <h2>Worked fixes</h2>
+          <div class="panels">
+        <table class="grid">
+          <thead><tr><th scope="col">Fix</th><th scope="col">Items</th><th scope="col">Case</th><th scope="col">Test fails before</th><th scope="col">Passes after</th><th scope="col" class="num">Unit tests after</th><th scope="col">Rescan clean</th><th scope="col">Pull request</th></tr></thead>
+          <tbody>
+            <tr><td>F01</td><td>CI-01</td><td>code</td><td>yes</td><td>yes</td><td class="num measured">9</td><td>yes</td><td>#1</td></tr>
+            <tr><td>F02</td><td>CI-04</td><td>code</td><td>yes</td><td>yes</td><td class="num measured">9</td><td>yes</td><td>#2</td></tr>
+            <tr><td>F03</td><td>EA-01</td><td>code</td><td>yes</td><td>yes</td><td class="num measured">11</td><td>yes</td><td>#3</td></tr>
+            <tr><td>F04</td><td>RB-01</td><td>code</td><td>yes</td><td>yes</td><td class="num measured">14</td><td>yes</td><td>#4</td></tr>
+            <tr><td>F05</td><td>RB-02</td><td>code</td><td>yes</td><td>yes</td><td class="num measured">14</td><td>yes</td><td>#5</td></tr>
+            <tr><td>F06</td><td>AE-02</td><td>code</td><td>yes</td><td>yes</td><td class="num measured">8</td><td>yes</td><td>#6</td></tr>
+            <tr><td>D01</td><td>DEP-01</td><td>direct upgrade</td><td>yes</td><td>yes</td><td class="num measured">14</td><td>yes</td><td>#7</td></tr>
+            <tr><td>D02</td><td>DEP-02</td><td>transitive pinned through dependency management</td><td>yes</td><td>yes</td><td class="num measured">9</td><td>yes</td><td>#8</td></tr>
+            <tr><td>D03</td><td>DEP-03</td><td>exclusion</td><td>yes</td><td>yes</td><td class="num measured">9</td><td>yes</td><td>#9</td></tr>
+            <tr><td>D04</td><td>DEP-04, EA-03</td><td>upgrade that breaks a caller</td><td>yes</td><td>yes</td><td class="num measured">11</td><td>yes</td><td>#10</td></tr>
+            <tr><td>D05</td><td>DEP-05</td><td>direct upgrade, newest release the runtime allows</td><td>yes</td><td>yes</td><td class="num measured">8</td><td>yes</td><td>#11</td></tr>
+            <tr><td>D06</td><td>DEP-06</td><td>no fixed version for one advisory, handled by a mitigation</td><td>yes</td><td>yes</td><td class="num measured">8</td><td>yes</td><td>#12</td></tr>
+          </tbody>
+        </table>
+
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-jobs" aria-labelledby="tab-jobs" class="dash-panel" hidden>
+          <h2>Scheduled tasks on the Windows runner</h2>
+          <p class="lead">12 of 12 planted failures were named by the monitor, with the cause it gave.</p>
+          <div class="panels">
+        <table class="grid">
+          <thead><tr><th scope="col">Task</th><th scope="col">Planned</th><th scope="col">Monitor said</th><th scope="col">Cause it named</th><th scope="col">Match</th></tr></thead>
+          <tbody>
+            <tr><td>KC-Export</td><td>healthy</td><td>healthy</td><td>none</td><td>yes</td></tr>
+            <tr><td>KC-Load</td><td>healthy</td><td>healthy</td><td>none</td><td>yes</td></tr>
+            <tr><td>KC-Transfer</td><td>healthy</td><td>healthy</td><td>none</td><td>yes</td></tr>
+            <tr><td>KC-Cleanup</td><td>healthy</td><td>healthy</td><td>none</td><td>yes</td></tr>
+            <tr><td>KC-Report</td><td>healthy</td><td>healthy</td><td>none</td><td>yes</td></tr>
+            <tr><td>KC-Sync</td><td>healthy</td><td>healthy</td><td>none</td><td>yes</td></tr>
+            <tr><td>KC-F01-ZeroNoFile</td><td>silent failure</td><td>silent failure</td><td>the script returned zero and wrote no file</td><td>yes</td></tr>
+            <tr><td>KC-F02-WrongStartFolder</td><td>failed</td><td>failed</td><td>the start folder C:\kc-lab\jobs-retired does not exist</td><td>yes</td></tr>
+            <tr><td>KC-F03-RelativePath</td><td>silent failure</td><td>silent failure</td><td>a relative path sent the output to C:\Windows\System32\kc-out\relative-report-20261210.csv</td><td>yes</td></tr>
+            <tr><td>KC-F04-NoBatchRight</td><td>failed</td><td>failed</td><td>the account kc_nopriv could not log on to run the task (events 101 and 104); most likely it lacks the log on as a batch job right</td><td>yes</td></tr>
+            <tr><td>KC-F05-Disabled</td><td>missed</td><td>missed</td><td>the task is disabled, so it does not run at its scheduled time</td><td>yes</td></tr>
+            <tr><td>KC-F06-MissedRun</td><td>missed</td><td>missed</td><td>the task has not run since it was registered; a run missed while the machine was off is not made up</td><td>yes</td></tr>
+            <tr><td>KC-F07-Overlap</td><td>running too long</td><td>running too long</td><td>a new run was refused because the last one is still running (event 322)</td><td>yes</td></tr>
+            <tr><td>KC-F08-TimeLimit</td><td>failed</td><td>failed</td><td>the run was stopped at its time limit</td><td>yes</td></tr>
+            <tr><td>KC-F09-LateInput</td><td>silent failure</td><td>silent failure</td><td>the input file arrived after the run started, and the job exited zero without it</td><td>yes</td></tr>
+            <tr><td>KC-F10-FullDisk</td><td>failed</td><td>failed</td><td>the volume that holds the output is full</td><td>yes</td></tr>
+            <tr><td>KC-F11-ExecutionPolicy</td><td>failed</td><td>failed</td><td>the execution policy AllSigned refused the unsigned script</td><td>yes</td></tr>
+            <tr><td>KC-F12-EmptyFile</td><td>silent failure</td><td>silent failure</td><td>the file has 0 rows, fewer than the 1 expected</td><td>yes</td></tr>
+          </tbody>
+        </table>
+
+          </div>
+          <h2>Other jobs in the ledger</h2>
+          <div class="panels">
+            <table class="grid">
+              <thead><tr><th scope="col">Job</th><th scope="col">Status</th><th scope="col">Run</th></tr></thead>
+              <tbody>
+                <tr><td>SFTP failure drills and runbook</td><td><span class="chip chip--ok">ran</span></td><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48848076115">workflow run</a></td></tr>
+                <tr><td>SFTP server in a container, base image pinned by digest</td><td><span class="chip chip--ok">ran</span></td><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/49011287220">workflow run</a></td></tr>
+                <tr><td>Report job moved to a Linux timer, parity and rollback</td><td><span class="chip chip--ok">ran</span></td><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48867640358">workflow run</a></td></tr>
+                <tr><td>Clean checkout demo of the slice</td><td><span class="chip chip--ok">ran</span></td><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/48867640299">workflow run</a></td></tr>
+                <tr><td>Nightly scan job with one issue per changed unit</td><td><span class="chip chip--ok">ran</span></td><td><a href="https://github.com/mekala27-45/keptcurrent/actions/runs/49011138296">workflow run</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-database" aria-labelledby="tab-database" class="dash-panel" hidden>
+          <h2>SQL Server tunings</h2>
+          <p class="lead">Logical reads before and after each tuning, on 400,000 claims and 350,000 payments. Both sides must return the same rows. The bar is reads after as a share of reads before.</p>
+          <div class="panels">
+            <table class="grid">
+              <thead><tr><th scope="col">Piece</th><th scope="col">Pattern</th><th scope="col">Where</th><th scope="col" class="num">Reads before</th><th scope="col" class="num">Reads after</th><th scope="col">Left of the reads</th><th scope="col" class="num">Cut</th><th scope="col">Same result</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="measured">S01</td>
+                  <td>a predicate that cannot use an index</td>
+                  <td>session container</td>
+                  <td class="num measured">648</td>
+                  <td class="num measured">21</td>
+                  <td><span class="bar" role="img" aria-label="21 of 648 reads left"><span class="bar__seg bar__seg--ok" style="width: 3.24%"></span></span></td>
+                  <td class="num measured">96.8%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S02</td>
+                  <td>a hidden type conversion</td>
+                  <td>session container</td>
+                  <td class="num measured">1,071</td>
+                  <td class="num measured">27</td>
+                  <td><span class="bar" role="img" aria-label="27 of 1,071 reads left"><span class="bar__seg bar__seg--ok" style="width: 2.52%"></span></span></td>
+                  <td class="num measured">97.5%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S03</td>
+                  <td>a missing index</td>
+                  <td>session container</td>
+                  <td class="num measured">1,261</td>
+                  <td class="num measured">3</td>
+                  <td><span class="bar" role="img" aria-label="3 of 1,261 reads left"><span class="bar__seg bar__seg--ok" style="width: 0.24%"></span></span></td>
+                  <td class="num measured">99.8%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S01</td>
+                  <td>a predicate that cannot use an index</td>
+                  <td>Linux runner container</td>
+                  <td class="num measured">648</td>
+                  <td class="num measured">21</td>
+                  <td><span class="bar" role="img" aria-label="21 of 648 reads left"><span class="bar__seg bar__seg--ok" style="width: 3.24%"></span></span></td>
+                  <td class="num measured">96.8%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S02</td>
+                  <td>a hidden type conversion</td>
+                  <td>Linux runner container</td>
+                  <td class="num measured">1,071</td>
+                  <td class="num measured">27</td>
+                  <td><span class="bar" role="img" aria-label="27 of 1,071 reads left"><span class="bar__seg bar__seg--ok" style="width: 2.52%"></span></span></td>
+                  <td class="num measured">97.5%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S03</td>
+                  <td>a missing index</td>
+                  <td>Linux runner container</td>
+                  <td class="num measured">1,261</td>
+                  <td class="num measured">3</td>
+                  <td><span class="bar" role="img" aria-label="3 of 1,261 reads left"><span class="bar__seg bar__seg--ok" style="width: 0.24%"></span></span></td>
+                  <td class="num measured">99.8%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S01</td>
+                  <td>a predicate that cannot use an index</td>
+                  <td>Windows runner LocalDB</td>
+                  <td class="num measured">648</td>
+                  <td class="num measured">21</td>
+                  <td><span class="bar" role="img" aria-label="21 of 648 reads left"><span class="bar__seg bar__seg--ok" style="width: 3.24%"></span></span></td>
+                  <td class="num measured">96.8%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S02</td>
+                  <td>a hidden type conversion</td>
+                  <td>Windows runner LocalDB</td>
+                  <td class="num measured">1,071</td>
+                  <td class="num measured">27</td>
+                  <td><span class="bar" role="img" aria-label="27 of 1,071 reads left"><span class="bar__seg bar__seg--ok" style="width: 2.52%"></span></span></td>
+                  <td class="num measured">97.5%</td>
+                  <td>yes</td>
+                </tr>
+                <tr>
+                  <td class="measured">S03</td>
+                  <td>a missing index</td>
+                  <td>Windows runner LocalDB</td>
+                  <td class="num measured">1,261</td>
+                  <td class="num measured">3</td>
+                  <td><span class="bar" role="img" aria-label="3 of 1,261 reads left"><span class="bar__seg bar__seg--ok" style="width: 0.24%"></span></span></td>
+                  <td class="num measured">99.8%</td>
+                  <td>yes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">Elapsed times and plans are in <a href="https://github.com/mekala27-45/keptcurrent/blob/main/RESULTS.md">RESULTS.md</a>. The other tuning items are left open for practice.</p>
+        </div>
+
+        <div role="tabpanel" id="panel-practice" aria-labelledby="tab-practice" class="dash-panel" hidden>
+          <h2>Practice checkers</h2>
+          <p class="lead">79 planted items are left open on purpose. Each checker was proven to fail on the open item and pass on the reference answer.</p>
+          <div class="panels">
+            <table class="grid">
+              <thead><tr><th scope="col">Group</th><th scope="col">Where</th><th scope="col">Proven</th><th scope="col">Rescan of the answers</th><th scope="col">Answers commit</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>PowerShell drills</td>
+                  <td>session</td>
+                  <td><span class="bar bar--short" role="img" aria-label="15 of 15 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">15 of 15</span></td>
+                  <td>not part of this check</td>
+                  <td class="measured">9b35bc6</td>
+                </tr>
+                <tr>
+                  <td>Python drills</td>
+                  <td>session</td>
+                  <td><span class="bar bar--short" role="img" aria-label="10 of 10 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">10 of 10</span></td>
+                  <td>not part of this check</td>
+                  <td class="measured">9b35bc6</td>
+                </tr>
+                <tr>
+                  <td>SQL drills</td>
+                  <td>session</td>
+                  <td><span class="bar bar--short" role="img" aria-label="12 of 12 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">12 of 12</span></td>
+                  <td>not part of this check</td>
+                  <td class="measured">9b35bc6</td>
+                </tr>
+                <tr>
+                  <td>Java practice findings</td>
+                  <td>session</td>
+                  <td><span class="bar bar--short" role="img" aria-label="30 of 30 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">30 of 30</span></td>
+                  <td>23 of 23 found on main, gone after</td>
+                  <td class="measured">25fbdb8</td>
+                </tr>
+                <tr>
+                  <td>PowerShell drills</td>
+                  <td>Windows runner</td>
+                  <td><span class="bar bar--short" role="img" aria-label="15 of 15 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">15 of 15</span></td>
+                  <td>not part of this check</td>
+                  <td class="measured">7001440</td>
+                </tr>
+                <tr>
+                  <td>Python drills</td>
+                  <td>Windows runner</td>
+                  <td><span class="bar bar--short" role="img" aria-label="10 of 10 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">10 of 10</span></td>
+                  <td>not part of this check</td>
+                  <td class="measured">7001440</td>
+                </tr>
+                <tr>
+                  <td>SQL drills</td>
+                  <td>Windows runner</td>
+                  <td><span class="bar bar--short" role="img" aria-label="12 of 12 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">12 of 12</span></td>
+                  <td>not part of this check</td>
+                  <td class="measured">7001440</td>
+                </tr>
+                <tr>
+                  <td>Java practice findings</td>
+                  <td>Linux runner</td>
+                  <td><span class="bar bar--short" role="img" aria-label="30 of 30 proven"><span class="bar__seg bar__seg--ok" style="width: 100.00%"></span></span> <span class="measured">30 of 30</span></td>
+                  <td>23 of 23 found on main, gone after</td>
+                  <td class="measured">7001440</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">The practice items are the open issues in the repository. Reference answers live on the answers branch only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="What this is">
+    <div class="container">
+      <p class="statement__text">Keptcurrent is a personal practice project. I built it to prepare for a compliance engineering role at Structure Health, formerly Cotiviti. It is not affiliated with or endorsed by that company and holds none of its data or code. The estate is deliberately out of date and insecure. Do not deploy it. All data is generated.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mark">Keptcurrent</p>
+    <ul class="footer__links" role="list">
+      <li><a href="index.html">Results</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent">Repository</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent/blob/main/evidence/ledger.yaml">Ledger</a></li>
+      <li><a href="https://github.com/mekala27-45/keptcurrent/blob/main/DECISIONS.md">Decisions</a></li>
+    </ul>
+    <p class="footer__legal">Code under the MIT licence. All data is generated. Rendered from results/manifest.json and evidence/ledger.yaml on 2026-12-12.</p>
+  </div>
+</footer>
+<script src="switcher.js" defer></script>
+</body>
+</html>

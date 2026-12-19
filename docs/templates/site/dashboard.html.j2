@@ -1,0 +1,219 @@
+{% set repo = "https://github.com/mekala27-45/keptcurrent" %}
+{% set blob = repo ~ "/blob/main/" %}
+{% set units = rows('policy.units') %}
+{% set failing_later = units | selectattr(2, "equalto", "did not pass") | list %}
+{% set passing_now = units | selectattr(1, "equalto", "pass") | list %}
+{% set worst = units | map(attribute=3) | max %}
+{% set status_tone = {"pass": "ok", "conditional": "warn", "did not pass": "bad"} %}
+{% set group_name = {"powershell": "PowerShell drills", "python": "Python drills", "sql": "SQL drills", "java": "Java practice findings"} %}
+{% macro grid(key, numeric_from) %}
+{% set t = tab(key) %}
+        <table class="grid">
+          <thead><tr>{% for c in t.columns %}<th scope="col"{% if loop.index0 >= numeric_from and t.formats[loop.index0] != "text" %} class="num"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+          <tbody>
+{% for r in t.rows %}
+            <tr>{% for cell in r %}<td{% if t.formats[loop.index0] != "text" %} class="num measured"{% endif %}>{{ fmt(cell, t.formats[loop.index0]) }}</td>{% endfor %}</tr>
+{% endfor %}
+          </tbody>
+        </table>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keptcurrent: dashboard</title>
+<meta name="description" content="The estate, its findings, its jobs, its database work and its practice items, each table read from the results manifest.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="index.html">Keptcurrent</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Results</a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="{{ blob }}results/manifest.json">Manifest</a>
+      <a href="{{ repo }}">Repository</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="dash-head">
+    <div class="container">
+      <h1>Dashboard</h1>
+      <p class="lead">One view of the lab estate. Every cell below is read from <a href="{{ blob }}results/manifest.json">results/manifest.json</a>, rendered on {{ generated }}.</p>
+      <dl class="kpis">
+        <div><dt>Findings open after the second scan</dt><dd class="measured reading--row">{{ v('scan.second.open') }}</dd></div>
+        <div><dt>Units that fail policy on {{ tab('policy.units').columns[2] | replace("Status on ", "") | replace(" if nothing changes", "") }} if nothing changes</dt><dd class="measured reading--row">{{ failing_later | length }} of {{ units | length }}</dd></div>
+        <div><dt>Dependency findings on the known exploited list</dt><dd class="measured reading--row">{{ v('priority.known_exploited') }}</dd></div>
+        <div><dt>Capabilities that ran on runners</dt><dd class="measured reading--row">{{ v('ledger.ran') }} of {{ v('ledger.capabilities') }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="dash-body">
+    <div class="container">
+      <div class="switcher" data-switcher>
+        <div class="switcher__tabs" role="tablist" aria-label="Views">
+          <button type="button" role="tab" id="tab-estate" aria-controls="panel-estate" aria-selected="true">Estate</button>
+          <button type="button" role="tab" id="tab-findings" aria-controls="panel-findings" aria-selected="false" tabindex="-1">Findings</button>
+          <button type="button" role="tab" id="tab-jobs" aria-controls="panel-jobs" aria-selected="false" tabindex="-1">Jobs</button>
+          <button type="button" role="tab" id="tab-database" aria-controls="panel-database" aria-selected="false" tabindex="-1">Database</button>
+          <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+        </div>
+
+        <div role="tabpanel" id="panel-estate" aria-labelledby="tab-estate" class="dash-panel">
+          <h2>Policy by unit</h2>
+          <p class="lead">Open findings per unit and how each unit stands against the policy. Open here leaves out the {{ units | sum(attribute=7) }} findings covered by a written mitigation. The bar is open findings, split by severity, against the largest unit.</p>
+          <div class="panels">
+            <table class="grid">
+{% set t = tab('policy.units') %}
+              <thead><tr><th scope="col">{{ t.columns[0] }}</th><th scope="col">{{ t.columns[1] }}</th><th scope="col">{{ t.columns[2] }}</th><th scope="col" class="num">{{ t.columns[3] }}</th><th scope="col">Very high, high, medium</th><th scope="col" class="num">{{ t.columns[7] }}</th></tr></thead>
+              <tbody>
+{% for r in units | sort(attribute=3, reverse=True) %}
+                <tr>
+                  <td>{{ r[0] }}</td>
+                  <td><span class="chip chip--{{ status_tone[r[1]] }}">{{ r[1] }}</span></td>
+                  <td><span class="chip chip--{{ status_tone[r[2]] }}">{{ r[2] }}</span></td>
+                  <td class="num measured">{{ "{:,}".format(r[3]) }}</td>
+                  <td><span class="bar" role="img" aria-label="{{ r[4] }} very high, {{ r[5] }} high, {{ r[6] }} medium"><span class="bar__seg bar__seg--bad" style="width: {{ '%.2f' | format(r[4] * 100 / worst) }}%"></span><span class="bar__seg bar__seg--warn" style="width: {{ '%.2f' | format(r[5] * 100 / worst) }}%"></span><span class="bar__seg bar__seg--cool" style="width: {{ '%.2f' | format(r[6] * 100 / worst) }}%"></span></span></td>
+                  <td class="num measured">{{ r[7] }}</td>
+                </tr>
+{% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">{{ passing_now | length }} of {{ units | length }} units pass today. Grace periods run out, so every unit fails on the later date unless its findings are fixed or mitigated. Source: <a href="{{ blob }}policy/policy.yaml">policy/policy.yaml</a> and the findings store.</p>
+          <h2>The units</h2>
+          <div class="panels">
+{{ grid('estate.units', 3) }}
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-findings" aria-labelledby="tab-findings" class="dash-panel" hidden>
+          <h2>Scanners against the planted inventory</h2>
+          <p class="lead">{{ v('scorecard.found_any') }} of {{ v('scorecard.in_scope') }} planted weaknesses were found by at least one scanner. {{ v('scorecard.missed_all') }} were missed by every scanner. The bar is the share each scanner found of what was planted in its scope.</p>
+          <div class="panels">
+            <table class="grid">
+{% set t = tab('scorecard.by_scanner') %}
+              <thead><tr><th scope="col">{{ t.columns[0] }}</th><th scope="col" class="num">{{ t.columns[1] }}</th><th scope="col" class="num">{{ t.columns[2] }}</th><th scope="col">Share found</th><th scope="col" class="num">{{ t.columns[3] }}</th><th scope="col" class="num">{{ t.columns[4] }}</th></tr></thead>
+              <tbody>
+{% for r in t.rows %}
+                <tr>
+                  <td>{{ r[0] }}</td>
+                  <td class="num measured">{{ r[1] }}</td>
+                  <td class="num measured">{{ r[2] }}</td>
+                  <td><span class="bar" role="img" aria-label="{{ r[2] }} of {{ r[1] }} found"><span class="bar__seg bar__seg--ok" style="width: {{ '%.2f' | format(r[2] * 100 / r[1]) }}%"></span></span></td>
+                  <td class="num measured">{{ r[3] }}</td>
+                  <td class="num measured">{{ r[4] }}</td>
+                </tr>
+{% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">Reported but not planted is not the same as false. Many are real issues in old dependencies that the inventory does not list.</p>
+          <h2>On the known exploited list</h2>
+          <div class="panels">
+{{ grid('priority.kev', 4) }}
+          </div>
+          <h2>Worked fixes</h2>
+          <div class="panels">
+{{ grid('fixes.table', 5) }}
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-jobs" aria-labelledby="tab-jobs" class="dash-panel" hidden>
+          <h2>Scheduled tasks on the Windows runner</h2>
+          <p class="lead">{{ v('tasks.caught') }} of {{ v('tasks.planted') }} planted failures were named by the monitor, with the cause it gave.</p>
+          <div class="panels">
+{{ grid('tasks.table', 99) }}
+          </div>
+          <h2>Other jobs in the ledger</h2>
+          <div class="panels">
+            <table class="grid">
+              <thead><tr><th scope="col">Job</th><th scope="col">Status</th><th scope="col">Run</th></tr></thead>
+              <tbody>
+{% for e in ledger.entries if e.key in ["nightly", "transfers", "transfers_container", "migration_report", "demo"] %}
+                <tr><td>{{ e.capability }}</td><td><span class="chip chip--{{ 'ok' if e.status == 'ran' else 'warn' }}">{{ e.status }}</span></td><td>{% if e.workflow_run %}<a href="{{ e.workflow_run }}">workflow run</a>{% else %}<a href="{{ blob }}{{ e.evidence }}">evidence</a>{% endif %}</td></tr>
+{% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-database" aria-labelledby="tab-database" class="dash-panel" hidden>
+          <h2>SQL Server tunings</h2>
+          <p class="lead">Logical reads before and after each tuning, on {{ v('sql.claims') }} claims and {{ v('sql.payments') }} payments. Both sides must return the same rows. The bar is reads after as a share of reads before.</p>
+          <div class="panels">
+            <table class="grid">
+{% set t = tab('sql.tunings') %}
+              <thead><tr><th scope="col">{{ t.columns[0] }}</th><th scope="col">{{ t.columns[1] }}</th><th scope="col">{{ t.columns[2] }}</th><th scope="col" class="num">{{ t.columns[3] }}</th><th scope="col" class="num">{{ t.columns[4] }}</th><th scope="col">Left of the reads</th><th scope="col" class="num">{{ t.columns[5] }}</th><th scope="col">{{ t.columns[8] }}</th></tr></thead>
+              <tbody>
+{% for r in t.rows %}
+                <tr>
+                  <td class="measured">{{ r[0] }}</td>
+                  <td>{{ r[1] }}</td>
+                  <td>{{ r[2] }}</td>
+                  <td class="num measured">{{ fmt(r[3], t.formats[3]) }}</td>
+                  <td class="num measured">{{ fmt(r[4], t.formats[4]) }}</td>
+                  <td><span class="bar" role="img" aria-label="{{ fmt(r[4], t.formats[4]) }} of {{ fmt(r[3], t.formats[3]) }} reads left"><span class="bar__seg bar__seg--ok" style="width: {{ '%.2f' | format(r[4] * 100 / r[3]) }}%"></span></span></td>
+                  <td class="num measured">{{ fmt(r[5], t.formats[5]) }}</td>
+                  <td>{{ r[8] }}</td>
+                </tr>
+{% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">Elapsed times and plans are in <a href="{{ blob }}RESULTS.md">RESULTS.md</a>. The other tuning items are left open for practice.</p>
+        </div>
+
+        <div role="tabpanel" id="panel-practice" aria-labelledby="tab-practice" class="dash-panel" hidden>
+          <h2>Practice checkers</h2>
+          <p class="lead">{{ v('inventory.practice') }} planted items are left open on purpose. Each checker was proven to fail on the open item and pass on the reference answer.</p>
+          <div class="panels">
+            <table class="grid">
+{% set t = tab('practice.table') %}
+              <thead><tr><th scope="col">Group</th><th scope="col">{{ t.columns[1] }}</th><th scope="col">Proven</th><th scope="col">{{ t.columns[4] }}</th><th scope="col">{{ t.columns[5] }}</th></tr></thead>
+              <tbody>
+{% for r in t.rows %}
+                <tr>
+                  <td>{{ group_name[r[0]] }}</td>
+                  <td>{{ r[1] }}</td>
+                  <td><span class="bar bar--short" role="img" aria-label="{{ r[3] }} of {{ r[2] }} proven"><span class="bar__seg bar__seg--ok" style="width: {{ '%.2f' | format(r[3] * 100 / r[2]) }}%"></span></span> <span class="measured">{{ r[3] }} of {{ r[2] }}</span></td>
+                  <td>{{ r[4] }}</td>
+                  <td class="measured">{{ r[5] }}</td>
+                </tr>
+{% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="dash-note">The practice items are the open issues in the repository. Reference answers live on the answers branch only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="What this is">
+    <div class="container">
+      <p class="statement__text">{{ statement_text }}</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mark">Keptcurrent</p>
+    <ul class="footer__links" role="list">
+      <li><a href="index.html">Results</a></li>
+      <li><a href="{{ repo }}">Repository</a></li>
+      <li><a href="{{ blob }}evidence/ledger.yaml">Ledger</a></li>
+      <li><a href="{{ blob }}DECISIONS.md">Decisions</a></li>
+    </ul>
+    <p class="footer__legal">Code under the MIT licence. All data is generated. Rendered from results/manifest.json and evidence/ledger.yaml on {{ generated }}.</p>
+  </div>
+</footer>
+<script src="switcher.js" defer></script>
+</body>
+</html>

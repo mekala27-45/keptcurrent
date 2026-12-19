@@ -252,7 +252,12 @@ capabilities:
     step: 15
   dashboard:
     capability: Dashboard from the manifest
-    status: not built
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49015641565
+    evidence: evidence/ci/ci-49015641565/ci-lines.txt
+    note: "One static page, site/dashboard.html, with estate, findings, jobs, database and practice tabs, every cell rendered from the manifest by the claim gate. CI checked it matches the manifest and ran its five tests. Not as the build prompt asks: no BoardUI, which the build session could not reach, and no finding pages, filters or finding age. It goes live with the pages workflow after the merge."
     step: 16
   video:
     capability: Demo video

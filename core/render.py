@@ -19,7 +19,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from core.ledger import Ledger
-from core.manifest import Manifest
+from core.manifest import Manifest, format_value
 from core.statement import FILED_AS, STATEMENT, statement_markdown
 
 TEMPLATE_ROOT = Path("docs/templates")
@@ -72,6 +72,8 @@ def environment(root: Path, manifest: Manifest, ledger: Ledger) -> Environment:
         raw=manifest.raw,
         table=manifest.table_markdown,
         rows=lambda key: manifest.tables[key].rows,
+        tab=lambda key: manifest.tables[key],
+        fmt=format_value,
         has=lambda key: key in manifest.values or key in manifest.tables,
         statement=statement_markdown,
         statement_text=STATEMENT,
