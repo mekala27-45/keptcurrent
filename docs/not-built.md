@@ -10,7 +10,6 @@ What the spec asks for and this repository does not have yet, and what each one 
 | Assist measured on twenty practice findings | 14 | Needs live calls; a measurement on recorded answers would measure nothing | The live calls above, then a run against the answers branch truth |
 | claims-intake to a supported Java and Spring Boot with OpenRewrite | 13 | Time; the report job migration came first because it proves parity and rollback end to end | A branch, the OpenRewrite recipe run, a compatibility checklist and the unit tests before and after |
 | One base image off an end of life release | 13 | First in the Phase 2 cut order | Two scans of the image and the difference as id sets |
-| Transfers server in a container | 12 | The build session has no Docker daemon | A Dockerfile pinned by digest; the server config is already in `ops/transfers/lab.py` |
 | Nightly scan job that opens one issue per changed unit | 15 | Not started | A scheduled workflow over the existing scan and policy code |
 | Owner lab guides | 16 | Not started | Guides for Integration Services, Access, Kafka and PySpark, and Bitbucket |
 | Runbooks beyond transfers, the term map, the skills map | 18, 21 | Not started | Written pages; the transfers runbook is the pattern |

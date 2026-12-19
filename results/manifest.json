@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "values": {
     "estate.practice_checks": {
       "value": 63,
@@ -52,7 +52,7 @@
       "source": "inventory/planted.yaml"
     },
     "ledger.capabilities": {
-      "value": 30,
+      "value": 31,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },
@@ -67,7 +67,7 @@
       "source": "evidence/ledger.yaml"
     },
     "ledger.ran": {
-      "value": 16,
+      "value": 17,
       "format": "int",
       "source": "evidence/ledger.yaml"
     },

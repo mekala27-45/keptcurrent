@@ -154,7 +154,16 @@ capabilities:
     where: github actions
     workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/48848076115
     evidence: evidence/ci/transfers-48848076115/run.json
-    note: "A real OpenSSH server with two chrooted accounts; ten drills plus the PowerShell client, 19 tests, required to run (KC_REQUIRE_LAB). The server runs as a process, not a container; see DECISIONS.md 2026-12-11."
+    note: "A real OpenSSH server with two chrooted accounts; ten drills plus the PowerShell client, 19 tests, required to run (KC_REQUIRE_LAB). The server runs as a process here; the container is the entry below."
+    step: 10
+  transfers_container:
+    capability: SFTP server in a container, base image pinned by digest
+    status: ran
+    date: "2026-12-12"
+    where: github actions
+    workflow_run: https://github.com/mekala27-45/keptcurrent/actions/runs/49011287220
+    evidence: evidence/ci/transfers-49011287220/container-lines.txt
+    note: "Built on the Linux runner from python 3.12 slim bookworm by digest, OpenSSH 9.2 on Debian 12. Both accounts sent and verified, and the host key, refused key, own folder, cut off and arrives twice drills failed the same way as on the process lab: 6 tests, required to run (KC_REQUIRE_CONTAINER). The disk full drill stays with the process lab."
     step: 10
   migration_report:
     capability: Report job moved to a Linux timer, parity and rollback

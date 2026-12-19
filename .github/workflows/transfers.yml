@@ -27,3 +27,30 @@ jobs:
         with:
           name: transfers-junit
           path: transfers-junit.xml
+  server-in-container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: build the lab server, base pinned by digest
+        run: docker build -f ops/transfers/container/Dockerfile -t keptcurrent/transfers-lab . && docker image inspect keptcurrent/transfers-lab --format '{{.Id}}'
+      - name: partner keys, then the server in a container
+        run: |
+          keys="$RUNNER_TEMP/kc-keys"; mkdir -p "$keys"
+          for a in kc_partner_a kc_partner_b; do ssh-keygen -q -t ed25519 -N "" -C "lab-$a" -f "$keys/${a}_ed25519"; cp "$keys/${a}_ed25519.pub" "$keys/$a.pub"; done
+          docker run -d --name kc-transfers -p 127.0.0.1:2222:2222 -v "$keys:/keys" keptcurrent/transfers-lab
+          for i in $(seq 1 30); do [ -s "$keys/host_ed25519.pub" ] && break; sleep 1; done
+          docker logs kc-transfers
+          docker exec kc-transfers sh -c 'sshd -V 2>&1 | head -1; . /etc/os-release; echo "$PRETTY_NAME"'
+          echo "KC_CONTAINER_KEYS=$keys" >> "$GITHUB_ENV"
+      - name: client against the container
+        env:
+          KC_CONTAINER_PORT: "2222"
+          KC_REQUIRE_CONTAINER: "1"
+        run: uv run pytest tests/transfers/test_container.py -v
+      - name: server log
+        if: always()
+        run: docker logs kc-transfers; docker exec kc-transfers cat /srv/kc-transfers-lab/server/sshd.log | tail -40 || true
